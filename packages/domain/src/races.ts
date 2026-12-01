@@ -350,10 +350,11 @@ export const parseRaceSubmission = (
   })
 }
 
-const eventDates = (race: PublicRace) => ({
-  start: race.dates.start,
-  endExclusive: addDays(race.dates.start, race.dates.dayCount),
-})
+/** A postponed race leads with its new start, as its detail page does, keeping the original length. */
+const eventDates = (race: PublicRace) => {
+  const start = race.status.kind === 'postponed' && race.status.newStart ? race.status.newStart : race.dates.start
+  return { start, endExclusive: addDays(start, race.dates.dayCount) }
+}
 
 const compactDate = (date: LocalDate): string => date.replaceAll('-', '')
 
@@ -392,6 +393,11 @@ const foldLine = (line: string): string => {
 /** RFC 5545 all-day event(s); deterministic UID per race so re-importing updates rather than duplicates. */
 export const toIcs = (race: PublicRace): string => {
   const { start, endExclusive } = eventDates(race)
+  const postponed = race.status.kind === 'postponed' ? race.status : null
+  const summary = postponed?.newStart === null ? `Postponed: ${race.name}` : race.name
+  const description = [race.summary, ...(postponed?.newStart ? [`Postponed from ${race.dates.start}`] : [])]
+    .filter((part) => part !== '')
+    .join('\n')
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
@@ -403,8 +409,8 @@ export const toIcs = (race: PublicRace): string => {
     `DTSTAMP:${compactDate(race.lastVerifiedOn)}T000000Z`,
     `DTSTART;VALUE=DATE:${compactDate(start)}`,
     `DTEND;VALUE=DATE:${compactDate(endExclusive)}`,
-    `SUMMARY:${icsText(race.name)}`,
-    ...(race.summary === '' ? [] : [`DESCRIPTION:${icsText(race.summary)}`]),
+    `SUMMARY:${icsText(summary)}`,
+    ...(description === '' ? [] : [`DESCRIPTION:${icsText(description)}`]),
     `LOCATION:${icsText(locationText(race.location))}`,
     `URL:${race.officialUrl}`,
     ...(race.status.kind === 'cancelled' ? ['STATUS:CANCELLED'] : []),
