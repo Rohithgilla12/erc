@@ -75,6 +75,41 @@ describe('toIcs', () => {
     expect(lines(toIcs(race({ status: { kind: 'cancelled' } })))).toContain('STATUS:CANCELLED')
   })
 
+  it('keeps a cancelled race on its date with a plain summary', () => {
+    const ics = toIcs(race({ status: { kind: 'cancelled' } }))
+    expect(lines(ics)).toContain('DTSTART;VALUE=DATE:20261206')
+    expect(lines(ics)).toContain('DTEND;VALUE=DATE:20261207')
+    expect(lines(ics)).toContain('SUMMARY:Hyderabad Trail Half')
+  })
+
+  it('starts a postponed race on its new date and names the original in the description', () => {
+    const ics = toIcs(race({ status: { kind: 'postponed', newStart: '2027-01-10' as LocalDate } }))
+    expect(lines(ics)).toContain('DTSTART;VALUE=DATE:20270110')
+    expect(lines(ics)).toContain('DTEND;VALUE=DATE:20270111')
+    expect(lines(ics)).toContain('SUMMARY:Hyderabad Trail Half')
+    expect(lines(ics)).toContain('DESCRIPTION:Rolling loops around the lake.\\nPostponed from 2026-12-06')
+  })
+
+  it('moves a postponed multi-day race by the same number of days', () => {
+    const ics = toIcs(
+      race({
+        dates: { start: '2026-11-06' as LocalDate, dayCount: 3 },
+        status: { kind: 'postponed', newStart: '2026-12-11' as LocalDate },
+      }),
+    )
+    expect(lines(ics)).toContain('DTSTART;VALUE=DATE:20261211')
+    expect(lines(ics)).toContain('DTEND;VALUE=DATE:20261214')
+    expect(lines(ics)).toContain('DESCRIPTION:Rolling loops around the lake.\\nPostponed from 2026-11-06')
+  })
+
+  it('keeps the original date but marks the summary when a postponed race has no new date', () => {
+    const ics = toIcs(race({ status: { kind: 'postponed', newStart: null } }))
+    expect(lines(ics)).toContain('DTSTART;VALUE=DATE:20261206')
+    expect(lines(ics)).toContain('DTEND;VALUE=DATE:20261207')
+    expect(lines(ics)).toContain('SUMMARY:Postponed: Hyderabad Trail Half')
+    expect(lines(ics)).toContain('DESCRIPTION:Rolling loops around the lake.')
+  })
+
   it.each([{ kind: 'scheduled' }, { kind: 'postponed', newStart: null }] as const)('writes no STATUS for a %o race', (status) => {
     expect(toIcs(race({ status })).includes('STATUS:')).toBe(false)
   })
