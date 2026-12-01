@@ -241,7 +241,7 @@ a.chip:active {
 }
 
 .race-card:active {
-  transform: scale(var(--press-scale));
+  transform: scale(var(--press-scale-card));
 }
 
 .date-tile {

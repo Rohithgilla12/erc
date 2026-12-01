@@ -49,7 +49,7 @@
 
 .plan-card:active,
 .resource-card:active {
-  transform: scale(var(--press-scale));
+  transform: scale(var(--press-scale-card));
 }
 
 .plan-card :is(h2, h3),

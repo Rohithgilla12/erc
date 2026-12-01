@@ -9,7 +9,7 @@
   --color-surface: #ffffff;
   --color-surface-sunken: #f1f1ee;
   --color-border: #e0e0db;
-  --color-border-strong: #b5b5ad;
+  --color-border-strong: #8d8d85;
   --color-text: #1b1b19;
   --color-text-muted: #5b5b55;
   /* Brand orange sampled from the ERC logo. It fails contrast as text on light backgrounds (2.3:1),
@@ -63,6 +63,7 @@
   --duration-sheet: 280ms;
   --stagger-step: 40ms;
   --press-scale: 0.97;
+  --press-scale-card: 0.98;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -71,7 +72,7 @@
     --color-surface: #1b1b19;
     --color-surface-sunken: #242421;
     --color-border: #31312d;
-    --color-border-strong: #55554e;
+    --color-border-strong: #696962;
     --color-text: #eeeeea;
     --color-text-muted: #a6a69e;
     --color-accent: #f28a1a;
