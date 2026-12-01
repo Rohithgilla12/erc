@@ -104,7 +104,7 @@
 }
 
 .athlete-card:active {
-  /* Already a gentler press than the card token, so the grid shrinks the least under a thumb. */
+  /* Lighter than --press-scale-card on purpose; the token would press harder. */
   transform: scale(0.99);
 }
 
