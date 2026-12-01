@@ -159,6 +159,13 @@ describe('googleCalendarUrl', () => {
     )
   })
 
+  it('gives a postponed race its new dates, as the ICS does', () => {
+    const url = googleCalendarUrl(
+      race({ dates: { start: '2026-11-06' as LocalDate, dayCount: 3 }, status: { kind: 'postponed', newStart: '2026-12-11' as LocalDate } }),
+    )
+    expect(url).toContain('&dates=20261211%2F20261214&')
+  })
+
   it('encodes characters that would otherwise split the query', () => {
     const url = googleCalendarUrl(race({ name: 'Run & Ride #1', summary: '', location: { kind: 'virtual' } }))
     expect(url).toContain('&text=Run%20%26%20Ride%20%231&')
