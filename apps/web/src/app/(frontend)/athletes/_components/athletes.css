@@ -104,6 +104,7 @@
 }
 
 .athlete-card:active {
+  /* Lighter than --press-scale-card on purpose; the token would press harder. */
   transform: scale(0.99);
 }
 

@@ -102,7 +102,7 @@
 .post-card:active,
 .video-card:active,
 .player-facade:active {
-  transform: scale(var(--press-scale));
+  transform: scale(var(--press-scale-card));
 }
 
 :is(.topic-card, .post-card, .video-card) :is(h2, h3) {
