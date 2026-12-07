@@ -1342,6 +1342,17 @@ export interface Shoe {
    */
   description: string;
   image?: (number | null) | Media;
+  currentVersion?: string | null;
+  support?: ('neutral' | 'stability') | null;
+  plate?: ('none' | 'nylon-plastic' | 'carbon') | null;
+  weightGrams?: number | null;
+  dropMm?: number | null;
+  heelStackMm?: number | null;
+  forefootStackMm?: number | null;
+  /**
+   * Who and what runs it suits, in a sentence.
+   */
+  bestFor?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -2243,6 +2254,14 @@ export interface ShoesSelect<T extends boolean = true> {
   category?: T;
   description?: T;
   image?: T;
+  currentVersion?: T;
+  support?: T;
+  plate?: T;
+  weightGrams?: T;
+  dropMm?: T;
+  heelStackMm?: T;
+  forefootStackMm?: T;
+  bestFor?: T;
   updatedAt?: T;
   createdAt?: T;
 }

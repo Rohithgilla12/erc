@@ -139,7 +139,18 @@ try {
   const shoe = await payload.create({
     collection: 'shoes',
     ...asStaff,
-    data: { slug: shoeSlug, brand: 'Checkbrand', model: `${token} Trainer`, category: 'road-daily', description: `Check shoe ${run}` },
+    data: {
+      slug: shoeSlug,
+      brand: 'Checkbrand',
+      model: `${token} Trainer`,
+      category: 'road-daily',
+      description: `Check shoe ${run}`,
+      support: 'stability',
+      weightGrams: 281,
+      dropMm: 9,
+      heelStackMm: 38.5,
+      bestFor: `Easy days for ${token}`,
+    },
   })
   shoeId = shoe.id
   const race = await row<{ id: number }>(sql`
@@ -213,6 +224,10 @@ try {
   expect("a member with a public athlete profile shows by that name, linked to it", (await html(shoePath)).includes(`href="/athletes/revchk-asha-${run}"`), true)
   expect('the list page shows the shoe with its rating', await pageShows('/shoes', `${token} Trainer`), true)
   expect('the category filter keeps it under road, daily and leaves it out of trail', [text(await html('/shoes?category=road-daily')).includes(`${token} Trainer`), text(await html('/shoes?category=trail')).includes(`${token} Trainer`)], [true, false])
+  expect('the support filter keeps it under stability and leaves it out of neutral', [text(await html('/shoes?support=stability')).includes(`${token} Trainer`), text(await html('/shoes?support=neutral&category=road-daily')).includes(`${token} Trainer`)], [true, false])
+  expect('the list shows its support, weight and drop', text(await html('/shoes?support=stability')).includes(`${token} Trainer`) && text(await html('/shoes?support=stability')).includes('Stability, 281 g, 9 mm drop'), true)
+  const specText = text(await html(shoePath))
+  expect('the shoe page lists the specs it has and leaves out the rest', [specText.includes("Weight 281 g (men's US 9)"), specText.includes('Stack height 38.5 mm heel'), specText.includes(`Easy days for ${token}`), specText.includes('Plate')], [true, true, true, false])
 
   const approvedRest = await rest(`/api/reviews?depth=2&where[title][equals]=${encodeURIComponent(benTitle)}`)
   const approvedDoc = (JSON.parse(approvedRest.raw) as { docs: Record<string, unknown>[] }).docs[0] ?? {}

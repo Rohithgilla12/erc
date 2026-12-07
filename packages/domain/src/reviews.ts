@@ -12,6 +12,62 @@ export type ShoeCategory = (typeof SHOE_CATEGORIES)[number]['key']
 
 export const parseShoeCategory = (raw: unknown): ShoeCategory | null => SHOE_CATEGORIES.find(({ key }) => key === firstOf(raw))?.key ?? null
 
+export const SHOE_SUPPORT = [
+  { key: 'neutral', label: 'Neutral' },
+  { key: 'stability', label: 'Stability' },
+] as const
+export type ShoeSupport = (typeof SHOE_SUPPORT)[number]['key']
+
+export const parseShoeSupport = (raw: unknown): ShoeSupport | null => SHOE_SUPPORT.find(({ key }) => key === firstOf(raw))?.key ?? null
+
+export const SHOE_PLATES = [
+  { key: 'none', label: 'No plate' },
+  { key: 'nylon-plastic', label: 'Nylon or plastic plate' },
+  { key: 'carbon', label: 'Carbon plate' },
+] as const
+export type ShoePlate = (typeof SHOE_PLATES)[number]['key']
+
+/** Weight is for a men's US 9; stack heights and drop are in millimetres. Anything unknown is null. */
+export type ShoeSpecs = {
+  currentVersion: string | null
+  support: ShoeSupport | null
+  weightGrams: number | null
+  dropMm: number | null
+  heelStackMm: number | null
+  forefootStackMm: number | null
+  plate: ShoePlate | null
+}
+
+export type ShoeSpecRow = { label: string; value: string }
+
+const decimal = (value: number) => String(Math.round(value * 10) / 10)
+const mm = (value: number) => `${decimal(value)} mm`
+const labelIn = <K extends string>(list: readonly { key: K; label: string }[], key: K) => list.find((item) => item.key === key)?.label ?? key
+
+const stackOf = (heel: number | null, forefoot: number | null) =>
+  [heel === null ? null : `${mm(heel)} heel`, forefoot === null ? null : `${mm(forefoot)} forefoot`].filter((part) => part !== null).join(', ')
+
+/** The spec rows a shoe has values for, in reading order; an unknown value leaves its row out. */
+export const shoeSpecRows = (specs: ShoeSpecs): ShoeSpecRow[] => {
+  const rows: (ShoeSpecRow | null)[] = [
+    specs.currentVersion ? { label: 'Current version', value: specs.currentVersion } : null,
+    specs.support ? { label: 'Support', value: labelIn(SHOE_SUPPORT, specs.support) } : null,
+    specs.weightGrams === null ? null : { label: 'Weight', value: `${decimal(specs.weightGrams)} g (men's US 9)` },
+    specs.dropMm === null ? null : { label: 'Heel-to-toe drop', value: mm(specs.dropMm) },
+    specs.heelStackMm === null && specs.forefootStackMm === null ? null : { label: 'Stack height', value: stackOf(specs.heelStackMm, specs.forefootStackMm) },
+    specs.plate ? { label: 'Plate', value: labelIn(SHOE_PLATES, specs.plate) } : null,
+  ]
+  return rows.filter((row) => row !== null)
+}
+
+/** The short line under a shoe in a list: support, weight and drop, whichever are known. */
+export const shoeSummary = (specs: Pick<ShoeSpecs, 'support' | 'weightGrams' | 'dropMm'>): string[] =>
+  [
+    specs.support ? labelIn(SHOE_SUPPORT, specs.support) : null,
+    specs.weightGrams === null ? null : `${decimal(specs.weightGrams)} g`,
+    specs.dropMm === null ? null : `${mm(specs.dropMm)} drop`,
+  ].filter((part) => part !== null)
+
 /** What a review is about. The collection stores it as a polymorphic relationship, so exactly one subject is set. */
 export type ReviewSubject = { kind: 'shoes'; id: Id<'shoes'> } | { kind: 'races'; id: Id<'races'> }
 export type ReviewSubjectKind = ReviewSubject['kind']

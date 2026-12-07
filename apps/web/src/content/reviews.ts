@@ -1,8 +1,8 @@
 import config from '@payload-config'
-import { subjectKeyOf, type HttpsUrl, type Id, type Instant, type Rating, type ReviewSubject, type ShoeCategory, type Slug } from '@erc/domain'
+import { subjectKeyOf, type HttpsUrl, type Id, type Instant, type Rating, type ReviewSubject, type ShoeCategory, type ShoeSpecs, type ShoeSupport, type Slug } from '@erc/domain'
 import { sql } from '@payloadcms/db-postgres/drizzle'
 import { unstable_cache } from 'next/cache'
-import { getPayload, type Payload } from 'payload'
+import { getPayload, type Payload, type Where } from 'payload'
 import { cache } from 'react'
 
 import { collectionTag } from '@/cms/revalidate'
@@ -28,6 +28,8 @@ export type PublicShoe = {
   model: string
   category: ShoeCategory
   description: string
+  specs: ShoeSpecs
+  bestFor: string | null
   image: { url: HttpsUrl; alt: string } | null
   rating: RatingSummary
 }
@@ -77,29 +79,40 @@ const shoeOf = (doc: ShoeDoc, ratings: Map<string, RatingSummary>): PublicShoe =
     model: doc.model,
     category: doc.category,
     description: doc.description,
+    specs: {
+      currentVersion: doc.currentVersion || null,
+      support: doc.support ?? null,
+      weightGrams: doc.weightGrams ?? null,
+      dropMm: doc.dropMm ?? null,
+      heelStackMm: doc.heelStackMm ?? null,
+      forefootStackMm: doc.forefootStackMm ?? null,
+      plate: doc.plate ?? null,
+    },
+    bestFor: doc.bestFor || null,
     image: url && typeof doc.image === 'object' && doc.image ? { url, alt: doc.image.alt ?? `${doc.brand} ${doc.model}` } : null,
     rating: ratings.get(keyOfShoe(doc.id)) ?? NO_RATINGS,
   }
 }
 
-async function readShoes(category: ShoeCategory | null): Promise<PublicShoe[]> {
+async function readShoes(category: ShoeCategory | null, support: ShoeSupport | null): Promise<PublicShoe[]> {
   const payload = await getPayload({ config })
+  const filters: Where[] = [...(category ? [{ category: { equals: category } }] : []), ...(support ? [{ support: { equals: support } }] : [])]
   const { docs } = await payload.find({
     collection: 'shoes',
     overrideAccess: false,
     depth: 1,
     pagination: false,
     sort: ['brand', 'model'],
-    ...(category ? { where: { category: { equals: category } } } : {}),
+    ...(filters.length > 0 ? { where: { and: filters } } : {}),
   })
   const ratings = await ratingSummaries(payload, docs.map((doc) => keyOfShoe(doc.id)))
   return docs.map((doc) => shoeOf(doc, ratings))
 }
 
-const cachedShoes = cached(readShoes, 'shoes:list', ['shoes', 'reviews', 'media'])
+const cachedShoes = cached(readShoes, 'shoes:list:specs', ['shoes', 'reviews', 'media'])
 
-/** Every listed shoe in brand order, with its approved ratings; one category when asked. */
-export const getShoes = (category: ShoeCategory | null) => cachedShoes(category)
+/** Every listed shoe in brand order, with its approved ratings; one category or support type when asked. */
+export const getShoes = (category: ShoeCategory | null, support: ShoeSupport | null) => cachedShoes(category, support)
 
 async function readShoe(slug: string): Promise<PublicShoe | null> {
   const payload = await getPayload({ config })
@@ -118,7 +131,7 @@ const readShoeSlugs = cached(
   ['shoes'],
 )
 
-const cachedShoe = cached(readShoe, 'shoes:get', ['shoes', 'reviews', 'media'])
+const cachedShoe = cached(readShoe, 'shoes:get:specs', ['shoes', 'reviews', 'media'])
 
 /** A shoe by slug. Unknown slugs are answered from the cached slug list, so a made-up URL adds no cache entry. */
 export const getShoe = cache(async (slug: string): Promise<PublicShoe | null> => ((await readShoeSlugs()).includes(slug) ? cachedShoe(slug) : null))
