@@ -264,3 +264,27 @@ export const answerQuestionAction = guarded(async (_previous: FeedbackFormState,
   return { values, saved: 'Answer saved. It shows on the race page now.' }
 }, typedAgain)
 
+/** The like button's state: the member's like and the public count, or why the last press did not take. */
+export type NewsLikeState = { liked: boolean; count: number; notice?: string }
+
+export const likeNewsAction = guarded(
+  async (previous: NewsLikeState, form: FormData): Promise<NewsLikeState> => {
+    const caller = await currentCaller()
+    if (caller.kind !== 'member') redirect('/sign-in')
+    const done = await run('likeNews', caller, fieldsOf(form))
+    return done.ok ? { liked: done.data.liked, count: done.data.count } : { liked: previous.liked, count: previous.count, notice: done.error.message }
+  },
+  (previous) => ({ liked: previous.liked, count: previous.count, notice: ACTION_FAILED }),
+)
+
+export const commentOnNewsAction = guarded(async (_previous: FeedbackFormState, form: FormData): Promise<FeedbackFormState> => {
+  const values = fieldsOf(form)
+  const caller = await currentCaller()
+  if (caller.kind !== 'member') redirect('/sign-in')
+  const done = await run('commentOnNews', caller, values)
+  if (!done.ok) return refusedWith(values, done.error)
+  // Shows the new comment in the member's own waiting list on the page.
+  revalidatePath(done.data.news.path)
+  return { values: { ...values, text: '' }, saved: 'Thanks. Your comment shows here once a club volunteer has checked it.' }
+}, typedAgain)
+

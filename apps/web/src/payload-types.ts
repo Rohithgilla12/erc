@@ -90,6 +90,7 @@ export interface Config {
     shoes: Shoe;
     reviews: Review;
     questions: Question;
+    newsComments: NewsComment;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -120,6 +121,7 @@ export interface Config {
     shoes: ShoesSelect<false> | ShoesSelect<true>;
     reviews: ReviewsSelect<false> | ReviewsSelect<true>;
     questions: QuestionsSelect<false> | QuestionsSelect<true>;
+    newsComments: NewsCommentsSelect<false> | NewsCommentsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -791,6 +793,8 @@ export interface Video {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Drafts filed by the feed ingest have no summary yet and cannot be published until someone writes one.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "news".
  */
@@ -802,9 +806,13 @@ export interface News {
    */
   slug: string;
   /**
-   * What happened and why a club runner should care, in your own words. Up to 280 characters.
+   * What happened and why a club runner should care, in your own words. Up to 280 characters. Required before publishing.
    */
   summary: string;
+  /**
+   * Where it shows on /news. Gear is new shoes and kit; official notices are from AFI, SAI, the ministry, or a state sports body.
+   */
+  category?: ('running' | 'cycling' | 'gear' | 'official') | null;
   sourceUrl: string;
   /**
    * Who published it, such as the organiser or a newspaper.
@@ -815,6 +823,14 @@ export interface News {
    */
   relatedRace?: (number | null) | Race;
   publishedOn: string;
+  /**
+   * Filed by the news ingest. Before publishing, write the headline and summary in your own words, check the facts and the date at the source, and replace a Google News link with the story’s own address.
+   */
+  ingest?: {
+    feed?: string | null;
+    originalTitle?: string | null;
+    fetchedAt?: string | null;
+  };
   workflow?:
     | {
         [k: string]: unknown;
@@ -1619,6 +1635,39 @@ export interface Question {
   createdAt: string;
 }
 /**
+ * Comments members leave on news items. Approve to show one under its item.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "newsComments".
+ */
+export interface NewsComment {
+  id: number;
+  news: number | News;
+  member: number | Member;
+  text: string;
+  moderation: {
+    state: 'submitted' | 'approved' | 'rejected';
+    /**
+     * Who sent a public submission. Empty when staff added the record.
+     */
+    submitter?: {
+      name?: string | null;
+      email?: string | null;
+    };
+    submittedAt?: string | null;
+    decidedBy?: (number | null) | Staff;
+    decidedAt?: string | null;
+    reason?: string | null;
+  };
+  /**
+   * Applied when you save.
+   */
+  moderationDecision?: ('approve' | 'reject') | null;
+  rejectionReason?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -1733,6 +1782,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'questions';
         value: number | Question;
+      } | null)
+    | ({
+        relationTo: 'newsComments';
+        value: number | NewsComment;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -2093,10 +2146,18 @@ export interface NewsSelect<T extends boolean = true> {
   headline?: T;
   slug?: T;
   summary?: T;
+  category?: T;
   sourceUrl?: T;
   sourceName?: T;
   relatedRace?: T;
   publishedOn?: T;
+  ingest?:
+    | T
+    | {
+        feed?: T;
+        originalTitle?: T;
+        fetchedAt?: T;
+      };
   workflow?: T;
   reviewRequest?: T;
   reviewNote?: T;
@@ -2548,6 +2609,34 @@ export interface QuestionsSelect<T extends boolean = true> {
   answer?: T;
   answeredBy?: T;
   answeredAt?: T;
+  moderation?:
+    | T
+    | {
+        state?: T;
+        submitter?:
+          | T
+          | {
+              name?: T;
+              email?: T;
+            };
+        submittedAt?: T;
+        decidedBy?: T;
+        decidedAt?: T;
+        reason?: T;
+      };
+  moderationDecision?: T;
+  rejectionReason?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "newsComments_select".
+ */
+export interface NewsCommentsSelect<T extends boolean = true> {
+  news?: T;
+  member?: T;
+  text?: T;
   moderation?:
     | T
     | {

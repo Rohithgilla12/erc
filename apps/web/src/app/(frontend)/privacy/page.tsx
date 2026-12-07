@@ -4,6 +4,7 @@ import React from 'react'
 
 import { UNCONFIRMED_KEPT_MS } from '@/content/newsletter'
 
+import { NEWS_STRIP_COOKIE_MAX_AGE_S } from '../news/_components/news-strip-cookie'
 import { CLUB, PRIVACY_NOTICE } from '../site-nav'
 
 const DESCRIPTION = `What personal data ${CLUB.name} collects through this website, why, how long we keep it, who handles it for us, and how to see, correct, or erase it.`
@@ -87,6 +88,14 @@ export default function PrivacyPage() {
           shown. Once shown, it appears under your athlete name if your athlete profile is public, and as &ldquo;ERC
           member&rdquo; if not. Your email address is never shown.
         </p>
+        <h3>News likes and comments</h3>
+        <p>
+          If you like a news item, we store that you liked it with your account; only the total number of likes is shown. If
+          you comment on one, we store your comment with your account, and it is shown the same way as a review, once club staff
+          have checked it. If you close the news strip on the home page, your browser keeps a cookie listing the items you
+          closed so the strip stays closed. It holds nothing about you and expires after{' '}
+          {days(NEWS_STRIP_COOKIE_MAX_AGE_S * 1000)}.
+        </p>
         <h3>Keeping the forms safe</h3>
         <p>
           To limit how often one connection can send the forms, we store a keyed hash of the network each form was sent from, with
@@ -127,6 +136,10 @@ export default function PrivacyPage() {
           <li>
             A review stays until you delete it or your account is erased. A race question stays until your account is erased;
             ask us and we will delete one sooner. Staff can also take either down.
+          </li>
+          <li>
+            A like stays until you take it back or your account is erased. A news comment stays until your account is erased;
+            ask us and we will delete one sooner. Staff can also take one down.
           </li>
           <li>Your home city stays until you change it or your account is erased.</li>
           <li>

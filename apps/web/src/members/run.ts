@@ -39,6 +39,7 @@ import { googleSignInOpen } from './google'
 import { clearIntake, readAthleteIntake, readIntake, saveIntake } from './intake'
 import { answerQuestion, askQuestion, coachQuestions, deleteReview, myReviews, writeReview, type AnswerRefusal, type QuestionRefusal, type ReviewRefusal } from './reviews'
 import { readHomeCity, saveHomeCity } from './home-city'
+import { commentOnNews, myNewsActivity, setNewsLike, type NewsRefusal } from './news'
 import { readRunDetail } from './run-metrics'
 import { emailSignInOpen, startSignIn, verifySignIn, type StartRefusal, type VerifyRefusal } from './sign-in'
 import { listSessions, resolveSession, revokeOwnSession, revokeSession, SESSION_COOKIE, type MemberSession } from './session'
@@ -115,6 +116,11 @@ const QUESTION_REFUSALS: Record<QuestionRefusal, OpFailure> = {
 const ANSWER_REFUSALS: Record<AnswerRefusal, OpFailure> = {
   no_question: { code: 'not_found', message: 'That question is not open for answers. Staff may have taken it down.' },
   answered_by_someone_else: { code: 'conflict', message: 'Someone else has already answered this question.' },
+}
+
+const NEWS_REFUSALS: Record<NewsRefusal, OpFailure> = {
+  no_news: { code: 'not_found', message: 'That news item is not published any more.' },
+  too_many: { code: 'rate_limited', message: 'You have left a lot of comments in the last hour. Please wait a while before writing more.' },
 }
 
 const athleteResult =<T>(result: Result<T, AthleteRefusal>, member: MemberSession['member']): Result<OwnerOnly<T>, OpFailure> =>
@@ -247,6 +253,15 @@ const IMPLEMENTATIONS: Implementations = {
     const answered = await answerQuestion(await getPayload({ config }), session.coachId, input)
     return answered.ok ? answered : err(ANSWER_REFUSALS[answered.error])
   },
+  likeNews: async ({ session }, input) => {
+    const liked = await setNewsLike(await getPayload({ config }), session.member, input)
+    return liked.ok ? ok(ownedBy(session.member, liked.value)) : err(NEWS_REFUSALS[liked.error])
+  },
+  commentOnNews: async ({ session }, input) => {
+    const commented = await commentOnNews(await getPayload({ config }), session.member, input)
+    return commented.ok ? ok(ownedBy(session.member, commented.value)) : err(NEWS_REFUSALS[commented.error])
+  },
+  myNewsActivity: async ({ session }, input) => ok(ownedBy(session.member, await myNewsActivity(await getPayload({ config }), session.member, input.news))),
 }
 
 /**

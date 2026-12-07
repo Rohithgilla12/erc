@@ -31,6 +31,6 @@ export const CLUB = {
 } as const
 
 /** Linked from the footer, both forms, and the confirmation email. Change `updated` whenever the notice's text changes. */
-export const PRIVACY_NOTICE = { href: '/privacy', updated: '2026-11-27T18:00:00+05:30' } as const
+export const PRIVACY_NOTICE = { href: '/privacy', updated: '2026-12-07T17:00:00+05:30' } as const
 
 export const isCurrentSection = (pathname: string, href: string) => pathname === href || pathname.startsWith(`${href}/`)
