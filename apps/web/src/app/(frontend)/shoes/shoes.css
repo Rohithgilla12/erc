@@ -18,6 +18,22 @@
 .shoe-filter-groups {
   display: grid;
   gap: var(--space-3);
+  min-width: 0;
+}
+
+.shoe-filter-group {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.shoe-filter-label {
+  margin: 0;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
 }
 
 .shoe-filters {
@@ -29,10 +45,100 @@
   list-style: none;
 }
 
-.shoe-filters .pill[aria-current='page'] {
+.shoe-filters .pill {
+  padding: 0 var(--space-3);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+.shoe-filters .pill[aria-current] {
   border-color: var(--color-text);
   background: var(--color-text);
   color: var(--color-bg);
+}
+
+.shoe-filters .pill[aria-disabled='true'] {
+  border-style: dashed;
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+/* Five rows of wrapped pills would push the shoes below the fold on a phone, so each group scrolls sideways instead. */
+@media (max-width: 39.99rem) {
+  .shoe-filters {
+    flex-wrap: nowrap;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .shoe-filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .shoe-filters li {
+    flex: none;
+  }
+}
+
+@media (min-width: 40rem) {
+  .shoe-filter-group {
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-3);
+  }
+}
+
+.shoe-count {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.shoe-count strong {
+  color: var(--color-text);
+  font-weight: var(--weight-medium);
+}
+
+.shoe-market {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.shoe-price {
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+
+.shoe-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem var(--space-2);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  line-height: 1.4;
+}
+
+.shoe-badge-new {
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-text);
+}
+
+.shoe-badge-away {
+  border-style: dashed;
+  color: var(--color-text-muted);
 }
 
 .shoe-list {
@@ -83,6 +189,10 @@
   color: var(--color-text-muted);
 }
 
+.shoe-brand a {
+  color: inherit;
+}
+
 .shoe-description {
   margin: 0;
   display: -webkit-box;
@@ -99,6 +209,7 @@
 }
 
 .shoe-best-for,
+.shoe-buy,
 .shoe-specs {
   display: grid;
   gap: var(--space-3);
@@ -106,9 +217,30 @@
 }
 
 .shoe-best-for h2,
+.shoe-buy h2,
 .shoe-specs h2 {
   margin: 0;
   font-size: var(--text-lg);
+}
+
+.shoe-buy-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.shoe-buy-note,
+.shoe-lab-review {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.shoe-lab-review a {
+  color: var(--color-text);
 }
 
 .shoe-best-for p {

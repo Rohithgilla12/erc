@@ -11,7 +11,7 @@ import { readFile, stat } from 'node:fs/promises'
 import config from '@payload-config'
 import { sql } from '@payloadcms/db-postgres'
 import type { Envelope } from '@erc/contract'
-import { QUESTIONS_PER_HOUR, REVIEWS_PER_HOUR, type CoachId, type Id, type MemberId } from '@erc/domain'
+import { QUESTIONS_PER_HOUR, REVIEWS_PER_HOUR, todayIn, type CoachId, type Id, type MemberId } from '@erc/domain'
 import { getPayload } from 'payload'
 
 import { collectionTag, refreshRunningSite } from '@/cms/revalidate'
@@ -150,6 +150,15 @@ try {
       dropMm: 9,
       heelStackMm: 38.5,
       bestFor: `Easy days for ${token}`,
+      mrpInr: 12999,
+      priceCheckedOn: '2026-12-01',
+      releasedOn: todayIn('Asia/Kolkata'),
+      availableInIndia: 'sold',
+      buyLinks: [
+        { retailer: 'Checkbrand India', url: 'https://example.com/trainer?colour=blue' },
+        { retailer: 'Checkshop', url: 'https://example.org/p/1', affiliate: true },
+      ],
+      labReviewUrl: 'https://runrepeat.com/checkbrand-trainer',
     },
   })
   shoeId = shoe.id
@@ -226,7 +235,40 @@ try {
   expect('the category filter keeps it under road, daily and leaves it out of trail', [text(await html('/shoes?category=road-daily')).includes(`${token} Trainer`), text(await html('/shoes?category=trail')).includes(`${token} Trainer`)], [true, false])
   expect('the support filter keeps it under stability and leaves it out of neutral', [text(await html('/shoes?support=stability')).includes(`${token} Trainer`), text(await html('/shoes?support=neutral&category=road-daily')).includes(`${token} Trainer`)], [true, false])
   expect('the list shows its support, weight and drop', text(await html('/shoes?support=stability')).includes(`${token} Trainer`) && text(await html('/shoes?support=stability')).includes('Stability, 281 g, 9 mm drop'), true)
-  const specText = text(await html(shoePath))
+  const listed = async (query: string) => text(await html(`/shoes?${query}`)).includes(`${token} Trainer`)
+  expect(
+    'the price, brand, new release and India filters keep it in its own band and out of the others',
+    [await listed('price=12000-16000'), await listed('price=under-8000'), await listed('brand=checkbrand'), await listed('release=new'), await listed('india=sold'), await listed('india=not-sold')],
+    [true, false, true, true, true, false],
+  )
+  expect('the new filters combine with category and support', [await listed('category=road-daily&support=stability&price=12000-16000&brand=checkbrand&release=new&india=sold'), await listed('category=trail&brand=checkbrand')], [true, false])
+  const cardHtml = await html('/shoes?brand=checkbrand')
+  const card = text(cardHtml)
+  expect(
+    'the card shows the MRP and a new release badge, without the day it was checked or a not-sold badge',
+    [card.includes('MRP ₹12,999'), cardHtml.includes('shoe-badge-new'), card.includes('checked on'), cardHtml.includes('shoe-badge-away')],
+    [true, true, false, false],
+  )
+  const shoeHtml = await html(shoePath)
+  const buyLink = shoeHtml.match(/<a[^>]*href="https:\/\/example\.com\/trainer[^"]*"[^>]*>/)?.[0] ?? ''
+  const affiliateLink = shoeHtml.match(/<a[^>]*href="https:\/\/example\.org\/p\/1[^"]*"[^>]*>/)?.[0] ?? ''
+  expect(
+    'a buy link carries the UTM tags and the outbound event, and only an affiliate link is sponsored',
+    [
+      buyLink.includes(`href="https://example.com/trainer?colour=blue&amp;utm_source=endurancerunclub&amp;utm_medium=shoe-buy&amp;utm_campaign=shoes&amp;utm_content=${shoeSlug}"`),
+      buyLink.includes('rel="noopener"'),
+      buyLink.includes('data-umami-event="outbound-click"') && buyLink.includes('data-umami-event-retailer="Checkbrand India"'),
+      affiliateLink.includes('rel="noopener sponsored"'),
+    ],
+    [true, true, true, true],
+  )
+  expect('the lab review link names its publisher and is tagged', /href="https:\/\/runrepeat\.com\/checkbrand-trainer\?utm_source=endurancerunclub&amp;utm_medium=lab-review[^"]*"[^>]*>Read the lab review on RunRepeat</.test(shoeHtml), true)
+  const specText = text(shoeHtml)
+  expect(
+    'the shoe page gives the MRP with the day it was checked, the release month and India availability',
+    [specText.includes('MRP ₹12,999, checked on 1 December 2026'), /Released (January|February|March|April|May|June|July|August|September|October|November|December) \d{4}/.test(specText), specText.includes('In India Sold in India'), specText.includes('Buy at Checkbrand India')],
+    [true, true, true, true],
+  )
   expect('the shoe page lists the specs it has and leaves out the rest', [specText.includes("Weight 281 g (men's US 9)"), specText.includes('Stack height 38.5 mm heel'), specText.includes(`Easy days for ${token}`), specText.includes('Plate')], [true, true, true, false])
 
   const approvedRest = await rest(`/api/reviews?depth=2&where[title][equals]=${encodeURIComponent(benTitle)}`)
