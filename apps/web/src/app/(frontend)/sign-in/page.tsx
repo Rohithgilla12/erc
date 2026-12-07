@@ -1,3 +1,4 @@
+import { parseReturnPath } from '@erc/domain'
 import type { Metadata } from 'next'
 import { redirect } from 'next/navigation'
 import React from 'react'
@@ -23,11 +24,15 @@ const GOOGLE_NOTICES: Record<string, string> = {
   linked_elsewhere: 'That account is already linked to a different Google account. Sign in with that one, or with an emailed code.',
 }
 
-type Props = { searchParams: Promise<{ google?: string | string[] }> }
+type Props = { searchParams: Promise<{ google?: string | string[]; next?: string | string[] }> }
 
-function GoogleSignIn() {
+/** Pages that need a member send visitors here with `next`, so signing in takes them back to what they asked for. */
+const NEXT_NOTICE = 'Sign in to see that page. Athlete profiles are for club members.'
+
+function GoogleSignIn({ next }: { next: string | null }) {
   return (
     <form className="member-form" method="post" action="/api/v1/google/start">
+      {next ? <input type="hidden" name="next" value={next} /> : null}
       <div className="member-field">
         <label className="member-check">
           <input name="over18" type="checkbox" value="on" required />
@@ -47,8 +52,10 @@ function GoogleSignIn() {
 }
 
 export default async function SignInPage({ searchParams }: Props) {
+  const search = await searchParams
+  const next = parseReturnPath(search.next)
   const caller = await currentCaller()
-  if (caller.kind === 'member') redirect('/me')
+  if (caller.kind === 'member') redirect(next ?? '/me')
   const google = googleSignInOpen()
   const email = emailSignInOpen()
   if (!google && !email) {
@@ -59,7 +66,7 @@ export default async function SignInPage({ searchParams }: Props) {
       </div>
     )
   }
-  const reason = (await searchParams).google
+  const reason = search.google
   const notice = typeof reason === 'string' ? GOOGLE_NOTICES[reason] : undefined
   return (
     <div className="page member-page">
@@ -69,12 +76,13 @@ export default async function SignInPage({ searchParams }: Props) {
           {notice}
         </p>
       ) : null}
-      {google ? <GoogleSignIn /> : null}
+      {next?.startsWith('/athletes') && !notice ? <p className="member-lede">{NEXT_NOTICE}</p> : null}
+      {google ? <GoogleSignIn next={next} /> : null}
       {google && email ? <p className="member-lede">Or, without Google:</p> : null}
       {email ? (
         <>
           <p className="member-lede">Enter your email address and we will send you a six-digit code. There is no password.</p>
-          <SignInForm initial={{ step: 'email', token: issueFormToken('sign-in'), email: '' }} />
+          <SignInForm initial={{ step: 'email', token: issueFormToken('sign-in'), email: '', next }} />
         </>
       ) : null}
     </div>

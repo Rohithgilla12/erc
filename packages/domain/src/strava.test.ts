@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import type { MemberId } from './members'
-import { overBudget, parseRateLimits, parseStravaActivityId, parseStravaDetail, parseStravaStreams, parseStravaSummary } from './strava'
+import { overBudget, parseRateLimits, parseStravaActivityId, parseStravaDetail, parseStravaStreams, parseStravaSummary, stravaActivityUrl } from './strava'
 
 const member = 7 as MemberId
 
@@ -184,6 +184,15 @@ describe('parseStravaActivityId', () => {
     for (const raw of [0, -1, 1.5, '01', '', 'abc', null, undefined, '99999999999999999']) {
       expect(parseStravaActivityId(raw).ok).toBe(false)
     }
+  })
+})
+
+describe('stravaActivityUrl', () => {
+  it('links a Strava run to its activity page', () => {
+    expect(stravaActivityUrl('strava:12345678')).toBe('https://www.strava.com/activities/12345678')
+  })
+  it('links nothing else', () => {
+    expect([stravaActivityUrl('manual:abc'), stravaActivityUrl('strava:'), stravaActivityUrl('strava:12/../x'), stravaActivityUrl('12345')]).toEqual([null, null, null, null])
   })
 })
 

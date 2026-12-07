@@ -1,5 +1,21 @@
 import { describe, expect, it } from 'vitest'
-import { parseLinkHref, parseTextLinkHref } from './index'
+import { parseLinkHref, parseReturnPath, parseTextLinkHref, signInPath } from './index'
+
+describe('parseReturnPath', () => {
+  it('returns a path on this site, with its query', () => {
+    for (const path of ['/athletes', '/athletes/priya-reddy', '/athletes?state=telangana', '/me/intake']) expect(parseReturnPath(path)).toBe(path)
+  })
+
+  it('refuses another site, sign-in itself, the API, and anything that is not a path', () => {
+    for (const path of ['//evil.example', '/\\evil.example', 'https://evil.example/', 'athletes', '', '/sign-in', '/sign-in?next=/me', '/api/v1/me', '/a b', `/${'x'.repeat(600)}`, null, ['/me'], 7]) {
+      expect(parseReturnPath(path)).toBeNull()
+    }
+  })
+
+  it('builds the sign-in link, and leaves out a return path it would refuse', () => {
+    expect([signInPath('/athletes/priya-reddy'), signInPath('//evil.example'), signInPath()]).toEqual(['/sign-in?next=%2Fathletes%2Fpriya-reddy', '/sign-in', '/sign-in'])
+  })
+})
 
 describe('parseLinkHref', () => {
   it('accepts paths on this site and https links', () => {

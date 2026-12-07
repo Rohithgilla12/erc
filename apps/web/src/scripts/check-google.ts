@@ -58,16 +58,17 @@ const cookieOf = (response: Response, name: string) => {
   return line === undefined ? undefined : line.slice(name.length + 1).split(';')[0]
 }
 
-async function start(over18: boolean, origin: string | null = SITE, body?: BodyInit) {
+async function start(over18: boolean, origin: string | null = SITE, body?: BodyInit, next?: string) {
   const form = new FormData()
   if (over18) form.set('over18', 'on')
+  if (next !== undefined) form.set('next', next)
   const headers: Record<string, string> = origin === null ? {} : { origin }
   return startPost(new Request(`${SITE}/api/v1/google/start`, { method: 'POST', body: body ?? form, headers }))
 }
 
 /** A fresh start, then the callback with whatever the test overrides. */
-async function roundTrip(claims: (nonce: string) => Claims, options: { state?: string; handoff?: string; extraCookie?: string; code?: string | null } = {}) {
-  const started = await start(true)
+async function roundTrip(claims: (nonce: string) => Claims, options: { state?: string; handoff?: string; extraCookie?: string; code?: string | null; next?: string } = {}) {
+  const started = await start(true, SITE, undefined, options.next)
   const location = new URL(started.headers.get('location') ?? '')
   const handoff = options.handoff ?? cookieOf(started, GOOGLE_HANDOFF_COOKIE) ?? ''
   nextClaims = claims(location.searchParams.get('nonce') ?? '')
@@ -163,6 +164,9 @@ try {
   const { rows: sessions } = await payload.db.drizzle.execute(sql`SELECT count(*)::int AS n FROM member_sessions WHERE member_id = ${member?.id ?? 0}`)
   expect('one live session remains', (sessions[0] as { n: number }).n, 1)
   expect('the second sign-in also lands on /me', back(again), `${SITE}/me`)
+  expect('a sign-in started from an athlete page returns there', back(await roundTrip(good(newAddress), { next: '/athletes?state=telangana' })), `${SITE}/athletes?state=telangana`)
+  expect('a return path to another site is ignored', back(await roundTrip(good(newAddress), { next: '//evil.example/x' })), `${SITE}/me`)
+  expect('refusing for the age box keeps the return path', (await start(false, SITE, undefined, '/athletes')).headers.get('location'), `${SITE}/sign-in?next=%2Fathletes&google=age`)
 
   const renamed = await roundTrip(good(`renamed-${runId}@example.com`, `sub-${newAddress}`))
   expect('a linked Google account signs in to its member even after its address changes', (await resolveSession(payload, cookieOf(renamed, SESSION_COOKIE) ?? '', 'cookie'))?.member, member?.id)

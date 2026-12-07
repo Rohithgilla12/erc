@@ -109,7 +109,7 @@ async function sitemapCases() {
   expect('no filtered or paginated view is listed', paths.filter((path) => path.includes('?')), [])
   expect(
     'the static sections and site pages are listed',
-    ['/', '/races', '/learn', '/videos', '/plans', '/athletes', '/coaching', '/about', '/contact', '/resources', '/privacy'].filter((path) => !listed.has(path)),
+    ['/', '/races', '/learn', '/videos', '/plans', '/coaching', '/about', '/contact', '/resources', '/privacy'].filter((path) => !listed.has(path)),
     [],
   )
   expect('the published post is listed', listed.has(`/learn/${slugs.live}`), true)
@@ -117,12 +117,8 @@ async function sitemapCases() {
   expect('a noindex post is not listed', listed.has(`/learn/${slugs.hidden}`), false)
   expect('a draft video is not listed', listed.has(`/videos/${slugs.video}`), false)
 
-  const athletes = await payload.find({ collection: 'athletes', depth: 0, pagination: false, select: { slug: true, moderation: true, visibility: true } })
-  const privateAthletes = athletes.docs.filter((a) => a.moderation.state !== 'approved' || a.visibility.profile !== 'public').map((a) => a.slug)
-  const publicAthletes = athletes.docs.map((a) => a.slug).filter((slug) => !privateAthletes.includes(slug))
-  expect('there is a hidden or unapproved athlete to test against', privateAthletes.length > 0, true)
-  expect('no hidden or unapproved athlete is listed', privateAthletes.filter((slug) => listed.has(`/athletes/${slug}`)), [])
-  expect('every public athlete is listed', publicAthletes.filter((slug) => !listed.has(`/athletes/${slug}`)), [])
+  // Athlete pages need a signed-in member, so a crawler could not read them; none is listed, the directory included.
+  expect('no athlete page is listed', paths.filter((path) => path === '/athletes' || path.startsWith('/athletes/')), [])
 
   const races = await payload.find({ collection: 'races', depth: 0, pagination: false, select: { slug: true, moderation: true, dates: true } })
   const unapproved = races.docs.filter((race) => race.moderation.state !== 'approved').map((race) => race.slug)
@@ -183,7 +179,6 @@ const decode = (text: string) =>
 async function structuredDataCases() {
   const anyPublic = async (collection: 'athletes' | 'races', where: Where) =>
     (await payload.find({ collection, overrideAccess: false, depth: 0, limit: 1, where, sort: collection === 'races' ? 'dates.start' : 'name' })).docs[0]?.slug
-  const athlete = await anyPublic('athletes', {})
   const race = await anyPublic('races', { 'dates.start': { greater_than_equal: today } })
   const pages: [string, string][] = [
     ['/', 'WebSite'],
@@ -203,8 +198,6 @@ async function structuredDataCases() {
     ['/plans', 'ItemList'],
     ['/plans/beginner-5k-placeholder', 'Course'],
     ['/resources', 'CollectionPage'],
-    ['/athletes', 'CollectionPage'],
-    [`/athletes/${athlete}`, 'ProfilePage'],
   ]
   for (const [path, type] of pages) {
     const { status, body } = await fetchText(path)

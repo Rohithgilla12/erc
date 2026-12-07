@@ -80,6 +80,7 @@ export const Results = defineRecord({
       { 'athlete.visibility.results': { equals: PUBLIC } },
     ],
   },
+  audience: 'members',
   admin: {
     useAsTitle: 'eventName',
     defaultColumns: ['eventName', 'athlete', 'date', 'finishTime', 'provenance.kind', 'moderation.state'],

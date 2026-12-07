@@ -13,7 +13,7 @@ import {
   type OutputOf,
   type OwnerOnly,
 } from '@erc/contract'
-import { CLUB_TIME_ZONE, err, monthOf, ok, todayIn, totalsOf, weekOf, type Carrier, type City, type CoachId, type RawInput, type Result } from '@erc/domain'
+import { CLUB_TIME_ZONE, err, monthOf, ok, signInPath, todayIn, totalsOf, weekOf, type Carrier, type City, type CoachId, type RawInput, type Result } from '@erc/domain'
 import { cookies, headers } from 'next/headers'
 import { redirect } from 'next/navigation'
 import { getPayload } from 'payload'
@@ -42,7 +42,8 @@ import { readHomeCity, saveHomeCity } from './home-city'
 import { readRunDetail } from './run-metrics'
 import { emailSignInOpen, startSignIn, verifySignIn, type StartRefusal, type VerifyRefusal } from './sign-in'
 import { listSessions, resolveSession, revokeOwnSession, revokeSession, SESSION_COOKIE, type MemberSession } from './session'
-import { disconnectStrava, getStravaStatus, joinStravaWaitlist, syncStravaActivities } from './strava'
+import { disconnectStrava, getStravaStatus, joinStravaWaitlist, setStravaCoachSharing, syncStravaActivities } from './strava'
+import { readAthleteTrainingLoad, readTrainingLoad, saveHeartRateSettings } from './training-load'
 
 export { STATUS }
 export { emailSignInOpen, googleSignInOpen }
@@ -229,6 +230,11 @@ const IMPLEMENTATIONS: Implementations = {
     const result = await joinStravaWaitlist(payload, session.member)
     return ok(ownedBy(session.member, result))
   },
+  setStravaCoachSharing: async ({ session }, input) =>
+    ok(ownedBy(session.member, { shareWithCoach: await setStravaCoachSharing(await getPayload({ config }), session.member, input.share) })),
+  trainingLoad: async ({ session }) => ok(ownedBy(session.member, await readTrainingLoad((await getPayload({ config })).db.drizzle, session.member))),
+  saveHeartRate: async ({ session }, input) => ok(ownedBy(session.member, await saveHeartRateSettings((await getPayload({ config })).db.drizzle, session.member, input))),
+  athleteTrainingLoad: async ({ session }, input) => readAthleteTrainingLoad(await getPayload({ config }), session.coachId, input.athleteSlug),
   writeReview: async ({ session }, input) => {
     const written = await writeReview(await getPayload({ config }), session.member, input)
     return written.ok ? ok(ownedBy(session.member, written.value)) : err(REVIEW_REFUSALS[written.error])
@@ -295,10 +301,10 @@ export const viewerHomeCity = cache(async (): Promise<City | null> => {
   return caller.kind === 'member' ? readHomeCity(await getPayload({ config }), caller.session.member) : null
 })
 
-/** For `/me` pages: the member, or a redirect to sign in. */
-export async function requireMember(): Promise<Extract<Caller, { kind: 'member' }>> {
+/** For member-only pages: the member, or a redirect to sign in that brings them back to `returnTo` afterwards. */
+export async function requireMember(returnTo?: string): Promise<Extract<Caller, { kind: 'member' }>> {
   const caller = await currentCaller()
-  if (caller.kind !== 'member') redirect('/sign-in')
+  if (caller.kind !== 'member') redirect(signInPath(returnTo))
   return caller
 }
 

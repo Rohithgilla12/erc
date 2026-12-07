@@ -2,8 +2,7 @@ import { formatFinishTime, subdivisionBySlug, subdivisionOf, type IndianSubdivis
 import type { Metadata } from 'next'
 
 import { listAthletes, type DirectoryEntry } from '@/content/athletes'
-
-import { collectionPage, JsonLd } from '../structured-data'
+import { requireMember } from '@/members/run'
 
 import { Avatar, homeOf, Proof } from './_components/athlete-parts'
 
@@ -18,14 +17,13 @@ const stateOf = async (searchParams: Props['searchParams']): Promise<IndianSubdi
   return slug ? subdivisionBySlug(slug) : null
 }
 
+/** Athlete pages are for signed-in members, so search engines are told to leave them out. */
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
   const state = await stateOf(searchParams)
   return {
     title: state ? `Athletes in ${state.name}` : 'Athletes',
     description: 'Endurance Run Club athletes who share their racing: personal bests and ultra finishes, entered by ERC coaches.',
-    alternates: { canonical: '/athletes' },
-    // A state view is the directory narrowed, not a page of its own.
-    ...(state ? { robots: { index: false, follow: true } } : {}),
+    robots: { index: false, follow: false },
   }
 }
 
@@ -40,30 +38,20 @@ const stateCounts = (entries: readonly DirectoryEntry[]) => {
 export default async function AthletesPage({ searchParams }: Props) {
   // Reading searchParams first marks the page dynamic before any query starts, so `next build` never touches the database.
   const state = await stateOf(searchParams)
+  await requireMember(state ? `/athletes?state=${state.slug}` : '/athletes')
   const entries = await listAthletes()
   const shown = state ? entries.filter(({ athlete }) => athlete.home.subdivision === state.code) : entries
 
   return (
     <div className="page athletes-page">
-      <JsonLd
-        data={collectionPage({
-          name: 'Athletes',
-          description: 'Club runners who chose to share their racing.',
-          path: '/athletes',
-          crumbs: [
-            { name: 'Home', path: '/' },
-            { name: 'Athletes', path: '/athletes' },
-          ],
-        })}
-      />
       <header className="athletes-head">
         <h1>Athletes</h1>
         <p className="athletes-lede">Club runners who chose to share their racing.</p>
         <aside className="athletes-note" aria-label="About these results">
           <p>
             ERC coaches enter every result here. <strong>Verified</strong> means an official race result published by the
-            organiser; anything else is marked <strong>self-reported</strong>. Each athlete decides whether their profile and
-            their results are public.
+            organiser; anything else is marked <strong>self-reported</strong>. Only signed-in club members see these
+            pages, and each athlete decides whether their profile and their results are shown here.
           </p>
         </aside>
       </header>
@@ -100,7 +88,7 @@ export default async function AthletesPage({ searchParams }: Props) {
                 No athletes from {state.name} share a profile yet. <a href="/athletes">See every athlete</a>.
               </>
             ) : (
-              'No athlete profiles are public yet.'
+              'No athlete profiles are shown yet.'
             )}
           </p>
         ) : (

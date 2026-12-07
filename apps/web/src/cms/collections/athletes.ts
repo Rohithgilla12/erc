@@ -37,7 +37,8 @@ const visibilityField = (name: VisibilityKey, label: string): SelectField => ({
   required: true,
   defaultValue: HIDDEN,
   access: { update: unlinked },
-  options: optionsFrom<Visibility>({ hidden: 'Hidden', public: 'Public' }),
+  // "public" is the stored value; since athlete pages need a sign-in, it means shown to club members.
+  options: optionsFrom<Visibility>({ hidden: 'Hidden', public: 'Shown to members' }),
 })
 
 const athleteSlug: TextFieldSingleValidation = (value, args) => {
@@ -71,6 +72,7 @@ export const Athletes = defineRecord({
   slug: 'athletes',
   visibility: 'moderated',
   publicWhere: { 'visibility.profile': { equals: 'public' satisfies Visibility } },
+  audience: 'members',
   admin: {
     useAsTitle: 'name',
     defaultColumns: ['name', 'home.subdivision', 'visibility.profile', 'visibility.results', 'moderation.state'],

@@ -72,6 +72,18 @@ describe('OPERATIONS', () => {
     expect(OPERATIONS.syncStrava.access).toBe('member')
     expect(OPERATIONS.disconnectStrava.access).toBe('member')
     expect(OPERATIONS.joinStravaWaitlist.access).toBe('member')
+    expect(OPERATIONS.setStravaCoachSharing.access).toBe('member')
+  })
+
+  it('shares Strava data with a coach only on an explicit yes', () => {
+    const shares = [true, 'on', 'true', '', 'off', false, undefined].map((share) => OPERATIONS.setStravaCoachSharing.parse({ share }))
+    expect(shares.map((parsed) => parsed.ok && parsed.value.share)).toEqual([true, true, true, false, false, false, false])
+  })
+
+  it('keeps training load to the member and their coach', () => {
+    expect([OPERATIONS.trainingLoad.access, OPERATIONS.saveHeartRate.access, OPERATIONS.athleteTrainingLoad.access]).toEqual(['member', 'member', 'coach'])
+    expect(OPERATIONS.saveHeartRate.parse({ resting: '52', max: '', threshold: 170 })).toEqual({ ok: true, value: { resting: 52, max: null, threshold: 170 } })
+    expect(OPERATIONS.athleteTrainingLoad.parse({ athleteSlug: 'Not A Slug' }).ok).toBe(false)
   })
 
   it('parses logRun input with and without optional note (max 280 chars)', () => {

@@ -30,13 +30,19 @@ export const googleSignInOpen = (): boolean => googleSettings() !== null
 
 /**
  * What the browser carries to Google and back, in a signed cookie: `state` ties the callback to this browser, `nonce`
- * ties the ID token to this attempt, and `declaredAt` is when the "18 or over" box was ticked.
+ * ties the ID token to this attempt, `declaredAt` is when the "18 or over" box was ticked, and `next` is the page to
+ * return to.
  */
-export type GoogleHandoff = { state: string; nonce: string; declaredAt: Instant }
+export type GoogleHandoff = { state: string; nonce: string; declaredAt: Instant; next?: string }
 
 const random = () => randomBytes(24).toString('base64url')
 
-export const newHandoff = (now: Date): GoogleHandoff => ({ state: random(), nonce: random(), declaredAt: now.toISOString() as Instant })
+export const newHandoff = (now: Date, next: string | null = null): GoogleHandoff => ({
+  state: random(),
+  nonce: random(),
+  declaredAt: now.toISOString() as Instant,
+  ...(next ? { next } : {}),
+})
 
 export const sealHandoff = (handoff: GoogleHandoff): string => {
   const body = Buffer.from(JSON.stringify(handoff)).toString('base64url')

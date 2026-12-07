@@ -1,13 +1,15 @@
 /**
  * Proves the athlete and result rules against a migrated database: `pnpm payload run src/scripts/check-athletes.ts`.
  * Set `ERC_CHECK_URL` to a running site (for example `http://localhost:3000`) to repeat the visibility cases over REST
- * and the public pages. Everything it writes is removed.
+ * and the athlete pages, which need a signed-in member. Everything it writes is removed.
  */
 import config from '@payload-config'
-import { deriveAchievements, type RaceResult } from '@erc/domain'
+import { sql } from '@payloadcms/db-postgres'
+import { deriveAchievements, type MemberId, type RaceResult } from '@erc/domain'
 import { getPayload, type RequiredDataFromCollectionSlug } from 'payload'
 
 import { athleteDirectory, athleteProfile, parseResultDoc } from '@/content/athletes'
+import { issueSession, SESSION_COOKIE } from '@/members/session'
 
 import { FORGED_SESSION } from './fixtures/forged-session'
 
@@ -49,6 +51,7 @@ type ResultData = RequiredDataFromCollectionSlug<'results'>
 
 const athleteIds: number[] = []
 const raceIds: number[] = []
+let memberId: MemberId | null = null
 
 const createAthlete = async (key: string, visibility: AthleteData['visibility'], approve = true) => {
   const doc = await payload.create({
@@ -225,66 +228,71 @@ try {
   await payload.delete({ collection: 'athletes', where: { id: { in: athleteIds } } })
   if (raceIds.length > 0) await payload.delete({ collection: 'races', where: { id: { in: raceIds } } })
   await payload.delete({ collection: 'staff', id: staffDoc.id })
+  if (memberId !== null) {
+    await payload.db.drizzle.execute(sql`DELETE FROM member_sessions WHERE member_id = ${memberId}`)
+    await payload.db.drizzle.execute(sql`DELETE FROM members WHERE id = ${memberId}`)
+  }
 }
 
 type Doc = { id: number; slug?: string; name?: string; eventName?: string }
 
 async function overHttp(f: Record<'shown' | 'quiet' | 'hidden' | 'pending', Doc> & Record<'hiddenResult' | 'quietResult' | 'unapproved10k' | 'pendingResult', Doc>) {
   const get = async (path: string, headers: Record<string, string> = {}) => {
-    const response = await fetch(`${site}${path}`, { headers })
-    return { status: response.status, body: await response.text() }
+    const response = await fetch(`${site}${path}`, { headers, redirect: 'manual' })
+    return { status: response.status, location: response.headers.get('location'), body: await response.text() }
   }
   // Past the API gate as an anonymous reader, so these cases still test the collections' read access.
   const api = (path: string) => get(path, FORGED_SESSION)
-  const privateResultIds = [f.hiddenResult.id, f.quietResult.id, f.unapproved10k.id, f.pendingResult.id]
 
-  const athletesApi = JSON.parse((await api('/api/athletes?limit=1000&depth=0')).body) as { docs: Doc[] }
-  expect('REST /api/athletes omits hidden and unapproved profiles', athletesApi.docs.filter((d) => [f.hidden.id, f.pending.id].includes(d.id)), [])
-  expect('REST /api/athletes lists the public profiles', athletesApi.docs.filter((d) => [f.shown.id, f.quiet.id].includes(d.id)).length, 2)
-  const resultsApi = JSON.parse((await api('/api/results?limit=1000&depth=1')).body) as { docs: Doc[] }
-  expect('REST /api/results omits hidden and unapproved results', resultsApi.docs.filter((d) => privateResultIds.includes(d.id)), [])
-  expect('REST /api/results by id of a hidden result is refused', (await api(`/api/results/${f.hiddenResult.id}`)).status, 404)
+  // Athlete pages are for signed-in members, so REST serves these collections to staff only, at any depth.
+  expect(
+    'REST refuses athletes and results to anyone but staff',
+    [
+      (await api('/api/athletes?limit=1000&depth=0')).status,
+      (await api(`/api/athletes/${f.shown.id}`)).status,
+      (await api('/api/results?limit=1000&depth=1')).status,
+      (await api(`/api/results/${f.hiddenResult.id}`)).status,
+    ],
+    [403, 403, 403, 403],
+  )
   expect('REST without a session is not found', [(await get('/api/athletes')).status, (await get('/api/results')).status], [404, 404])
 
-  const directoryPage = await get('/athletes')
+  const anonymous = await get('/athletes?state=telangana')
+  expect('a visitor who is not signed in is sent to sign in, and back here after', [anonymous.status, anonymous.location?.replace(site ?? '', '')], [307, '/sign-in?next=%2Fathletes%3Fstate%3Dtelangana'])
+  const anonymousProfile = await get(`/athletes/${f.shown.slug}`)
+  expect('so is a visitor to a profile, without its name reaching them', [anonymousProfile.status, anonymousProfile.body.includes(f.shown.name ?? '?')], [307, false])
+
+  const { rows } = await payload.db.drizzle.execute(sql`INSERT INTO members (email, age_declared_at) VALUES (${`check-athletes-${run}@example.com`}, now()) RETURNING id`)
+  memberId = (rows[0] as { id: number }).id as MemberId
+  const cookie = `${SESSION_COOKIE}=${(await issueSession(payload, memberId, 'cookie', 'Check browser')).token}`
+  const page = (path: string) => get(path, { cookie })
+
+  const directoryPage = await page('/athletes')
   expect('the directory names public athletes only', [f.shown, f.quiet, f.hidden, f.pending].map((a) => directoryPage.body.includes(a.name ?? '')), [
     true,
     true,
     false,
     false,
   ])
-  expect('a hidden profile 404s', (await get(`/athletes/${f.hidden.slug}`)).status, 404)
-  expect('an unapproved profile 404s', (await get(`/athletes/${f.pending.slug}`)).status, 404)
-  const quietPage = await get(`/athletes/${f.quiet.slug}`)
+  expect('a hidden profile 404s', (await page(`/athletes/${f.hidden.slug}`)).status, 404)
+  expect('an unapproved profile 404s', (await page(`/athletes/${f.pending.slug}`)).status, 404)
+  const quietPage = await page(`/athletes/${f.quiet.slug}`)
   expect('a profile with hidden results renders without them', [quietPage.status, quietPage.body.includes(f.quietResult.eventName ?? '')], [200, false])
-  const shownPage = await get(`/athletes/${f.shown.slug}`)
-  expect('a public profile renders without its unapproved result', [shownPage.status, shownPage.body.includes(f.unapproved10k.eventName ?? '')], [200, false])
-  type Node = { '@type': string; mainEntity?: object }
-  const jsonLd = [...shownPage.body.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].flatMap(
-    (m) => (JSON.parse(m[1]!) as { '@graph': Node[] })['@graph'],
-  )
-  const profile = jsonLd.find((value) => value['@type'] === 'ProfilePage')
-  expect(
-    'ProfilePage and Person JSON-LD carry only type, name, and URL',
-    [profile ? Object.keys(profile).sort() : null, profile?.mainEntity ? Object.keys(profile.mainEntity).sort() : null],
-    [
-      ['@type', 'mainEntity', 'url'],
-      ['@type', 'name', 'url'],
-    ],
-  )
-  expect('the profile has breadcrumbs', jsonLd.some((value) => value['@type'] === 'BreadcrumbList'), true)
+  const shownPage = await page(`/athletes/${f.shown.slug}`)
+  expect('a shown profile renders without its unapproved result', [shownPage.status, shownPage.body.includes(f.unapproved10k.eventName ?? '')], [200, false])
+  const robots = (body: string) => /<meta name="robots" content="([^"]*)"/.exec(body)?.[1] ?? null
+  expect('athlete pages ask search engines to leave them out', [robots(directoryPage.body), robots(shownPage.body)], ['noindex, nofollow', 'noindex, nofollow'])
+  expect('and carry no structured data', [directoryPage.body, shownPage.body].map((body) => body.includes('application/ld+json')), [false, false])
 
   // The pages above are now cached; hiding must expire them, not wait out the cache.
   const shownResultNames = [`Renamed ${run}`, `Shown 50K ${run}`]
   expect('the cached profile showed those results before', shownResultNames.map((name) => shownPage.body.includes(name)), [true, true])
   await payload.update({ collection: 'athletes', id: f.shown.id, ...asStaff, data: { visibility: { profile: 'public', results: 'hidden', mileage: 'hidden' } } })
-  const nowQuiet = await get(`/athletes/${f.shown.slug}`)
+  const nowQuiet = await page(`/athletes/${f.shown.slug}`)
   expect('hiding results takes them off the cached profile', [nowQuiet.status, shownResultNames.some((name) => nowQuiet.body.includes(name))], [200, false])
-  const resultsAfter = JSON.parse((await api(`/api/results?where[athlete][equals]=${f.shown.id}`)).body) as { totalDocs: number }
-  expect('hiding results takes them off REST', resultsAfter.totalDocs, 0)
   await payload.update({ collection: 'athletes', id: f.shown.id, ...asStaff, data: { visibility: { profile: 'hidden', results: 'hidden', mileage: 'hidden' } } })
-  expect('hiding the profile 404s the cached page', (await get(`/athletes/${f.shown.slug}`)).status, 404)
-  expect('hiding the profile takes it off the cached directory', (await get('/athletes')).body.includes(f.shown.name ?? ''), false)
+  expect('hiding the profile 404s the cached page', (await page(`/athletes/${f.shown.slug}`)).status, 404)
+  expect('hiding the profile takes it off the cached directory', (await page('/athletes')).body.includes(f.shown.name ?? ''), false)
 }
 
 if (failures.length > 0) {

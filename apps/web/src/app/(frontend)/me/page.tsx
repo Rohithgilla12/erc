@@ -1,7 +1,18 @@
 import { randomUUID } from 'node:crypto'
 
-import type { MyAthlete, MyCoachingView, PeriodTotals, StravaStatusView } from '@erc/contract'
-import { cityBySlug, formatDuration, formatKm, runDetailPath, type CitySlug, type LocalDate, type Metres, type Seconds } from '@erc/domain'
+import type { IntakeView, MyAthlete, MyCoachingView, PeriodTotals, StravaStatusView, TrainingLoadView } from '@erc/contract'
+import {
+  cityBySlug,
+  formatDuration,
+  formatKm,
+  missingIntakeAnswers,
+  runDetailPath,
+  type CitySlug,
+  type LocalDate,
+  type Metres,
+  type Seconds,
+  type Totals,
+} from '@erc/domain'
 import type { Metadata } from 'next'
 import React from 'react'
 
@@ -10,8 +21,10 @@ import { requireMember, run } from '@/members/run'
 
 import { CityOptions } from '../races/_components/near'
 
-import { disconnectStravaAction, joinStravaWaitlistAction, setHomeCityAction, syncStravaAction } from './actions'
+import { disconnectStravaAction, joinStravaWaitlistAction, setHomeCityAction, setStravaCoachSharingAction, syncStravaAction } from './actions'
+import { HeartRateForm } from './heart-rate-form'
 import { RunForm } from './run-form'
+import { HowItWorks, LoadNeeds, LoadSummary, PoweredByStrava } from './training-load'
 
 import './members.css'
 
@@ -80,7 +93,7 @@ function AthleteSummary({ athlete }: { athlete: MyAthlete }) {
           : athlete.profile.moderation.state === 'rejected'
             ? `Your profile was not approved: ${athlete.profile.moderation.reason}`
             : athlete.profile.publicPath
-              ? `Your profile, ${athlete.profile.values.name}, is public.`
+              ? `Your profile, ${athlete.profile.values.name}, is shown to club members.`
               : `Your profile, ${athlete.profile.values.name}, is hidden.`
   const pending = athlete.kind === 'profile' ? athlete.profile.changes.filter((change) => change.state === 'submitted').length : 0
   return (
@@ -113,7 +126,7 @@ function HomeCitySection({ homeCity, notice }: { homeCity: CitySlug | null; noti
             Races are measured from {city.name}. <a href={`/races?near=${city.slug}`}>See races near {city.name}</a>
           </>
         ) : (
-          'Choose your city to see the races nearest you first. Only you and club staff see it.'
+          'Choose your city to see the races nearest you first. Only you, club staff, and a coach you share your intake with see it.'
         )}
       </p>
       <form className="member-form" action={setHomeCityAction}>
@@ -134,6 +147,39 @@ function HomeCitySection({ homeCity, notice }: { homeCity: CitySlug | null; noti
           </button>
         </div>
       </form>
+    </section>
+  )
+}
+
+/**
+ * The intake is filled in once, when a member joins, and kept up to date after. Until it is done, or while questions
+ * added since are unanswered, it is the first thing on this page.
+ */
+function IntakeSection({ intake }: { intake: IntakeView | null }) {
+  const missing = intake ? missingIntakeAnswers(intake.answers).length : 0
+  if (intake && missing === 0) {
+    return (
+      <section aria-labelledby="intake">
+        <h2 id="intake">Intake</h2>
+        <p>
+          Done{intake.shareWithCoach ? ' and shared with your coach' : ''}. <a href="/me/intake">View or update your answers</a>
+        </p>
+      </section>
+    )
+  }
+  return (
+    <section className="intake-prompt" aria-labelledby="intake">
+      <h2 id="intake">{intake ? 'Finish your intake' : 'Fill in your intake'}</h2>
+      <p>
+        {intake
+          ? `We have added ${missing === 1 ? 'a question' : `${missing} questions`} since you filled it in. Answer ${missing === 1 ? 'it' : 'them'} so your coach has the full picture.`
+          : 'A one-time form about your running, habits, and health, so a coach starts from a real picture of you. It takes about five minutes and stays private unless you share it with your coach.'}
+      </p>
+      <p>
+        <a className="button" href={intake ? '/me/intake?edit=1#intake-form' : '/me/intake'}>
+          {intake ? 'Answer the new questions' : 'Start your intake'}
+        </a>
+      </p>
     </section>
   )
 }
@@ -279,7 +325,40 @@ function formatRelativeTime(instant: string): string {
   }
 }
 
-function StravaSection({ strava }: { strava: StravaStatusView }) {
+const totalsLine = (totals: Totals) =>
+  totals.runs === 0 ? 'No runs' : `${formatKm(totals.distance)}, ${totals.runs === 1 ? '1 run' : `${totals.runs} runs`}, ${formatDuration(totals.moving)}`
+
+/**
+ * Strava's API terms let ERC show a member's Strava data to that member only, and to anyone else only with their
+ * express consent. So nobody else sees it, except a coach the member chooses to share with, when the club allows it.
+ */
+function StravaSharing({ strava, coachName }: { strava: StravaStatusView; coachName: string | null }) {
+  if (!strava.coachViewEnabled) return <p className="strava-desc">Only you see your Strava runs. Other members never do.</p>
+  if (!coachName) {
+    return (
+      <p className="strava-desc">
+        Only you see your Strava runs. Other members never do. Once you have a coach, you can choose to share them with your coach.
+      </p>
+    )
+  }
+  return (
+    <form action={setStravaCoachSharingAction} className="member-form">
+      <p className="strava-desc">
+        {strava.shareWithCoach
+          ? `You share your Strava runs and training load with ${coachName}. Other members never see them.`
+          : `Only you see your Strava runs. Share them with ${coachName} so they can review your training? Other members never see them.`}
+      </p>
+      <input type="hidden" name="share" value={strava.shareWithCoach ? 'no' : 'yes'} />
+      <div className="member-row">
+        <button type="submit" className="button button-secondary">
+          {strava.shareWithCoach ? `Stop sharing with ${coachName}` : `Share with ${coachName}`}
+        </button>
+      </div>
+    </form>
+  )
+}
+
+function StravaSection({ strava, coachName }: { strava: StravaStatusView; coachName: string | null }) {
   if (!strava.enabled) return null
 
   return (
@@ -293,7 +372,7 @@ function StravaSection({ strava }: { strava: StravaStatusView }) {
               <div>
                 <h3 className="strava-title">Connect with Strava</h3>
                 <p className="strava-desc">
-                  Automatically sync your runs from Strava into your private ERC training log.
+                  Sync your runs from Strava into your private ERC training log. Only you see them.
                 </p>
               </div>
             </div>
@@ -356,6 +435,19 @@ function StravaSection({ strava }: { strava: StravaStatusView }) {
                 Connected (Athlete #{strava.athleteId})
               </span>
             </div>
+            {strava.totals ? (
+              <dl className="strava-totals">
+                <div>
+                  <dt>Last 28 days</dt>
+                  <dd>{totalsLine(strava.totals.last28Days)}</dd>
+                </div>
+                <div>
+                  <dt>This year</dt>
+                  <dd>{totalsLine(strava.totals.yearToDate)}</dd>
+                </div>
+              </dl>
+            ) : null}
+            <StravaSharing strava={strava} coachName={coachName} />
             <div className="strava-actions">
               <form action={syncStravaAction}>
                 <button type="submit" className="button btn-strava">
@@ -370,7 +462,33 @@ function StravaSection({ strava }: { strava: StravaStatusView }) {
             </div>
           </>
         ) : null}
+        <PoweredByStrava />
       </div>
+    </section>
+  )
+}
+
+function TrainingLoadSection({ view, sharedWith }: { view: TrainingLoadView; sharedWith: string | null }) {
+  const { settings, recordedMax, load } = view
+  const asText = (bpm: number | null) => (bpm === null ? '' : String(bpm))
+  return (
+    <section aria-labelledby="training-load" className="strava-section">
+      <h2 id="training-load">Training load</h2>
+      <p className="member-note">
+        From the heart rate on your runs: how much training you are carrying, and how fresh you are. Only you
+        {sharedWith ? ` and ${sharedWith}` : ''} see it.
+      </p>
+      {load.kind === 'ready' ? <LoadSummary load={load} who="you" /> : <LoadNeeds missing={load.missing} who="you" />}
+      <HowItWorks />
+      <h3 className="strava-title">Your heart rate</h3>
+      <HeartRateForm
+        initial={{ values: { resting: asText(settings.resting), max: asText(settings.max), threshold: asText(settings.threshold) } }}
+        known={{
+          ...(recordedMax ? { max: `Your runs recorded ${recordedMax}.` } : {}),
+          ...(load.kind === 'ready' && load.profile.thresholdFrom === 'estimated' ? { threshold: `The estimate is ${load.profile.threshold}.` } : {}),
+        }}
+      />
+      <PoweredByStrava />
     </section>
   )
 }
@@ -383,12 +501,14 @@ export default async function MePage({ searchParams }: Props) {
   const stravaNoticeKey = first(search.strava)
   const stravaNotice = stravaNoticeKey ? STRAVA_NOTICES[stravaNoticeKey] : null
 
-  const [dashboard, runs, devices, coaching, strava] = await Promise.all([
+  const [dashboard, runs, devices, coaching, strava, intake, load] = await Promise.all([
     run('dashboard', caller, {}),
     run('listRuns', caller, { after }),
     run('listSessions', caller, {}),
     run('myCoaching', caller, {}),
     run('stravaStatus', caller, {}),
+    run('myIntake', caller, {}),
+    run('trainingLoad', caller, {}),
   ])
   if (!dashboard.ok || !runs.ok || !devices.ok || !coaching.ok) {
     const failed = [dashboard, runs, devices, coaching].find((result) => !result.ok)
@@ -403,6 +523,12 @@ export default async function MePage({ searchParams }: Props) {
   }
   const stravaView = strava.ok ? strava.data : null
   const { week, month, today, member } = dashboard.data
+  const activeCoach = coaching.data.link?.state === 'active' && coaching.data.coach ? coaching.data.coach.name : null
+  // A failed intake read shows nothing rather than the prompt: asking someone to start what they finished is worse.
+  const intakeDone = !intake.ok || (intake.data !== null && missingIntakeAnswers(intake.data.answers).length === 0)
+  const intakeSection = intake.ok ? <IntakeSection intake={intake.data} /> : null
+  const loadView = load.ok ? load.data : null
+  const showLoad = loadView !== null && (stravaView?.status === 'connected' || (loadView.load.kind === 'ready' && loadView.load.scored > 0))
   return (
     <div className="page member-page">
       <header>
@@ -438,6 +564,8 @@ export default async function MePage({ searchParams }: Props) {
         </aside>
       ) : null}
 
+      {intakeDone ? null : intakeSection}
+
       <div className="member-stats">
         <Stat title="This week" period={week} />
         <Stat title="This month" period={month} />
@@ -445,18 +573,16 @@ export default async function MePage({ searchParams }: Props) {
 
       <AthleteSummary athlete={dashboard.data.athlete} />
 
-      <section aria-labelledby="intake">
-        <h2 id="intake">Intake</h2>
-        <p className="member-note">Your running, recovery, and health in one place, so a coach starts from a real picture. Private unless you share it.</p>
-        <p>
-          <a href="/me/intake">Fill in or update your intake</a>
-        </p>
-      </section>
+      {intakeDone ? intakeSection : null}
       <HomeCitySection homeCity={member.homeCity} notice={cityNotice} />
 
       <CoachingSection coaching={coaching.data} />
 
-      {stravaView && stravaView.enabled ? <StravaSection strava={stravaView} /> : null}
+      {stravaView && stravaView.enabled ? <StravaSection strava={stravaView} coachName={activeCoach} /> : null}
+
+      {showLoad ? (
+        <TrainingLoadSection view={loadView} sharedWith={stravaView?.coachViewEnabled && stravaView.shareWithCoach && activeCoach ? activeCoach : null} />
+      ) : null}
 
       <section aria-labelledby="log-run">
         <h2 id="log-run">Log a run</h2>

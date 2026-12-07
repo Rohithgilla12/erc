@@ -12,7 +12,8 @@
  * 9. Run metrics: list sync stores summary metrics (cadence doubled, missing heart rate) and queues detail and streams
  *    jobs; webhooks queue instead of fetching; the drain refuses a missing or wrong secret, fetches details before
  *    streams, stops at 80% of a rate-limit window and on a 429, backs off and gives up; run detail renders; coaches
- *    see Strava runs only with STRAVA_COACH_VIEW; disconnect and deauthorisation leave no metric or job rows.
+ *    see Strava runs and training load only with STRAVA_COACH_VIEW and the athlete's consent, which ending the link
+ *    withdraws; disconnect and deauthorisation leave no metric or job rows.
  *
  * Run via: pnpm --filter @erc/web payload run src/scripts/check-strava.ts
  */
@@ -968,6 +969,21 @@ try {
   expect('with the coach view off, the roster counts only the manual run', rosterOff.ok && rosterOff.data.athletes.find((a) => a.athleteSlug === athleteSlug)?.totalMetres, 10000)
 
   process.env.STRAVA_COACH_VIEW = 'true'
+  const athleteCaller: Caller = { kind: 'member', session: (await resolveSession(payload, (await issueSession(payload, memberC, 'cookie', 'Athlete')).token, 'cookie'))!, sender: '127.0.0.1' }
+  const weekUnshared = await run('athleteWeek', coachCaller, { athleteSlug, weekStart })
+  expect('with the coach view on but no consent, athleteWeek still leaves the Strava run out', weekUnshared.ok && [weekUnshared.data.runs.length, weekUnshared.data.summary.totalMetres], [1, 10000])
+  expect('and the coach cannot open it', ((r) => (r.ok ? 'ok' : r.error.code))(await coachRunDetail('strava:777001')), 'not_found')
+  expect('nor read the training load', await run('athleteTrainingLoad', coachCaller, { athleteSlug }), { ok: true, data: { shared: false } })
+
+  await payload.db.drizzle.execute(sql`
+    INSERT INTO strava_connections (member_id, athlete_id, access_token, refresh_token, token_expires_at, status)
+    VALUES (${memberC}, ${880000 + (runId % 100000)}, 'privacy-access', 'privacy-refresh', now() + interval '1 hour', 'connected')
+  `)
+  expect('sharing with the coach starts off', ((r) => r.ok && r.data.shareWithCoach)(await run('stravaStatus', athleteCaller, {})), false)
+  const shared = await run('setStravaCoachSharing', athleteCaller, { share: 'yes' })
+  expect('the athlete turns sharing on', shared.ok && shared.data.shareWithCoach, true)
+  expect('only the athlete can: a coach cannot set it for them', ((r) => (r.ok ? 'ok' : r.error.code))(await run('setStravaCoachSharing', { kind: 'anonymous', carrier: 'cookie', sender: '127.0.0.1', rejectedToken: false }, { share: 'yes' })), 'unauthenticated')
+
   const weekOn = await run('athleteWeek', coachCaller, { athleteSlug, weekStart })
   expect('with the coach view on, athleteWeek includes the Strava run', weekOn.ok && [weekOn.data.runs.length, weekOn.data.summary.totalMetres], [2, 35000])
   const rosterOn = await run('roster', coachCaller, {})
@@ -976,6 +992,8 @@ try {
   expect('with the coach view on, the coach opens the Strava run detail', shownDetail.ok && [shownDetail.data.run.ref, shownDetail.data.run.distance], ['strava:777001', 25000])
   const missingDetail = await coachRunDetail('strava:777002')
   expect('a coach asking for a run the athlete does not have gets not_found', missingDetail.ok ? 'ok' : missingDetail.error.code, 'not_found')
+  const sharedLoad = await run('athleteTrainingLoad', coachCaller, { athleteSlug })
+  expect('with consent, the coach reads the training load, which asks for a resting heart rate first', sharedLoad.ok && sharedLoad.data, { shared: true, load: { kind: 'needs', missing: 'resting' } })
 
   const otherCoachMember = await createTestMember('other-coach')
   const { rows: otherCoachRows } = await payload.db.drizzle.execute(sql`
@@ -999,6 +1017,14 @@ try {
     SELECT count(*)::int AS n, coalesce(sum(metres), 0)::int AS metres FROM activities WHERE member_id = ${memberC} AND source IN ${sql`(${sql.join(PUBLIC_SOURCES.map((source) => sql`${source}`), sql`, `)})`}
   `)
   expect('a board built from PUBLIC_SOURCES counts only the manual run with the coach view on', publicRowsFlagOn[0], { n: 1, metres: 10000 })
+
+  await run('setStravaCoachSharing', athleteCaller, { share: 'no' })
+  const weekWithdrawn = await run('athleteWeek', coachCaller, { athleteSlug, weekStart })
+  expect('turning sharing off hides the Strava run from the coach at once', weekWithdrawn.ok && weekWithdrawn.data.runs.length, 1)
+  await run('setStravaCoachSharing', athleteCaller, { share: 'yes' })
+  await run('endCoaching', athleteCaller, {})
+  const { rows: afterEnd } = await payload.db.drizzle.execute(sql`SELECT share_with_coach FROM strava_connections WHERE member_id = ${memberC}`)
+  expect('ending the coaching link turns sharing off, so the next coach must be shared with afresh', afterEnd[0], { share_with_coach: false })
   delete process.env.STRAVA_COACH_VIEW
 } finally {
   // Restore global fetch

@@ -14,6 +14,12 @@ export const parseStravaActivityId = (raw: unknown): Result<StravaActivityId, 'n
 
 export const stravaRef = (id: StravaActivityId): SourceRef => `strava:${id}` as SourceRef
 
+/** The activity's page on Strava, for the "View on Strava" link Strava's brand rules ask for. Null for any other ref. */
+export const stravaActivityUrl = (ref: string): string | null => {
+  const id = parseStravaActivityId(/^strava:(\d+)$/.exec(ref)?.[1])
+  return id.ok ? `https://www.strava.com/activities/${id.value}` : null
+}
+
 export type StravaRefusal = 'not_an_object' | 'not_an_id' | 'not_a_run' | 'invalid_distance' | 'invalid_pace' | 'invalid_date'
 
 /** A run as Strava's list and detail endpoints both describe it: the activity row and its whole-run metrics. */

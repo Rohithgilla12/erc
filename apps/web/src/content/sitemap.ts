@@ -14,7 +14,6 @@ import { PRIVACY_NOTICE, SITE_SECTIONS } from '@/app/(frontend)/site-nav'
 import { collectionTag } from '@/cms/revalidate'
 import { EDITORIAL_SLUGS } from '@/cms/slugs'
 
-import { listAthletes } from './athletes'
 import { getPlans } from './plans'
 import { getResources } from './resources'
 
@@ -112,22 +111,14 @@ async function raceEntries(payload: Payload, today: LocalDate) {
   }
 }
 
-async function athleteEntries(payload: Payload) {
-  // The directory read decides who is public; this read only dates them.
-  const [directory, { docs }] = await Promise.all([
-    listAthletes(),
-    payload.find({ collection: 'athletes', ...anonymous, select: { slug: true, updatedAt: true } }),
-  ])
-  const updated = new Map(docs.map((doc) => [doc.slug, doc.updatedAt as Instant]))
-  return directory.map(({ athlete }) => ({ path: `/athletes/${athlete.slug}`, lastModified: updated.get(athlete.slug) ?? null }))
-}
+/** Sections that need a signed-in member: search engines cannot read them, so they stay out of the sitemap. */
+const MEMBERS_ONLY: ReadonlySet<string> = new Set(['/athletes'])
 
 async function readSitemap(today: LocalDate): Promise<SitemapEntry[]> {
   const payload = await getPayload({ config })
-  const [editorial, races, athletes, plans, resources, shoes] = await Promise.all([
+  const [editorial, races, plans, resources, shoes] = await Promise.all([
     editorialEntries(payload),
     raceEntries(payload, today),
-    athleteEntries(payload),
     getPlans(),
     getResources(),
     payload.find({ collection: 'shoes', ...anonymous, select: { slug: true, updatedAt: true }, sort: 'slug' }),
@@ -140,13 +131,13 @@ async function readSitemap(today: LocalDate): Promise<SitemapEntry[]> {
     '/videos': editorial.videos,
     '/news': editorial.news,
     '/plans': latest(indexedPlans.map((plan) => plan.updatedAt)),
-    '/athletes': latest(athletes.map((entry) => entry.lastModified)),
     '/shoes': latest(shoeEntries.map((entry) => entry.lastModified)),
   }
   const sitePages: Readonly<Record<string, string>> = { '/coaching': 'coaching', '/about': 'about', '/contact': 'contact' }
   return [
     ...editorial.sitePage('home', '/'),
     ...SITE_SECTIONS.flatMap(({ href }) => {
+      if (MEMBERS_ONLY.has(href)) return []
       const slug = sitePages[href]
       if (slug) return editorial.sitePage(slug, href)
       // News starts empty and stays staff-curated, so its listing waits for its first item rather than index an empty page.
@@ -158,13 +149,12 @@ async function readSitemap(today: LocalDate): Promise<SitemapEntry[]> {
     ...races.entries,
     ...editorial.entries,
     ...indexedPlans.map((plan) => ({ path: `/plans/${plan.slug}`, lastModified: plan.updatedAt })),
-    ...athletes,
     ...shoeEntries,
   ]
 }
 
 const cachedSitemap = unstable_cache(readSitemap, ['sitemap'], {
-  tags: [...EDITORIAL_SLUGS, ...(['races', 'athletes', 'results', 'shoes'] as const)].map(collectionTag),
+  tags: [...EDITORIAL_SLUGS, ...(['races', 'shoes'] as const)].map(collectionTag),
   revalidate: 3600,
 })
 
