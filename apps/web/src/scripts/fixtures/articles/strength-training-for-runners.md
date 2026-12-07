@@ -5,20 +5,24 @@ excerpt: A simple twice-a-week strength routine for club runners that needs no g
 topics: strength-mobility-and-recovery
 reference: "Strength exercises | https://www.nhs.uk/live-well/exercise/strength-exercises/ | NHS"
 reference: "Physical activity | https://www.who.int/news-room/fact-sheets/detail/physical-activity | World Health Organization"
+reference: "The effectiveness of exercise interventions to prevent sports injuries: a systematic review and meta-analysis of randomised controlled trials | https://pubmed.ncbi.nlm.nih.gov/24100287/ | British Journal of Sports Medicine (2014)"
+reference: "Stress Fractures | https://www.orthoinfo.org/en/diseases--conditions/stress-fractures/ | American Academy of Orthopaedic Surgeons (OrthoInfo)"
+reference: "Current Clinical Concepts: Conservative Management of Achilles Tendinopathy | https://pmc.ncbi.nlm.nih.gov/articles/PMC7249277/ | Journal of Athletic Training (2020)"
+reference: "Aging changes in the bones - muscles - joints | https://medlineplus.gov/ency/article/004015.htm | MedlinePlus (US National Library of Medicine)"
 ---
 Most runners know they should do some strength work, and most runners do not do it. It feels like a distraction from running, it is easy to skip when time is short, and it is not obvious what to do. This article gives you a short routine you can do at home, explains why it is worth the time, and shows how to fit it around a normal training week.
 
 ## Why runners need strength
 
-Every running stride lands with a force of a few times your body weight. Over a 10K, that is thousands of landings. Your muscles, tendons, and bones adapt to this load, but they adapt slowly, and running alone does not train every part of the chain evenly.
+Every running stride is a small landing, and over a 10K that adds up to thousands of them. Your muscles, tendons, and bones adapt to this load, but they adapt slowly.
 
 Strength training helps in three practical ways.
 
-- **Coping with load.** Stronger calves, thighs, and hips absorb impact better, which may reduce the strain on tendons and joints as your running increases.
-- **Holding form when tired.** In the last few kilometres of a race, form tends to fall apart. Stronger hips and trunk help you hold a steadier posture for longer.
-- **Healthy ageing.** Muscle mass and bone strength fall gradually from middle age. Regular strength work slows that decline, which matters for every runner who wants to keep running for decades.
+- **Coping with load.** Stronger calves, thighs, and hips absorb impact better, which may reduce the strain on your bones and tendons as your running increases.
+- **Holding form when tired.** In the last few kilometres of a race, form tends to fall apart. Many coaches find that stronger hips and trunk help runners hold a steadier posture for longer.
+- **Healthy ageing.** Muscle mass and bone strength fall gradually as we get older. Regular exercise, including strength work, helps slow that decline, which matters for every runner who wants to keep running for decades.
 
-Public health guidance agrees. The NHS suggests strength exercises at least twice a week, and the World Health Organization says muscle strengthening benefits everyone. Strength training will not make you bulky. Runners doing two short sessions a week build strength and resilience, not size.
+Public health guidance agrees. The NHS suggests strength exercises at least twice a week, and the World Health Organization says muscle strengthening benefits everyone. In our coaches' experience, runners doing two short sessions a week build strength and resilience, not bulk.
 
 ## A home routine
 
@@ -28,7 +32,7 @@ Warm up first with 5 minutes of brisk walking, marching on the spot, or easy ski
 
 - **Squats.** Feet about hip-width apart, sit back and down as if onto a chair, then stand up. Keep your knees in line with your toes. Start with a chair behind you if you need it. 3 sets of 10.
 - **Reverse lunges.** Step one foot back and lower until both knees are bent, then push back up. Hold a wall for balance if needed. 3 sets of 8 on each leg.
-- **Single-leg calf raises.** Stand on one foot on the edge of a step, holding a rail or wall, and rise onto your toes, then lower slowly below the level of the step. 3 sets of 12 on each leg. Calves take a huge share of the load in running, so this is one exercise not to skip.
+- **Single-leg calf raises.** Stand on one foot on the edge of a step, holding a rail or wall, and rise onto your toes, then lower slowly below the level of the step. 3 sets of 12 on each leg. Weak calves are linked with Achilles tendon problems, so this is one exercise not to skip.
 - **Glute bridges.** Lie on your back with knees bent and feet flat. Squeeze your bottom and lift your hips until your body is in a straight line from shoulders to knees, then lower. 3 sets of 12. When this is easy, try it on one leg.
 - **Side-lying leg raises.** Lie on your side, legs straight, and lift the top leg slowly to about 45 degrees, then lower. 2 sets of 12 on each side.
 - **Plank.** On forearms and toes, body in a straight line, without letting your hips sag. 3 holds of 20 to 40 seconds. Rest on your knees if you need to.
@@ -44,7 +48,7 @@ Strength work and running both make demands on your legs, so a little planning h
 - **In the last week or so before a race**, cut strength to one short, light session, or skip it.
 - **If you only have time for one session a week**, one is still far better than none.
 
-Expect some muscle soreness for a day or two after your first few sessions. This settles quickly as your body gets used to the work. Do your first sessions a few days before a long run, not the day before.
+Many runners feel some muscle soreness for a day or two after their first few sessions, and it tends to ease as they get used to the work. Do your first sessions a few days before a long run, not the day before.
 
 ## Progressing over time
 

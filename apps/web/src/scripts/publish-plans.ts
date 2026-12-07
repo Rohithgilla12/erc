@@ -8,15 +8,15 @@ import config from '@payload-config'
 import { getPayload, type RequiredDataFromCollectionSlug } from 'payload'
 
 import { collectionTag, refreshRunningSite } from '@/cms/revalidate'
+import { siteConfig } from '@/site-config'
 
 import { editorialCoach } from './editorial-coach'
-import type { PdfBlock } from './fixtures/plan-pdf'
+import { planRichText } from './fixtures/plan-rich-text'
 import { PLANS, planPdfOf, type FixtureTarget } from './fixtures/plans'
 import { seedStaffAccount } from './staff-account'
 
 type PlanData = RequiredDataFromCollectionSlug<'trainingPlans'>
 type SessionData = PlanData['weeks'][number]['sessions'][number]
-type RichText = PlanData['overview']
 
 const siteHost = (() => {
   try {
@@ -31,33 +31,6 @@ if (siteHost && siteHost !== 'localhost' && siteHost !== '127.0.0.1' && !process
   throw new Error(`ERC_SITE_URL points at ${siteHost} but R2 is not configured here; set all five R2_* variables so the PDFs reach the site`)
 }
 
-const block = { version: 1, direction: 'ltr' as const, format: '' as const, indent: 0 }
-const text = (value: string) => ({ type: 'text', version: 1, text: value, format: 0, style: '', mode: 'normal', detail: 0 })
-
-const richText = (blocks: readonly PdfBlock[]): RichText => ({
-  root: {
-    ...block,
-    type: 'root',
-    children: blocks.map((item) => {
-      switch (item.kind) {
-        case 'heading':
-          return { ...block, type: 'heading', tag: 'h3', children: [text(item.text)] }
-        case 'paragraph':
-          return { ...block, type: 'paragraph', textFormat: 0, children: [text(item.text)] }
-        case 'list':
-          return {
-            ...block,
-            type: 'list',
-            listType: 'bullet',
-            tag: 'ul',
-            start: 1,
-            children: item.items.map((entry, index) => ({ ...block, type: 'listitem', value: index + 1, children: [text(entry)] })),
-          }
-      }
-    }),
-  },
-})
-
 const targetData = (target: FixtureTarget): SessionData['target'] =>
   target.kind === 'duration'
     ? { kind: 'duration', seconds: target.minutes * 60 }
@@ -66,9 +39,10 @@ const targetData = (target: FixtureTarget): SessionData['target'] =>
       : { kind: 'none' }
 
 const payload = await getPayload({ config })
-const context = { skipRevalidation: true }
 const user = await seedStaffAccount(payload, 'content-seed@erc.invalid', 'editor')
-const publish = { draft: false, context, user } as const
+// A fresh context for every call. Payload uses the object passed as the request's context, and the storage plugin
+// leaves `skipCloudStorage` set on it after an upload, so a shared object made every later upload skip the bucket.
+const publish = () => ({ draft: false, context: { skipRevalidation: true }, user }) as const
 
 const bySlug = async <S extends 'trainingPlans' | 'resources'>(collection: S, slug: string) =>
   (await payload.find({ collection, where: { slug: { equals: slug } }, draft: true, depth: 0, limit: 1, pagination: false })).docs[0]
@@ -86,7 +60,7 @@ for (const plan of PLANS) {
   let resource = await bySlug('resources', plan.pdf.slug)
   if (resource) console.log(`Linking existing download ${plan.pdf.slug} (${resource._status ?? 'draft'}) to ${plan.slug}`)
   else {
-    const pdf = planPdfOf(plan)
+    const pdf = planPdfOf(plan, siteConfig().siteUrl.host)
     resource = await payload.create({
       collection: 'resources',
       data: {
@@ -98,7 +72,7 @@ for (const plan of PLANS) {
         _status: 'published',
       },
       file: { data: pdf, mimetype: 'application/pdf', name: `${plan.slug}.pdf`, size: pdf.length },
-      ...publish,
+      ...publish(),
     })
     console.log(`Published download ${resource.slug} (${pdf.length} bytes)`)
   }
@@ -110,7 +84,7 @@ for (const plan of PLANS) {
     level: plan.level,
     prerequisites: plan.prerequisites,
     audience: plan.audience,
-    overview: richText(plan.overview),
+    overview: planRichText(plan.overview),
     weeks: plan.weeks.map((week) => ({
       focus: week.focus,
       sessions: week.sessions.map(
@@ -123,15 +97,16 @@ for (const plan of PLANS) {
         }),
       ),
     })),
-    strength: richText(plan.strength),
-    recovery: richText(plan.recovery),
+    strength: planRichText(plan.strength),
+    recovery: planRichText(plan.recovery),
+    references: plan.references.map(({ title, url, publisher }) => ({ title, url, publisher })),
     coaches: [coach.id],
     access: { kind: 'free' },
     pdf: resource.id,
     seo: { description: plan.seoDescription },
     _status: 'published',
   }
-  const doc = await payload.create({ collection: 'trainingPlans', data, ...publish })
+  const doc = await payload.create({ collection: 'trainingPlans', data, ...publish() })
   console.log(`Published plan ${doc.slug}: ${doc.weeks.length} weeks`)
   created++
 }

@@ -96,9 +96,10 @@ export async function findDownload(slug: string): Promise<Download | null> {
 /**
  * Asks the collection's upload handlers for the file, as Payload's own file route does, on an in-process request
  * marked as already authorised. With R2 configured the storage adapter's handler streams the object; without it no
- * handler answers and the file is read from the collection's folder on disk.
+ * handler answers and the file is read from the collection's folder on disk. Scripts use it to prove a stored file is
+ * really there.
  */
-async function openStoredFile(payload: Payload, doc: ResourceDoc, filename: string) {
+export async function openStoredFile(payload: Payload, doc: ResourceDoc, filename: string) {
   const { upload } = payload.collections.resources.config
   const req = await createLocalReq({ context: { resourceDownload: true } }, payload)
   for (const handler of upload.handlers ?? []) {

@@ -137,6 +137,8 @@ export type TrainingPlan = Published & {
   coaches: readonly CoachProfile[]
   access: AccessTier
   pdf: DownloadableResource | null
+  /** Sources for the plan's health and progression advice, listed under it and in its PDF. */
+  references: readonly Reference[]
 }
 
 export const RESOURCE_CATEGORIES = ['plan-pdf', 'checklist', 'guide', 'spreadsheet'] as const

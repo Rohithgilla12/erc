@@ -6,6 +6,7 @@ import {
   type HttpsUrl,
   type Id,
   type Instant,
+  type Reference,
   type RichText,
   type Seo,
   type Slug,
@@ -105,3 +106,13 @@ export const publishedCoaches = (coaches: readonly (number | CoachDoc)[]): Coach
         ]
       : [],
   )
+
+type ReferenceDoc = { title?: string | null; url?: string | null; publisher?: string | null }
+
+/** A `references` array as readers see it. Only https links pass; anything else names the field. */
+export const referencesOf = (references: readonly ReferenceDoc[] | null | undefined): Reference[] =>
+  (references ?? []).map((reference, index) => {
+    const url = reference.url ?? ''
+    if (!/^https:\/\/[^\s/?#]+/i.test(url)) fail(`references.${index}.url`)
+    return { title: nonEmpty(reference.title, `references.${index}.title`), url: url as HttpsUrl, publisher: reference.publisher?.trim() || null }
+  })

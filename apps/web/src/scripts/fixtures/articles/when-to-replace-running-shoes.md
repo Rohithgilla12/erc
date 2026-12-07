@@ -3,6 +3,10 @@ title: "When to replace running shoes, and how to make them last in Indian heat 
 slug: when-to-replace-running-shoes
 excerpt: Why the 500 to 800 kilometre rule is only a rough guide, the signs that tell you a pair is worn out, and how to dry, clean, and store shoes so they survive Indian heat, humidity, and the monsoon.
 topics: shoes-and-kit
+reference: "Athlete's foot | https://www.nhs.uk/conditions/athletes-foot/ | NHS"
+reference: "Blisters | https://www.nhs.uk/conditions/blisters/ | NHS"
+reference: "Friction blisters of the feet: a critical assessment of current prevention strategies | https://pmc.ncbi.nlm.nih.gov/articles/PMC10783476/ | Journal of Athletic Training (2024)"
+reference: "Pain in the bottom of the foot | https://www.nhs.uk/conditions/foot-pain/pain-in-the-bottom-of-the-foot/ | NHS"
 ---
 Running shoes do not come with an expiry date. Some runners retire a pair at a fixed number on their watch; others run until the sole is flapping. Neither approach is ideal. This article covers how to judge when a pair is done, and how to look after your shoes so they last as long as they should in Indian conditions.
 

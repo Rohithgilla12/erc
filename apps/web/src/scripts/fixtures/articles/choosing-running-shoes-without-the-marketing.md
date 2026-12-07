@@ -3,6 +3,17 @@ title: Choosing running shoes without the marketing
 slug: choosing-running-shoes-without-the-marketing
 excerpt: Fit and comfort matter more than technology names. What cushioning and carbon plates do and do not do, why rotating pairs helps, and when to replace a shoe.
 topics: shoes-and-kit
+reference: "Athletic shoes | https://www.orthoinfo.org/en/staying-healthy/athletic-shoes/ | American Academy of Orthopaedic Surgeons (OrthoInfo)"
+reference: "Running shoes and running injuries: mythbusting and a proposal for two new paradigms: 'preferred movement path' and 'comfort filter' | https://pubmed.ncbi.nlm.nih.gov/26221015/ | British Journal of Sports Medicine (2015)"
+reference: "Running shoes for preventing lower limb running injuries in adults | https://www.cochrane.org/evidence/CD013368_running-shoes-preventing-lower-limb-running-injuries-adults | Cochrane (2022)"
+reference: "Running in highly cushioned shoes increases leg stiffness and amplifies impact loading | https://pmc.ncbi.nlm.nih.gov/articles/PMC6269547/ | Scientific Reports (2018)"
+reference: "Running in the real world: adjusting leg stiffness for different surfaces | https://pmc.ncbi.nlm.nih.gov/articles/PMC1689165/ | Proceedings of the Royal Society B (1998)"
+reference: "A comparison of the energetic cost of running in marathon racing shoes | https://pmc.ncbi.nlm.nih.gov/articles/PMC5856879/ | Sports Medicine (2018)"
+reference: "Effect of advanced shoe technology on the evolution of road race times in male and female elite runners | https://pmc.ncbi.nlm.nih.gov/articles/PMC8100054/ | Frontiers in Sports and Active Living (2021)"
+reference: "Impact of advanced footwear technology on running economy at slower running speeds: a randomised, cross-over investigation | https://pmc.ncbi.nlm.nih.gov/articles/PMC12913831/ | Sports Medicine - Open (2026)"
+reference: "Bone stress injuries in runners using carbon fiber plate footwear | https://pmc.ncbi.nlm.nih.gov/articles/PMC10356879/ | Sports Medicine (2023)"
+reference: "Can parallel use of different running shoes decrease running-related injury risk? | https://researchportal.lih.lu/en/publications/can-parallel-use-of-different-running-shoes-decrease-running-rela/ | Scandinavian Journal of Medicine and Science in Sports (2015)"
+reference: "Pain in the bottom of the foot | https://www.nhs.uk/conditions/foot-pain/pain-in-the-bottom-of-the-foot/ | NHS"
 ---
 Running shoes are sold with a lot of big words: energy return, propulsion, guidance, stability, super foam. Prices keep climbing, and every brand releases a new version every year. It is easy to believe the right shoe will make you faster or keep you injury-free. The truth is simpler and cheaper. A good running shoe is one that fits you well and feels comfortable when you run in it. This article explains how to find one, and what the technology does and does not do.
 

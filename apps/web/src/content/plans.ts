@@ -21,7 +21,7 @@ import { collectionTag } from '@/cms/revalidate'
 import type { ErcSlug } from '@/cms/slugs'
 import type { TrainingPlan as PlanDoc } from '@/payload-types'
 
-import { LINK_TARGETS, nonEmpty, parsing, present, publishedCoaches, publishedFields, richTextOf, type Logger } from './published'
+import { LINK_TARGETS, nonEmpty, parsing, present, publishedCoaches, publishedFields, referencesOf, richTextOf, type Logger } from './published'
 import { publicResources } from './resources'
 
 type SessionDoc = PlanDoc['weeks'][number]['sessions'][number]
@@ -78,6 +78,7 @@ export function parsePlanDoc(doc: PlanDoc, logger: Logger): Result<TrainingPlan,
       coaches: publishedCoaches(doc.coaches),
       access: doc.access,
       pdf,
+      references: referencesOf(doc.references),
     }
   })
 }

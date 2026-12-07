@@ -4,6 +4,13 @@ slug: your-first-5k
 excerpt: A gentle nine-week path from walking to running 5 kilometres, using run and walk intervals, three sessions a week, and plenty of rest, with advice on shoes, safety, and your first 5K event.
 topics: beginner-running
 reference: "Get running with Couch to 5K | https://www.nhs.uk/live-well/exercise/running-and-aerobic-exercises/get-running-with-couch-to-5k/ | NHS"
+reference: "Preventing Bone Stress Injuries in Runners with Optimal Workload | https://pmc.ncbi.nlm.nih.gov/articles/PMC8316280/ | Current Osteoporosis Reports (2021)"
+reference: "The impact of loading, unloading, ageing and injury on the human tendon | https://pmc.ncbi.nlm.nih.gov/articles/PMC6395417/ | The Journal of Physiology (2019)"
+reference: "Delayed onset muscle soreness: treatment strategies and performance factors | https://pubmed.ncbi.nlm.nih.gov/12617692/ | Sports Medicine (2003)"
+reference: "Management and prevention of bone stress injuries in long-distance runners | https://pubmed.ncbi.nlm.nih.gov/25103133/ | Journal of Orthopaedic and Sports Physical Therapy (2014)"
+reference: "Shin splints | https://www.nhs.uk/conditions/shin-splints/ | NHS"
+reference: "PAR-Q+: The Physical Activity Readiness Questionnaire for Everyone | https://eparmedx.com/wp-content/uploads/2025/01/PARQPlus2025Fillable.pdf | PAR-Q+ Collaboration (2025)"
+reference: "Warning Signs of a Heart Attack | https://www.heart.org/en/health-topics/heart-attack/warning-signs-of-a-heart-attack | American Heart Association"
 ---
 Five kilometres is where most runners begin. It is far enough to feel like a real goal and short enough that almost anyone in reasonable health can get there in a couple of months. You do not need to be fast, you do not need expensive kit, and you do not need to be able to run at all on day one. This article gives you a simple path from walking to running 5 kilometres, and some advice for your first race.
 
@@ -53,7 +60,7 @@ From March to June, start as early as you can and slow down further. On very hot
 
 Rest days are when your body adapts to the running you have done. Do not skip them in a rush to progress.
 
-Some muscle soreness in the first weeks is normal and fades over a day or two. Pain is different. Sharp pain, pain in one specific spot on a bone, or pain that makes you change how you run is a reason to stop and rest, not to push on. If it does not settle within a few days of rest, see a doctor or physiotherapist. Shin pain is common in new runners and usually means you have done too much too soon.
+Some muscle soreness in the first weeks is normal and fades on its own. Pain is different. Sharp pain, pain in one specific spot on a bone, or pain that makes you change how you run is a reason to stop and rest, not to push on. If it does not settle within a few days of rest, see a doctor or physiotherapist. Shin pain is common in new runners and usually means you have done too much too soon.
 
 ## Your first 5K event
 

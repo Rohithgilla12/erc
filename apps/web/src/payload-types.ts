@@ -1366,6 +1366,17 @@ export interface TrainingPlan {
     };
     [k: string]: unknown;
   } | null;
+  /**
+   * Sources for the health and progression advice, listed under the plan and in its PDF.
+   */
+  references?:
+    | {
+        title: string;
+        url: string;
+        publisher?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   coaches: (number | Coach)[];
   access: {
     kind: 'free';
@@ -2437,6 +2448,14 @@ export interface TrainingPlansSelect<T extends boolean = true> {
       };
   strength?: T;
   recovery?: T;
+  references?:
+    | T
+    | {
+        title?: T;
+        url?: T;
+        publisher?: T;
+        id?: T;
+      };
   coaches?: T;
   access?:
     | T

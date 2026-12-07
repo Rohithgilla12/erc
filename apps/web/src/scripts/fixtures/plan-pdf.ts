@@ -1,8 +1,11 @@
 /**
- * A printable A4 training plan: text sections, then a week-by-week table that breaks across pages, written by hand so
- * the seed needs no PDF library. Text is set in the standard Helvetica fonts, which every reader has, and must be
- * ASCII: the widths below are Adobe's metrics for characters 32 to 126, used to wrap lines.
+ * A printable A4 training plan: an ERC header on every page, the disclaimer on the first, text sections, a
+ * week-by-week table that breaks across pages, and the references, written by hand so the seed needs no PDF library.
+ * Text is set in the standard Helvetica fonts, which every reader has, and must be ASCII: the widths below are Adobe's
+ * metrics for characters 32 to 126, used to wrap lines.
  */
+import { DISCLAIMER } from '@erc/domain'
+
 
 const WIDTHS = {
   regular: [
@@ -26,17 +29,27 @@ export type PdfBlock = { kind: 'heading'; text: string } | { kind: 'paragraph'; 
 export type PdfSession = { day: string; title: string; intensity: string; target: string; notes: string }
 export type PdfWeek = { focus: string; sessions: readonly PdfSession[] }
 
+export type PdfReference = { title: string; url: string; publisher?: string }
+
 export type PlanPdf = {
   title: string
   subtitle: string
+  /** The site's host from its configured URL, such as erc.gilla.fun, printed in every header and footer. */
+  site: string
   before: readonly PdfBlock[]
   weeks: readonly PdfWeek[]
   after: readonly PdfBlock[]
+  references: readonly PdfReference[]
 }
 
-const PAGE = { width: 595, height: 842, margin: 48 }
+/** Content starts `top` points below the page edge, leaving room for the header. */
+const PAGE = { width: 595, height: 842, margin: 48, top: 76 }
 const CONTENT_WIDTH = PAGE.width - 2 * PAGE.margin
 const FOOTER_Y = 28
+const HEADER_Y = PAGE.height - 36
+/** The ERC orange, used only for the header rule; text stays in ink. */
+const BRAND_RGB = '0.949 0.541 0.102'
+const LINK_RGB = '0.639 0.322 0.059'
 
 const assertAscii = (text: string) => {
   const bad = /[^\x20-\x7e]/.exec(text)
@@ -47,10 +60,28 @@ const assertAscii = (text: string) => {
 const textWidth = (text: string, font: Font, size: number) =>
   [...text].reduce((sum, char) => sum + (WIDTHS[font][char.charCodeAt(0) - 32] ?? 600), 0) * (size / 1000)
 
+/** A word wider than the line, such as a long URL, is broken wherever it has to be. */
+const pieces = (word: string, font: Font, size: number, width: number): string[] => {
+  if (textWidth(word, font, size) <= width) return [word]
+  const parts: string[] = []
+  let part = ''
+  for (const char of word) {
+    if (part && textWidth(part + char, font, size) > width) {
+      parts.push(part)
+      part = char
+    } else part += char
+  }
+  return part ? [...parts, part] : parts
+}
+
 const wrap = (text: string, font: Font, size: number, width: number): string[] => {
   const lines: string[] = []
   let line = ''
-  for (const word of assertAscii(text).split(/\s+/).filter(Boolean)) {
+  const words = assertAscii(text)
+    .split(/\s+/)
+    .filter(Boolean)
+    .flatMap((word) => pieces(word, font, size, width))
+  for (const word of words) {
     const next = line ? `${line} ${word}` : word
     if (line && textWidth(next, font, size) > width) {
       lines.push(line)
@@ -64,8 +95,11 @@ const wrap = (text: string, font: Font, size: number, width: number): string[] =
 const escape = (text: string) => text.replace(/[\\()]/g, (char) => `\\${char}`)
 const num = (value: number) => Number(value.toFixed(2)).toString()
 
+type Link = { x: number; y: number; width: number; height: number; uri: string }
+
 class Pages {
   readonly streams: string[][] = []
+  readonly links: Link[][] = []
   private y = 0
 
   constructor() {
@@ -78,7 +112,8 @@ class Pages {
 
   newPage() {
     this.streams.push([])
-    this.y = PAGE.height - PAGE.margin
+    this.links.push([])
+    this.y = PAGE.height - PAGE.top
   }
 
   /** Starts a new page unless `height` points still fit above the footer; returns whether it did. */
@@ -88,8 +123,14 @@ class Pages {
     return true
   }
 
-  text(x: number, y: number, text: string, font: Font, size: number) {
-    this.ops.push(`BT /${font === 'bold' ? 'F2' : 'F1'} ${size} Tf ${num(x)} ${num(y)} Td (${escape(text)}) Tj ET`)
+  text(x: number, y: number, text: string, font: Font, size: number, rgb?: string) {
+    const ops = `BT /${font === 'bold' ? 'F2' : 'F1'} ${size} Tf ${num(x)} ${num(y)} Td (${escape(text)}) Tj ET`
+    this.ops.push(rgb ? `q ${rgb} rg ${ops} Q` : ops)
+  }
+
+  /** A clickable area on the current page, laid over text already drawn there. */
+  link(x: number, y: number, width: number, height: number, uri: string) {
+    this.links[this.links.length - 1]!.push({ x, y, width, height, uri })
   }
 
   rule(x1: number, y: number, x2: number, grey = 0.75) {
@@ -100,15 +141,16 @@ class Pages {
     this.ops.push(`${grey} g ${num(x)} ${num(y)} ${num(width)} ${num(height)} re f 0 g`)
   }
 
-  /** Wrapped text from the cursor down, `gap` points of space after it. */
-  flow(text: string, font: Font, size: number, { indent = 0, gap = 4, bullet = false } = {}) {
+  /** Wrapped text from the cursor down, `gap` points of space after it. With `uri`, every line links there. */
+  flow(text: string, font: Font, size: number, { indent = 0, gap = 4, bullet = false, uri = '' } = {}) {
     const leading = size * 1.35
     const lines = wrap(text, font, size, CONTENT_WIDTH - indent)
     lines.forEach((line, index) => {
       this.ensure(leading)
       this.y -= leading
       if (bullet && index === 0) this.text(PAGE.margin + indent - 10, this.y, '-', font, size)
-      this.text(PAGE.margin + indent, this.y, line, font, size)
+      this.text(PAGE.margin + indent, this.y, line, font, size, uri ? LINK_RGB : undefined)
+      if (uri) this.link(PAGE.margin + indent, this.y - size * 0.25, textWidth(line, font, size), size * 1.2, uri)
     })
     this.y -= gap
   }
@@ -196,32 +238,90 @@ const wrapRow = (session: PdfSession) =>
 
 const rowHeight = (cells: string[][]) => Math.max(...cells.map((lines) => lines.length)) * TABLE_LEADING + 2 * CELL_PAD
 
+/** The disclaimer in a shaded box, kept whole on one page. */
+const disclaimer = (pages: Pages) => {
+  const size = 8.5
+  const leading = size * 1.35
+  const pad = 9
+  const heading = `Disclaimer (version ${DISCLAIMER.version})`
+  const paragraphs = DISCLAIMER.paragraphs.map((paragraph) => wrap(paragraph, 'regular', size, CONTENT_WIDTH - 2 * pad))
+  const height = 2 * pad + 12 + paragraphs.reduce((sum, lines) => sum + lines.length * leading + 3, 0)
+  pages.ensure(height)
+  const top = pages.cursor
+  pages.fill(PAGE.margin, top - height, CONTENT_WIDTH, height, 0.94)
+  pages.text(PAGE.margin + pad, top - pad - 9, heading, 'bold', 9.5)
+  let y = top - pad - 12
+  for (const lines of paragraphs) {
+    for (const line of lines) {
+      y -= leading
+      pages.text(PAGE.margin + pad, y, line, 'regular', size)
+    }
+    y -= 3
+  }
+  pages.cursor = top - height
+  pages.space(10)
+}
+
+const referenceList = (pages: Pages, items: readonly PdfReference[]) => {
+  if (items.length === 0) return
+  pages.ensure(60)
+  pages.space(6)
+  pages.flow('References', 'bold', 12, { gap: 4 })
+  items.forEach((item, index) => {
+    pages.ensure(34)
+    const title = /[.?!]$/.test(item.title) ? item.title : `${item.title}.`
+    pages.flow(`${index + 1}. ${title}${item.publisher ? ` ${item.publisher}` : ''}`, 'regular', 9, { gap: 0 })
+    pages.flow(item.url, 'regular', 8.5, { indent: 12, gap: 5, uri: item.url })
+  })
+}
+
+/** Club name on the left and the site on the right, over an orange rule. */
+const header = (site: string) => {
+  const mark = 'ERC'
+  const markWidth = textWidth(`${mark} `, 'bold', 10)
+  const siteWidth = textWidth(site, 'regular', 9)
+  return [
+    'q',
+    `BT /F2 10 Tf ${PAGE.margin} ${HEADER_Y} Td (${mark}) Tj ET`,
+    `BT /F1 10 Tf ${num(PAGE.margin + markWidth)} ${HEADER_Y} Td (Endurance Run Club) Tj ET`,
+    `BT /F1 9 Tf ${num(PAGE.width - PAGE.margin - siteWidth)} ${HEADER_Y} Td (${escape(site)}) Tj ET`,
+    `${BRAND_RGB} RG 1.5 w ${PAGE.margin} ${HEADER_Y - 9} m ${PAGE.width - PAGE.margin} ${HEADER_Y - 9} l S`,
+    'Q',
+  ]
+}
+
 export function planPdf(plan: PlanPdf): Buffer {
+  const site = assertAscii(plan.site)
   const pages = new Pages()
   pages.flow(plan.title, 'bold', 20, { gap: 2 })
   pages.flow(plan.subtitle, 'regular', 10, { gap: 8 })
   pages.rule(PAGE.margin, pages.cursor, PAGE.margin + CONTENT_WIDTH, 0.6)
-  pages.space(4)
+  pages.space(10)
+  disclaimer(pages)
   blocks(pages, plan.before)
   pages.ensure(40)
   pages.space(6)
   pages.flow('Week by week', 'bold', 12, { gap: 6 })
   table(pages, plan.weeks)
   blocks(pages, plan.after)
+  referenceList(pages, plan.references)
 
   const total = pages.streams.length
-  const footer = assertAscii(`${plan.title} | Endurance Run Club | erc.gilla.fun`)
+  const footer = assertAscii(`${plan.title} | Endurance Run Club | ${site}`)
   pages.streams.forEach((ops, index) => {
+    ops.push(...header(site))
     ops.push(`BT /F1 8 Tf ${PAGE.margin} ${FOOTER_Y} Td (${escape(footer)}) Tj ET`)
     const label = `Page ${index + 1} of ${total}`
     ops.push(`BT /F1 8 Tf ${num(PAGE.width - PAGE.margin - textWidth(label, 'regular', 8))} ${FOOTER_Y} Td (${label}) Tj ET`)
   })
-  return serialise(plan.title, pages.streams)
+  return serialise(plan.title, pages.streams, pages.links)
 }
 
-/** Objects 1 to 5 are fixed; each page then takes a page object and a content stream. */
-function serialise(title: string, streams: readonly string[][]): Buffer {
+/** Objects 1 to 5 are fixed; each page then takes a page object and a content stream, and the link annotations follow. */
+function serialise(title: string, streams: readonly string[][], links: readonly (readonly Link[])[]): Buffer {
   const pageIds = streams.map((_, index) => 6 + index * 2)
+  let nextAnnotation = 6 + streams.length * 2
+  const annotationIds = links.map((pageLinks) => pageLinks.map(() => nextAnnotation++))
   const font = (name: string) => `<< /Type /Font /Subtype /Type1 /BaseFont /${name} /Encoding /WinAnsiEncoding >>`
   const objects = [
     '<< /Type /Catalog /Pages 2 0 R >>',
@@ -231,11 +331,19 @@ function serialise(title: string, streams: readonly string[][]): Buffer {
     `<< /Title (${escape(assertAscii(title))}) /Author (Endurance Run Club) /Producer (ERC) >>`,
     ...streams.flatMap((ops, index) => {
       const content = ops.join('\n')
+      const ids = annotationIds[index]!
+      const annotations = ids.length > 0 ? ` /Annots [${ids.map((id) => `${id} 0 R`).join(' ')}]` : ''
       return [
-        `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PAGE.width} ${PAGE.height}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${pageIds[index]! + 1} 0 R >>`,
+        `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PAGE.width} ${PAGE.height}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${pageIds[index]! + 1} 0 R${annotations} >>`,
         `<< /Length ${content.length} >>\nstream\n${content}\nendstream`,
       ]
     }),
+    ...links
+      .flat()
+      .map(
+        (link) =>
+          `<< /Type /Annot /Subtype /Link /Rect [${[link.x, link.y, link.x + link.width, link.y + link.height].map(num).join(' ')}] /Border [0 0 0] /A << /S /URI /URI (${escape(assertAscii(link.uri))}) >> >>`,
+      ),
   ]
   let body = '%PDF-1.4\n'
   const offsets = objects.map((object, index) => {

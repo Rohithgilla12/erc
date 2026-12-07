@@ -3,7 +3,11 @@ title: "Daily trainers, tempo shoes, and super shoes: do you need more than one 
 slug: daily-trainers-tempo-shoes-and-super-shoes
 excerpt: What daily trainers, tempo shoes, and plated racing shoes are each built for, when a second or third pair starts to make sense, and how to set up a simple rotation without spending more than you need to.
 topics: shoes-and-kit
-reference: "Can parallel use of different running shoes decrease running-related injury risk? | https://researchportal.lih.lu/en/publications/can-parallel-use-of-different-running-shoes-decrease-running-rela/ | Scandinavian Journal of Medicine and Science in Sports, 2015"
+reference: "Can parallel use of different running shoes decrease running-related injury risk? | https://researchportal.lih.lu/en/publications/can-parallel-use-of-different-running-shoes-decrease-running-rela/ | Scandinavian Journal of Medicine and Science in Sports (2015)"
+reference: "A comparison of the energetic cost of running in marathon racing shoes | https://pmc.ncbi.nlm.nih.gov/articles/PMC5856879/ | Sports Medicine (2018)"
+reference: "Bone stress injuries in runners using carbon fiber plate footwear | https://pmc.ncbi.nlm.nih.gov/articles/PMC10356879/ | Sports Medicine (2023)"
+reference: "Athlete's foot | https://www.nhs.uk/conditions/athletes-foot/ | NHS"
+reference: "Friction blisters of the feet: a new paradigm to explain causation | https://pmc.ncbi.nlm.nih.gov/articles/PMC10783477/ | Journal of Athletic Training (2024)"
 ---
 Spend time in a running group chat and you will hear runners talk about their "rotation": a daily trainer, a tempo shoe, a race shoe, sometimes a trail shoe on top. It can make you wonder whether your single pair is holding you back. For most club runners it is not. This article explains what each category is for, when owning more than one pair is worth it, and when it is just a way to spend money.
 
@@ -33,7 +37,7 @@ The practical points for a club runner are these:
 - **They wear out faster** than a daily trainer, so using them for every run is an expensive habit.
 - **They are less stable**, especially on uneven roads, sharp turns, and at slower paces.
 - **They can load your calves, Achilles, and feet differently.** Build up gradually: a few strides, then part of a session, then a full session, before you race a long distance in them.
-- **The benefit varies a lot between runners.** Some people gain little, particularly at easier paces.
+- **The benefit varies a lot between runners.** Some people gain little.
 
 If you are new to running or still building up to your first half marathon, a super shoe is not a priority. A comfortable daily trainer and consistent training will do far more for your times.
 

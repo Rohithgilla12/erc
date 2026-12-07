@@ -8,7 +8,7 @@ import {
 } from '@erc/domain'
 
 import { accessField, seoField, slugField } from '../editorial-fields'
-import { labelsOf, optionsFrom, shownWhen } from '../fields'
+import { httpsUrlField, labelsOf, optionsFrom, shownWhen } from '../fields'
 import { defineEditorial } from '../kinds'
 
 const TARGET_LABELS: Record<SessionTarget['kind'], string> = { distance: 'Distance', duration: 'Time', none: 'No target' }
@@ -91,6 +91,16 @@ export const TrainingPlans = defineEditorial({
     },
     { name: 'strength', label: 'Strength guidance', type: 'richText' },
     { name: 'recovery', label: 'Recovery guidance', type: 'richText' },
+    {
+      name: 'references',
+      type: 'array',
+      admin: { description: 'Sources for the health and progression advice, listed under the plan and in its PDF.' },
+      fields: [
+        { name: 'title', type: 'text', required: true },
+        httpsUrlField('url', { required: true }),
+        { name: 'publisher', type: 'text' },
+      ],
+    },
     { name: 'coaches', type: 'relationship', relationTo: 'coaches', hasMany: true, required: true, minRows: 1 },
     accessField,
     {

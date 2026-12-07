@@ -1,4 +1,5 @@
 import {
+  ANALYTICS_EVENTS,
   ANONYMOUS,
   canAccess,
   goalLabel,
@@ -8,6 +9,7 @@ import {
   type AccessTier,
   type PlanSession,
   type TrainingPlan,
+  withUtm,
 } from '@erc/domain'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
@@ -16,12 +18,13 @@ import { getPlan } from '@/content/plans'
 import { downloadPath } from '@/content/resources'
 import { RichText } from '@/content/rich-text'
 import { absoluteUrl } from '@/site-config'
+import { Disclaimed } from '../../_consent/disclaimed'
 import { breadcrumbList, JsonLd, organisationRef } from '../../structured-data'
 import { accessLabel, describeFile, formatTarget, formatWeeks, planLabels } from '../_components/format'
 
 import '../_components/plans.css'
 
-type Props = { params: Promise<{ slug: string }> }
+type Props = { params: Promise<{ slug: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }
 
 const planOf = async (params: Props['params']) => {
   const plan = await getPlan((await params).slug)
@@ -93,8 +96,16 @@ const course = (plan: TrainingPlan) => {
 const credit = (plan: TrainingPlan) =>
   plan.coaches.length === 0 ? 'ERC coaches' : new Intl.ListFormat('en-GB', { type: 'conjunction' }).format(plan.coaches.map((coach) => coach.name))
 
-export default async function PlanPage({ params }: Props) {
+export default async function PlanPage({ params, searchParams }: Props) {
   const plan = await planOf(params)
+  return (
+    <Disclaimed kind="plan" slug={plan.slug} title={plan.title} searchParams={searchParams}>
+      <PlanArticle plan={plan} />
+    </Disclaimed>
+  )
+}
+
+function PlanArticle({ plan }: { plan: TrainingPlan }) {
   // Labels and overview are always public so a runner can judge the plan; the schedule and PDF are what access buys.
   const open = canAccess(ANONYMOUS, plan.access)
 
@@ -129,7 +140,13 @@ export default async function PlanPage({ params }: Props) {
         <p className="plan-credit">Written by {credit(plan)}</p>
         {open && plan.pdf ? (
           <p>
-            <a className="button" href={downloadPath(plan.pdf)}>
+            <a
+              className="button"
+              href={downloadPath(plan.pdf)}
+              data-umami-event={ANALYTICS_EVENTS.download}
+              data-umami-event-kind="plan-pdf"
+              data-umami-event-slug={plan.slug}
+            >
               <DownloadIcon />
               Download the printable plan
               <span className="button-note">{describeFile(plan.pdf.file)}</span>
@@ -157,6 +174,28 @@ export default async function PlanPage({ params }: Props) {
       </section>
 
       {open ? <PlanContent plan={plan} /> : null}
+
+      {plan.references.length > 0 ? (
+        <section aria-labelledby="references-heading">
+          <h2 id="references-heading">References</h2>
+          <ol className="plan-references">
+            {plan.references.map((reference) => (
+              <li key={reference.url}>
+                <a
+                  href={withUtm(reference.url, { medium: 'reference', campaign: 'plans', content: plan.slug })}
+                  rel="noopener"
+                  data-umami-event={ANALYTICS_EVENTS.outbound}
+                  data-umami-event-kind="reference"
+                  data-umami-event-slug={plan.slug}
+                >
+                  {reference.title}
+                </a>
+                {reference.publisher ? <span className="plan-reference-publisher">{reference.publisher}</span> : null}
+              </li>
+            ))}
+          </ol>
+        </section>
+      ) : null}
 
       {plan.coaches.length > 0 ? (
         <section aria-labelledby="coaches-heading">

@@ -1,4 +1,4 @@
-import { contentPath, type Post } from '@erc/domain'
+import { ANALYTICS_EVENTS, contentPath, withUtm, type Post } from '@erc/domain'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
@@ -8,6 +8,8 @@ import { getPost } from '@/content/learn'
 import { RichText } from '@/content/rich-text'
 import { absoluteUrl } from '@/site-config'
 
+import { Disclaimed } from '../../_consent/disclaimed'
+
 import { formatDay, formatReadingTime, sameDay } from '../_components/format'
 import { Breadcrumbs, RelatedList } from '../_components/lists'
 import { breadcrumbList, JsonLd } from '../../structured-data'
@@ -15,7 +17,7 @@ import { article, coachPath } from '../_components/structured-data'
 
 import '../_components/learn.css'
 
-type Props = { params: Promise<{ slug: string }> }
+type Props = { params: Promise<{ slug: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }
 
 const postOf = async (params: Props['params']) => {
   const post = await getPost((await params).slug)
@@ -50,8 +52,16 @@ const crumbsOf = (post: Post) => [
   { name: post.title, path: contentPath(post) },
 ]
 
-export default async function PostPage({ params }: Props) {
+export default async function PostPage({ params, searchParams }: Props) {
   const post = await postOf(params)
+  return (
+    <Disclaimed kind="article" slug={post.slug} title={post.title} searchParams={searchParams}>
+      <PostArticle post={post} />
+    </Disclaimed>
+  )
+}
+
+function PostArticle({ post }: { post: Post }) {
   const crumbs = crumbsOf(post)
 
   return (
@@ -116,7 +126,13 @@ export default async function PostPage({ params }: Props) {
           <ol className="references">
             {post.references.map((reference) => (
               <li key={reference.url}>
-                <a href={reference.url} rel="noopener">
+                <a
+                  href={withUtm(reference.url, { medium: 'reference', campaign: 'learn', content: post.slug })}
+                  rel="noopener"
+                  data-umami-event={ANALYTICS_EVENTS.outbound}
+                  data-umami-event-kind="reference"
+                  data-umami-event-slug={post.slug}
+                >
                   {reference.title}
                 </a>
                 {reference.publisher ? <span className="reference-publisher">{reference.publisher}</span> : null}

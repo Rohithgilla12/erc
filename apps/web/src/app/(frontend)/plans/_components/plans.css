@@ -492,3 +492,20 @@
     font-size: 8.5pt;
   }
 }
+
+.plan-references {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding-left: var(--space-5);
+}
+
+.plan-references a {
+  overflow-wrap: anywhere;
+}
+
+.plan-reference-publisher {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}

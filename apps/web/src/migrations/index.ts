@@ -20,6 +20,7 @@ import * as migration_20261127_120100_reviews from './20261127_120100_reviews';
 import * as migration_20261127_120200_nearest_news from './20261127_120200_nearest_news';
 import * as migration_20261207_120000_shoe_specs from './20261207_120000_shoe_specs';
 import * as migration_20261208_100000_news_social from './20261208_100000_news_social';
+import * as migration_20261208_110000_consents from './20261208_110000_consents';
 import * as migration_20261208_120000_readings from './20261208_120000_readings';
 import * as migration_20261208_130000_shoe_market from './20261208_130000_shoe_market';
 import * as migration_20261208_140000_gear from './20261208_140000_gear';
@@ -135,6 +136,11 @@ export const migrations = [
     up: migration_20261208_100000_news_social.up,
     down: migration_20261208_100000_news_social.down,
     name: '20261208_100000_news_social',
+  },
+  {
+    up: migration_20261208_110000_consents.up,
+    down: migration_20261208_110000_consents.down,
+    name: '20261208_110000_consents',
   },
   {
     up: migration_20261208_120000_readings.up,

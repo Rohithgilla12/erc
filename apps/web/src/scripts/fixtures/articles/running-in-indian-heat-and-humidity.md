@@ -3,6 +3,14 @@ title: Running in Indian heat and humidity
 slug: running-in-indian-heat-and-humidity
 excerpt: How to drink, when to run, how your body adapts to heat, and the warning signs that mean you stop. Practical guidance for training through an Indian summer.
 topics: nutrition-hydration-and-running-in-hot-weather, running-through-the-seasons
+reference: "Consensus recommendations on training and competing in the heat | https://pmc.ncbi.nlm.nih.gov/articles/PMC4602249/ | British Journal of Sports Medicine (2015)"
+reference: "American College of Sports Medicine position stand. Exercise and fluid replacement | https://pubmed.ncbi.nlm.nih.gov/17277604/ | Medicine and Science in Sports and Exercise (2007)"
+reference: "ACSM Expert Consensus Statement on Exertional Heat Illness: Recognition, Management, and Return to Activity | https://pubmed.ncbi.nlm.nih.gov/34524191/ | Current Sports Medicine Reports (2021)"
+reference: "Heat exhaustion and heatstroke | https://www.nhs.uk/conditions/heat-exhaustion-heatstroke/ | NHS"
+reference: "Heat-related Illnesses | https://www.cdc.gov/niosh/heat-stress/about/illnesses.html | Centers for Disease Control and Prevention"
+reference: "Dehydration | https://www.nhs.uk/conditions/dehydration/ | NHS"
+reference: "Heatwave: how to cope in hot weather | https://www.nhs.uk/live-well/seasonal-health/heatwave-how-to-cope-in-hot-weather/ | NHS"
+reference: "Heat and Medications: Guidance for Clinicians | https://www.cdc.gov/heat-health/hcp/clinical-guidance/heat-and-medications-guidance-for-clinicians.html | Centers for Disease Control and Prevention"
 ---
 For much of the year, most of India is hot, and for a good part of it, humid as well. You cannot train around that, so you learn to train with it. Heat does not make running dangerous on its own. Running hard in heat you are not ready for, without enough fluid, and ignoring the early warning signs is what gets runners into trouble. This article covers the habits our coaches ask every runner to build.
 
@@ -41,13 +49,13 @@ Two simple checks help you learn your own needs:
 
 ## Electrolytes
 
-Sweat carries salt, mostly sodium, as well as water. Some people sweat much more salt than others. If you see white salt marks on your cap or T-shirt after a run, you are probably one of them.
+Sweat carries salt, mostly sodium, as well as water. Some people sweat much more salt than others. If you see white salt marks on your cap or T-shirt after a run, you may be one of them.
 
 For runs under an hour, water and your normal meals are enough for most people. For runs longer than about an hour, on very hot days, or if you are a heavy or salty sweater, add electrolytes. Oral rehydration salts, electrolyte tablets, sports drinks, salted nimbu pani, or buttermilk with salt all do the job. You do not need an expensive brand. After a long run, a normal meal with some salt in it replaces much of what you lost.
 
 ## Heat acclimatisation
 
-Your body adapts to heat. With repeated exposure, you start sweating earlier, your sweat becomes less salty, your blood volume rises, and the same run in the same heat begins to feel easier. Most of this adaptation happens over about one to two weeks of regular training in the heat, and it fades if you spend several weeks away from it.
+Your body adapts to heat. With repeated exposure, you sweat more readily, your blood volume rises, your heart rate for the same effort comes down, and the same run in the same heat begins to feel easier. Most of this adaptation happens over about one to two weeks of regular training in the heat, and it fades if you spend several weeks away from it.
 
 This matters in a few situations:
 
@@ -61,9 +69,9 @@ Acclimatisation helps, but it does not make you immune to heat illness. Keep the
 
 Know these signs, in yourself and in the people you run with.
 
-**Heat exhaustion** often comes on gradually. Watch for heavy sweating, pale or clammy skin, a headache, dizziness, nausea, muscle cramps, unusual tiredness, and a fast, weak pulse. If you notice any of these, stop running. Get into shade or air conditioning, lie down with your legs raised, loosen clothing, sip water or an electrolyte drink, and cool your skin with water and fanning. Most people improve within about half an hour. If you do not, get medical help.
+**Heat exhaustion** often comes on gradually. Watch for heavy sweating, pale or clammy skin, a headache, dizziness, nausea, muscle cramps, and unusual tiredness. If you notice any of these, stop running. Get into shade or air conditioning, loosen clothing, sip water or an electrolyte drink, and cool your skin with water and fanning. Most people improve within about half an hour. If you do not, get medical help.
 
-**Heat stroke** is a medical emergency. The key warning sign is a change in the brain: confusion, odd behaviour, slurred speech, stumbling, aggression, or collapse. The skin may be hot, and the runner may or may not still be sweating. Call for an ambulance straight away on 112, or your local ambulance number, which is 108 in many states. While you wait, start cooling the runner as fast as you can. Immerse them in cool water if possible, or soak them with water and fan them, and apply ice or cold packs to the neck, armpits, and groin. Fast cooling matters more than anything else you can do.
+**Heat stroke** is a medical emergency. The key warning sign is a change in the brain: confusion, odd behaviour, slurred speech, a seizure, or collapse. The skin may be hot, and the runner may or may not still be sweating. Call for an ambulance straight away on 112, or your local ambulance number, which is 108 in many states. While you wait, start cooling the runner as fast as you can. Immerse them in cold water if possible, or soak them with water and fan them, and apply ice or cold packs to the neck, armpits, and groin. Fast cooling matters more than anything else you can do.
 
 ## Building the habits
 
@@ -79,4 +87,4 @@ If you have a coach at ERC, tell them in your weekly check-in when the heat is g
 
 ## See a doctor if
 
-Speak to a doctor before training hard in heat if you have a heart condition, high blood pressure, diabetes, or kidney disease, if you are pregnant, or if you take medication that affects fluid balance or heart rate, such as diuretics or beta blockers. Get medical help if symptoms of heat exhaustion do not improve with rest and cooling within about 30 minutes. Treat any confusion, collapse, or slurred speech after running in heat as an emergency.
+Speak to a doctor before training hard in heat if you have a heart condition, diabetes, or kidney disease, if you are pregnant, or if you take medication that affects fluid balance, blood pressure, or heart rate, such as diuretics or beta blockers. Get medical help if symptoms of heat exhaustion do not improve with rest and cooling within about 30 minutes. Treat any confusion, collapse, or slurred speech after running in heat as an emergency.
