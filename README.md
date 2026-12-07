@@ -53,7 +53,7 @@ ERC_CHECK_URL=<site> pnpm --filter @erc/web payload run src/scripts/check-athlet
 pnpm --filter @erc/web payload run src/scripts/check-coaching.ts     # coaching links, check-ins, reviews, and triage
 pnpm --filter @erc/web payload run src/scripts/check-intake.ts       # intake consent, sharing with an active coach only, clearing, and deletion with the member
 pnpm --filter @erc/web payload run src/scripts/seed-shoes.ts          # ten widely sold running shoes, upserted by slug
-pnpm --filter @erc/web payload run src/scripts/publish-shoes.ts       # 32 shoes sold in India with sourced specs; creates missing ones and fills only empty spec fields on existing ones; safe in production
+pnpm --filter @erc/web payload run src/scripts/publish-shoes.ts       # 35 shoes with sourced specs, Indian MRP, release date, India availability, buy links, and lab review link; creates missing ones and fills only empty fields on existing ones, so staff edits win; safe in production
 pnpm --filter @erc/web payload run src/scripts/publish-news.ts        # 15 checked running news items; creates and publishes missing ones, never touches existing ones; safe in production
 pnpm --filter @erc/web payload run src/scripts/publish-readings.ts    # 35 checked articles from other sites for Learn's reading list, matched by URL; creates and publishes missing ones, never touches existing ones; safe in production
 ERC_CHECK_URL=<site> pnpm --filter @erc/web payload run src/scripts/check-reviews.ts   # shoe and race reviews, race questions, coach answers, limits, privacy

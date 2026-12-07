@@ -1,8 +1,8 @@
 import config from '@payload-config'
-import { subjectKeyOf, type HttpsUrl, type Id, type Instant, type Rating, type ReviewSubject, type ShoeCategory, type ShoeSpecs, type ShoeSupport, type Slug } from '@erc/domain'
+import { parseLocalDate, subjectKeyOf, type HttpsUrl, type Id, type Instant, type LocalDate, type Rating, type ReviewSubject, type ShoeCategory, type ShoeMarket, type ShoeSpecs, type Slug } from '@erc/domain'
 import { sql } from '@payloadcms/db-postgres/drizzle'
 import { unstable_cache } from 'next/cache'
-import { getPayload, type Payload, type Where } from 'payload'
+import { getPayload, type Payload } from 'payload'
 import { cache } from 'react'
 
 import { collectionTag } from '@/cms/revalidate'
@@ -31,8 +31,13 @@ export type PublicShoe = {
   specs: ShoeSpecs
   bestFor: string | null
   image: { url: HttpsUrl; alt: string } | null
+  market: ShoeMarket
+  buyLinks: ShoeBuyLink[]
+  labReviewUrl: HttpsUrl | null
   rating: RatingSummary
 }
+
+export type ShoeBuyLink = { retailer: string; url: HttpsUrl; affiliate: boolean }
 
 const NO_RATINGS: RatingSummary = { count: 0, average: null }
 
@@ -70,6 +75,13 @@ async function ratingSummaries(payload: Payload, keys: readonly string[]): Promi
 
 const keyOfShoe = (id: number) => subjectKeyOf({ kind: 'shoes', id: id as Id<'shoes'> })
 
+const localDateOf = (value: string | null | undefined): LocalDate | null => {
+  const parsed = value ? parseLocalDate(value) : null
+  return parsed?.ok ? parsed.value : null
+}
+
+const httpsOf = (value: string | null | undefined): HttpsUrl | null => (value?.startsWith('https://') ? (value as HttpsUrl) : null)
+
 const shoeOf = (doc: ShoeDoc, ratings: Map<string, RatingSummary>): PublicShoe => {
   const url = mediaUrl(doc.image)
   return {
@@ -90,29 +102,34 @@ const shoeOf = (doc: ShoeDoc, ratings: Map<string, RatingSummary>): PublicShoe =
     },
     bestFor: doc.bestFor || null,
     image: url && typeof doc.image === 'object' && doc.image ? { url, alt: doc.image.alt ?? `${doc.brand} ${doc.model}` } : null,
+    market: {
+      mrpInr: doc.mrpInr ?? null,
+      priceCheckedOn: localDateOf(doc.priceCheckedOn),
+      releasedOn: localDateOf(doc.releasedOn),
+      availableInIndia: doc.availableInIndia ?? null,
+    },
+    buyLinks: (doc.buyLinks ?? []).flatMap(({ retailer, url: href, affiliate }) => {
+      const link = httpsOf(href)
+      return link ? [{ retailer, url: link, affiliate: affiliate === true }] : []
+    }),
+    labReviewUrl: httpsOf(doc.labReviewUrl),
     rating: ratings.get(keyOfShoe(doc.id)) ?? NO_RATINGS,
   }
 }
 
-async function readShoes(category: ShoeCategory | null, support: ShoeSupport | null): Promise<PublicShoe[]> {
+async function readShoes(): Promise<PublicShoe[]> {
   const payload = await getPayload({ config })
-  const filters: Where[] = [...(category ? [{ category: { equals: category } }] : []), ...(support ? [{ support: { equals: support } }] : [])]
-  const { docs } = await payload.find({
-    collection: 'shoes',
-    overrideAccess: false,
-    depth: 1,
-    pagination: false,
-    sort: ['brand', 'model'],
-    ...(filters.length > 0 ? { where: { and: filters } } : {}),
-  })
+  const { docs } = await payload.find({ collection: 'shoes', overrideAccess: false, depth: 1, pagination: false, sort: ['brand', 'model'] })
   const ratings = await ratingSummaries(payload, docs.map((doc) => keyOfShoe(doc.id)))
   return docs.map((doc) => shoeOf(doc, ratings))
 }
 
-const cachedShoes = cached(readShoes, 'shoes:list:specs', ['shoes', 'reviews', 'media'])
-
-/** Every listed shoe in brand order, with its approved ratings; one category or support type when asked. */
-export const getShoes = (category: ShoeCategory | null, support: ShoeSupport | null) => cachedShoes(category, support)
+/**
+ * Every listed shoe in brand order, with its approved ratings. The list is a few dozen shoes, so it is read and cached
+ * whole and the page filters it: one cache entry instead of one per filter combination, and "new release" is judged
+ * against the day of the request rather than the day the cache was filled.
+ */
+export const getShoes = cached(readShoes, 'shoes:list:market', ['shoes', 'reviews', 'media'])
 
 async function readShoe(slug: string): Promise<PublicShoe | null> {
   const payload = await getPayload({ config })
@@ -131,7 +148,7 @@ const readShoeSlugs = cached(
   ['shoes'],
 )
 
-const cachedShoe = cached(readShoe, 'shoes:get:specs', ['shoes', 'reviews', 'media'])
+const cachedShoe = cached(readShoe, 'shoes:get:market', ['shoes', 'reviews', 'media'])
 
 /** A shoe by slug. Unknown slugs are answered from the cached slug list, so a made-up URL adds no cache entry. */
 export const getShoe = cache(async (slug: string): Promise<PublicShoe | null> => ((await readShoeSlugs()).includes(slug) ? cachedShoe(slug) : null))

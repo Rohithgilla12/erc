@@ -1395,6 +1395,9 @@ export interface Shoe {
    * Plain facts: what the shoe is for and how it is built. No prices.
    */
   description: string;
+  /**
+   * Only a photo the club has the rights to, such as one staff took. Never one copied from a review site or shop.
+   */
   image?: (number | null) | Media;
   currentVersion?: string | null;
   support?: ('neutral' | 'stability') | null;
@@ -1407,6 +1410,37 @@ export interface Shoe {
    * Who and what runs it suits, in a sentence.
    */
   bestFor?: string | null;
+  /**
+   * The printed MRP, not a sale price.
+   */
+  mrpInr?: number | null;
+  priceCheckedOn?: string | null;
+  /**
+   * When this version first went on sale. Within six months counts as a new release.
+   */
+  releasedOn?: string | null;
+  /**
+   * Empty means unknown.
+   */
+  availableInIndia?: ('sold' | 'not-sold') | null;
+  /**
+   * Official sellers only: the brand's India store, Decathlon India, or the brand's Amazon.in store. Links get UTM tags on the site.
+   */
+  buyLinks?:
+    | {
+        retailer: string;
+        url: string;
+        /**
+         * Tick when ERC earns from this link; it is then marked sponsored.
+         */
+        affiliate?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Such as the RunRepeat page for the current version. Shown as "Read the lab review on <publisher>".
+   */
+  labReviewUrl?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -2340,6 +2374,19 @@ export interface ShoesSelect<T extends boolean = true> {
   heelStackMm?: T;
   forefootStackMm?: T;
   bestFor?: T;
+  mrpInr?: T;
+  priceCheckedOn?: T;
+  releasedOn?: T;
+  availableInIndia?: T;
+  buyLinks?:
+    | T
+    | {
+        retailer?: T;
+        url?: T;
+        affiliate?: T;
+        id?: T;
+      };
+  labReviewUrl?: T;
   updatedAt?: T;
   createdAt?: T;
 }
