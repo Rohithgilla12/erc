@@ -31,8 +31,11 @@ export function NearMeButton({ selectId }: { selectId: string }) {
 
   const locate = () => {
     setLookup({ kind: 'locating' })
+    // The browser's timeout only starts once the runner answers the permission prompt, so an ignored prompt needs its own.
+    const unanswered = window.setTimeout(() => fallBack('Allow location when your browser asks, or choose your city from the list.'), 20 * 1000)
     navigator.geolocation.getCurrentPosition(
       ({ coords }) => {
+        window.clearTimeout(unanswered)
         const { city, km } = nearestCity({ lat: coords.latitude, lng: coords.longitude })
         if (km > FAR_KM) return fallBack('You seem to be outside India, so choose a city from the list.')
         const select = picker()
@@ -40,12 +43,14 @@ export function NearMeButton({ selectId }: { selectId: string }) {
         select.value = city.slug
         select.form.requestSubmit()
       },
-      (error) =>
+      (error) => {
+        window.clearTimeout(unanswered)
         fallBack(
           error.code === error.PERMISSION_DENIED
             ? 'Location is blocked for this site, so choose your city from the list.'
             : 'Your location is not available right now, so choose your city from the list.',
-        ),
+        )
+      },
       // A city is all this needs, so a coarse, recent fix is fine and saves the battery a GPS lock would cost.
       { enableHighAccuracy: false, maximumAge: 10 * 60 * 1000, timeout: 15 * 1000 },
     )
