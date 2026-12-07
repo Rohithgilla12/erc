@@ -43,6 +43,7 @@ pnpm --filter @erc/web payload run src/scripts/check-learn.ts         # after se
 pnpm --filter @erc/web payload run src/scripts/seed-articles.ts       # the six Learn articles, upserted by slug and left in review for staff to publish
 pnpm --filter @erc/web payload run src/scripts/check-articles.ts      # after seeding; the articles are hidden from the public and in review for staff
 pnpm --filter @erc/web payload run src/scripts/seed-pages.ts          # placeholder Home, About, Coaching, Contact, published
+pnpm --filter @erc/web payload run src/scripts/publish-pages.ts       # the real Home, About, Coaching, Contact; safe in production, skips pages staff have edited
 pnpm --filter @erc/web payload run src/scripts/seed-plans.ts          # placeholder 5K and 10K plans and one PDF, replaced on re-run
 pnpm --filter @erc/web payload run src/scripts/check-plans.ts         # after seeding; ERC_CHECK_URL=<site> adds the page and /downloads cases
 pnpm --filter @erc/web payload run src/scripts/check-newsletter.ts    # needs ERC_CHECK_URL=<site> and MAILPIT_URL=<mailpit>; the site's SMTP must send to that Mailpit; also checks the hourly email caps
