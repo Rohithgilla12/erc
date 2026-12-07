@@ -6,6 +6,7 @@ export const SITE_SECTIONS = [
   { href: '/videos', label: 'Videos' },
   { href: '/plans', label: 'Training plans' },
   { href: '/shoes', label: 'Shoes' },
+  { href: '/gear', label: 'Gear' },
   { href: '/athletes', label: 'Athletes' },
   { href: '/coaching', label: 'Coaching' },
   { href: '/about', label: 'About' },

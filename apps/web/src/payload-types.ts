@@ -77,6 +77,7 @@ export interface Config {
     posts: Post;
     videos: Video;
     news: News;
+    gear: Gear;
     pages: Page;
     enquiries: Enquiry;
     subscribers: Subscriber;
@@ -105,6 +106,7 @@ export interface Config {
     posts: PostsSelect<false> | PostsSelect<true>;
     videos: VideosSelect<false> | VideosSelect<true>;
     news: NewsSelect<false> | NewsSelect<true>;
+    gear: GearSelect<false> | GearSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
     enquiries: EnquiriesSelect<false> | EnquiriesSelect<true>;
     subscribers: SubscribersSelect<false> | SubscribersSelect<true>;
@@ -830,6 +832,85 @@ export interface News {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "gear".
+ */
+export interface Gear {
+  id: number;
+  /**
+   * The product as the retailer names it, without the brand.
+   */
+  name: string;
+  brand: string;
+  /**
+   * Part of the page address. Left empty, it is made from the name. Changing it breaks shared links.
+   */
+  slug: string;
+  category:
+    | 'waist-belts'
+    | 'hydration-vests'
+    | 'bottles'
+    | 'energy-gels'
+    | 'electrolytes'
+    | 'tees'
+    | 'shorts'
+    | 'socks'
+    | 'caps-visors'
+    | 'headbands'
+    | 'sunscreen'
+    | 'anti-chafing'
+    | 'ankle-supports'
+    | 'shoe-care';
+  /**
+   * What it is and how it is made, in your own words. Never copy a brand or retailer description.
+   */
+  description: string;
+  /**
+   * When and why a runner would reach for it.
+   */
+  whyItHelps: string;
+  /**
+   * Required for gels, electrolytes, supports, caffeine, supplements, and anything medical. Say who should check with their coach or doctor first.
+   */
+  caution?: string | null;
+  /**
+   * A photo staff took, or one an affiliate programme lets us use. Never copy a retailer’s photo.
+   */
+  image?: (number | null) | Media;
+  /**
+   * Roughly what it costs at the links below. Leave empty rather than guess.
+   */
+  priceBandInr?: ('under-500' | '500-1500' | '1500-3000' | '3000-6000' | 'over-6000') | null;
+  /**
+   * Product pages at Indian retailers, checked by opening them. Tracking tags are added on the page.
+   */
+  buyLinks?:
+    | {
+        retailer: string;
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  relatedPosts?: (number | Post)[] | null;
+  workflow?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  /**
+   * Applied when you save.
+   */
+  reviewRequest?: ('submit' | 'request_changes') | null;
+  reviewNote?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
  * Home, About, Coaching and Contact. Until a page is published, the site shows a built-in version of it.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1514,6 +1595,10 @@ export interface PayloadLockedDocument {
         value: number | News;
       } | null)
     | ({
+        relationTo: 'gear';
+        value: number | Gear;
+      } | null)
+    | ({
         relationTo: 'pages';
         value: number | Page;
       } | null)
@@ -1920,6 +2005,35 @@ export interface NewsSelect<T extends boolean = true> {
   sourceName?: T;
   relatedRace?: T;
   publishedOn?: T;
+  workflow?: T;
+  reviewRequest?: T;
+  reviewNote?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "gear_select".
+ */
+export interface GearSelect<T extends boolean = true> {
+  name?: T;
+  brand?: T;
+  slug?: T;
+  category?: T;
+  description?: T;
+  whyItHelps?: T;
+  caution?: T;
+  image?: T;
+  priceBandInr?: T;
+  buyLinks?:
+    | T
+    | {
+        retailer?: T;
+        url?: T;
+        id?: T;
+      };
+  relatedPosts?: T;
   workflow?: T;
   reviewRequest?: T;
   reviewNote?: T;
