@@ -7,6 +7,7 @@ import {
   cityNamed,
   distanceKm,
   INDIAN_SUBDIVISIONS,
+  nearestCity,
   nearestRaces,
   parseHomeCity,
   type City,
@@ -82,6 +83,22 @@ describe('distanceKm', () => {
   it('is zero to itself and the same both ways', () => {
     expect(distanceKm(named('Leh'), named('Leh'))).toBe(0)
     expect(distanceKm(named('Leh'), named('Kochi'))).toBe(distanceKm(named('Kochi'), named('Leh')))
+  })
+})
+
+describe('nearestCity', () => {
+  it.each([
+    [{ lat: 18.53, lng: 73.85 }, 'pune'],
+    [{ lat: 12.93, lng: 77.62 }, 'bengaluru'],
+    [{ lat: 28.5, lng: 77.1 }, 'gurugram'],
+    [{ lat: 9.93, lng: 76.27 }, 'kochi'],
+  ])('finds the table city closest to %j', (point, slug) => {
+    expect(nearestCity(point).city.slug).toBe(slug)
+  })
+
+  it('says how far away the city is, so a point far outside India can be told apart', () => {
+    expect(nearestCity({ lat: 18.52, lng: 73.86 }).km).toBe(0)
+    expect(nearestCity({ lat: 51.51, lng: -0.13 }).km).toBeGreaterThan(5000)
   })
 })
 

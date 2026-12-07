@@ -1,5 +1,6 @@
 import {
   addDays,
+  ANALYTICS_EVENTS,
   googleCalendarUrl,
   isVerificationStale,
   subdivisionOf,
@@ -27,6 +28,7 @@ import {
   sourceLabel,
   terrainLabel,
 } from '../_components/format'
+import { raceLink } from '../_components/outbound'
 
 import '../_components/races.css'
 
@@ -156,13 +158,13 @@ export default async function RacePage({ params }: Props) {
         <ul className="cta-row">
           {registrationClosed ? null : (
             <li>
-              <a className="button" href={race.registration.url} rel="noopener">
+              <a className="button" {...raceLink(race.slug, race.registration.url, 'race-register')}>
                 Register
               </a>
             </li>
           )}
           <li>
-            <a className="button button-secondary" href={race.officialUrl} rel="noopener">
+            <a className="button button-secondary" {...raceLink(race.slug, race.officialUrl, 'race-site')}>
               Official website
             </a>
           </li>
@@ -186,14 +188,14 @@ export default async function RacePage({ params }: Props) {
         </dd>
         <dt>Official website</dt>
         <dd>
-          <a href={race.officialUrl} rel="noopener">
+          <a {...raceLink(race.slug, race.officialUrl, 'race-site')}>
             {new URL(race.officialUrl).hostname}
           </a>
         </dd>
         <dt>Source</dt>
         <dd>
           {source.url ? (
-            <a href={source.url} rel="noopener">
+            <a {...raceLink(race.slug, source.url, 'race-source')}>
               {source.text}
             </a>
           ) : (
@@ -236,12 +238,18 @@ export default async function RacePage({ params }: Props) {
         <h2>Add to calendar</h2>
         <ul className="cta-row">
           <li>
-            <a className="button button-secondary" href={`/races/${race.slug}/calendar.ics`}>
+            <a
+              className="button button-secondary"
+              href={`/races/${race.slug}/calendar.ics`}
+              data-umami-event={ANALYTICS_EVENTS.download}
+              data-umami-event-race-slug={race.slug}
+              data-umami-event-kind="race-calendar-file"
+            >
               Download calendar file (.ics)
             </a>
           </li>
           <li>
-            <a className="button button-secondary" href={googleCalendarUrl(race)} rel="noopener">
+            <a className="button button-secondary" {...raceLink(race.slug, googleCalendarUrl(race), 'race-calendar')}>
               Add to Google Calendar
             </a>
           </li>
