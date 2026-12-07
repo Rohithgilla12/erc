@@ -49,6 +49,9 @@ export default async function ShoesPage({ searchParams }: Props) {
       <header className="shoes-head">
         <h1>Shoes</h1>
         <p className="lede">Shoes club runners use, with specs and reviews from members who have run in them. Ratings count approved reviews only.</p>
+        <p>
+          New to choosing shoes? Read the <a href="/learn/topic/shoes-and-kit">shoe guides</a> on rotation, replacing worn pairs, stability and drop, and trail shoes.
+        </p>
       </header>
 
       <div className="shoe-filter-groups">
