@@ -4,16 +4,23 @@ import type {
   StravaStatusView,
 } from '@erc/contract'
 import {
+  addDays,
+  CLUB_TIME_ZONE,
   err,
   ok,
   parseStravaSummary,
+  todayIn,
   type MemberId,
+  type Metres,
+  type Seconds,
+  type Totals,
   type Result,
   type StravaActivityId,
   type StravaSummary,
 } from '@erc/domain'
 import type { Payload } from 'payload'
 
+import { stravaCoachView } from './coaching'
 import { writeMetrics, type Executor } from './run-metrics'
 import { decryptToken, encryptToken } from './strava-crypto'
 import { dropStravaJobs, queueMissingStravaWork } from './strava-jobs'
@@ -49,10 +56,14 @@ export async function getStravaStatus(
       cap,
       isAtCap: false,
       waitlistPosition: null,
+      coachViewEnabled: false,
+      shareWithCoach: false,
+      totals: null,
     }
   }
 
   const db = payload.db.drizzle
+  const coachViewEnabled = stravaCoachView()
 
   // Count active connected athletes
   const countRes = await db.execute(sql`
@@ -65,7 +76,7 @@ export async function getStravaStatus(
 
   // Get member connection details
   const memberRes = await db.execute(sql`
-    SELECT athlete_id, status, last_synced_at, created_at
+    SELECT athlete_id, status, last_synced_at, created_at, share_with_coach
     FROM strava_connections
     WHERE member_id = ${memberId}
   `)
@@ -80,6 +91,9 @@ export async function getStravaStatus(
       cap,
       isAtCap,
       waitlistPosition: null,
+      coachViewEnabled,
+      shareWithCoach: false,
+      totals: null,
     }
   }
 
@@ -88,6 +102,7 @@ export async function getStravaStatus(
     status: StravaConnectionState
     last_synced_at: Date | string | null
     created_at: Date | string
+    share_with_coach: boolean
   }
 
   let waitlistPosition: number | null = null
@@ -116,7 +131,33 @@ export async function getStravaStatus(
     cap,
     isAtCap,
     waitlistPosition,
+    coachViewEnabled,
+    shareWithCoach: row.share_with_coach,
+    totals: row.status === 'connected' ? await stravaTotals(db, memberId) : null,
   }
+}
+
+type TotalsRow = { metres: number; moving: number; runs: number }
+
+const totalsOf = (row: TotalsRow | undefined): Totals => ({ distance: (row?.metres ?? 0) as Metres, moving: (row?.moving ?? 0) as Seconds, runs: row?.runs ?? 0 })
+
+/** The member's own Strava running: the last 28 days and the calendar year so far, in club dates. */
+async function stravaTotals(db: Executor, memberId: MemberId): Promise<{ last28Days: Totals; yearToDate: Totals }> {
+  const today = todayIn(CLUB_TIME_ZONE)
+  const sum = (from: string) => sql`
+    SELECT coalesce(sum(metres), 0)::float AS metres, coalesce(sum(moving_s), 0)::int AS moving, count(*)::int AS runs
+    FROM activities WHERE member_id = ${memberId} AND source = 'strava' AND on_date BETWEEN ${from} AND ${today}`
+  const [recent, year] = await Promise.all([db.execute(sum(addDays(today, -27))), db.execute(sum(`${today.slice(0, 4)}-01-01`))])
+  return { last28Days: totalsOf(recent.rows[0] as TotalsRow | undefined), yearToDate: totalsOf(year.rows[0] as TotalsRow | undefined) }
+}
+
+/** The athlete's consent for their coach to see their Strava runs. Only a connected member has anything to share. */
+export async function setStravaCoachSharing(payload: Payload, memberId: MemberId, share: boolean): Promise<boolean> {
+  const { rows } = await payload.db.drizzle.execute(sql`
+    UPDATE strava_connections SET share_with_coach = ${share}, updated_at = now()
+    WHERE member_id = ${memberId} AND status = 'connected'
+    RETURNING share_with_coach`)
+  return (rows[0] as { share_with_coach: boolean } | undefined)?.share_with_coach ?? false
 }
 
 export async function getValidStravaToken(

@@ -1,5 +1,5 @@
 import type { RunDetailView } from '@erc/contract'
-import { CLUB_TIME_ZONE, formatDuration, formatKm, type Metres, type Seconds, type WorkoutType } from '@erc/domain'
+import { CLUB_TIME_ZONE, formatDuration, formatKm, stravaActivityUrl, type Metres, type Seconds, type WorkoutType } from '@erc/domain'
 import React from 'react'
 
 import { km, TraceStack, ZoneBars } from './run-charts'
@@ -58,6 +58,7 @@ export function RunDetailBody({ detail, viewer }: Props) {
   const zoneTotal = zones ? zones.zones.reduce((sum, zone) => sum + zone.seconds, 0) : 0
   const whose = viewer === 'self' ? 'your' : "the athlete's"
   const bars = splitBars(splits)
+  const stravaUrl = run.source === 'strava' ? stravaActivityUrl(run.ref) : null
 
   return (
     <article className="run-detail">
@@ -72,6 +73,13 @@ export function RunDetailBody({ detail, viewer }: Props) {
           {metrics?.workoutType && metrics.workoutType !== 'default' ? <span className="run-tag">{WORKOUT_LABELS[metrics.workoutType]}</span> : null}
         </p>
         <h1>{run.note ?? 'Run'}</h1>
+        {stravaUrl ? (
+          <p>
+            <a className="view-on-strava" href={stravaUrl} rel="noopener">
+              View on Strava
+            </a>
+          </p>
+        ) : null}
       </header>
 
       <dl className="run-headline">
@@ -237,6 +245,7 @@ export function RunDetailBody({ detail, viewer }: Props) {
       ) : null}
 
       {!metrics && !syncing ? <p className="member-note">This run has no heart rate, cadence or split data. Runs synced from Strava show them here.</p> : null}
+      {run.source === 'strava' ? <p className="strava-powered">Powered by Strava</p> : null}
     </article>
   )
 }

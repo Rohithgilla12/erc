@@ -3,6 +3,7 @@ import React from 'react'
 
 import {
   addDays,
+  cityBySlug,
   CLUB_TIME_ZONE,
   formatDuration,
   formatKm,
@@ -17,6 +18,7 @@ import { saveWeekReviewAction } from '@/members/actions'
 import { requireMember, run } from '@/members/run'
 
 import { IntakeAnswersList } from '../../intake/intake-answers'
+import { HowItWorks, LoadNeeds, LoadSummary, PoweredByStrava } from '../../training-load'
 
 import '../../members.css'
 import '../../intake/intake.css'
@@ -89,12 +91,13 @@ export default async function AthleteWeekReviewPage({ params, searchParams }: Pr
 
   const { slug } = await params
   const { weekStart, saved, error } = await searchParams
-  const [res, intake] = await Promise.all([
+  const [res, intake, load] = await Promise.all([
     run('athleteWeek', caller, {
       athleteSlug: slug,
       ...(weekStart ? { weekStart } : {}),
     }),
     run('athleteIntake', caller, { athleteSlug: slug }),
+    run('athleteTrainingLoad', caller, { athleteSlug: slug }),
   ])
 
   if (!res.ok) {
@@ -276,12 +279,22 @@ export default async function AthleteWeekReviewPage({ params, searchParams }: Pr
               Shared by {athlete.name}, updated {clubDay.format(new Date(intake.data.updatedAt))}
             </summary>
             <p className="member-note">Background for coaching, not medical advice. Ask before acting on a health answer.</p>
-            <IntakeAnswersList answers={intake.data.answers} />
+            <IntakeAnswersList answers={intake.data.answers} homeCity={intake.data.homeCity ? (cityBySlug(intake.data.homeCity)?.name ?? null) : null} />
           </details>
         ) : (
           <p className="member-note">Not shared.</p>
         )}
       </section>
+
+      {load.ok && load.data.shared ? (
+        <section aria-labelledby="training-load-heading" className="coaching-section">
+          <h2 id="training-load-heading">Training load</h2>
+          <p className="member-note">From the heart rate on {athlete.name}’s runs. Shared by {athlete.name}; only you and they see it.</p>
+          {load.data.load.kind === 'ready' ? <LoadSummary load={load.data.load} who={athlete.name} /> : <LoadNeeds missing={load.data.load.missing} who={athlete.name} />}
+          <HowItWorks />
+          <PoweredByStrava />
+        </section>
+      ) : null}
 
       {/* Weekly Runs Log */}
       <section aria-labelledby="runs-log-heading" className="coaching-section">

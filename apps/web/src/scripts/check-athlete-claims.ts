@@ -75,8 +75,12 @@ const newMember = async (name: string): Promise<Member> => {
   return { id, email, cookie, bearer }
 }
 
-const get = (path: string, cookie?: string) =>
-  fetch(new URL(path, site), { redirect: 'manual', headers: cookie ? { cookie: `${SESSION_COOKIE}=${cookie}` } : {} })
+/** Athlete pages need a signed-in member, so they are read as another member, the way the club sees them. */
+let viewer: string | undefined
+const get = (path: string, cookie?: string) => {
+  const as = cookie ?? (path.startsWith('/athletes') ? viewer : undefined)
+  return fetch(new URL(path, site), { redirect: 'manual', headers: as ? { cookie: `${SESSION_COOKIE}=${as}` } : {} })
+}
 const html = async (path: string, cookie?: string) => (await get(path, cookie)).text()
 
 /** Fills the form marked `marker` on `path` and posts it as the browser would, files included. */
@@ -196,6 +200,7 @@ try {
   const ben = await newMember('ben')
   const chloe = await newMember('chloe')
   ourMembers.push(asha, ben, chloe)
+  viewer = ben.cookie
 
   const found = await api(`/me/athlete/search?q=${encodeURIComponent(token.toLowerCase())}`, asha)
   const items = found.body?.ok ? (found.body.data as { items: Record<string, unknown>[] }).items : []
@@ -233,10 +238,10 @@ try {
   expect('approving the claim in admin links the member to the profile', (await athleteRow(priya.id))?.member_id, asha.id)
   const linked = await profileOf(asha)
   expect('the API shows the linked profile as public, with the fields and nothing pending', [linked.id, linked.moderation, linked.publicPath, linked.values.name, linked.changes], [priya.id, { state: 'approved' }, `/athletes/${priya.slug}`, names.priya, []])
-  expect('/me/athlete shows it', text(await html('/me/athlete', asha.cookie)).includes(`Your profile is public at /athletes/${priya.slug}.`), true)
+  expect('/me/athlete shows it', text(await html('/me/athlete', asha.cookie)).includes(`Signed-in club members can see your profile at /athletes/${priya.slug}.`), true)
   const dashboard = await api('/me/dashboard', asha)
   expect('the dashboard carries the athlete section', dashboard.body?.ok && (dashboard.body.data as { athlete: MyAthlete }).athlete.kind, 'profile')
-  expect('/me summarises it', text(await html('/me', asha.cookie)).includes(`Your profile, ${names.priya}, is public.`), true)
+  expect('/me summarises it', text(await html('/me', asha.cookie)).includes(`Your profile, ${names.priya}, is shown to club members.`), true)
   const afterLink = await api(`/me/athlete/search?q=${encodeURIComponent(token)}`, ben)
   expect('a linked profile leaves the search', afterLink.body?.ok && (afterLink.body.data as { items: { id: number }[] }).items.map((item) => item.id), [quinn.id])
   expect('and cannot be claimed', codeOf(await api('/me/athlete/claim', ben, { athlete: priya.id, note: 'Me' })), [404, 'not_found'])
@@ -307,7 +312,7 @@ try {
   const restAnon = await fetch(new URL(`/api/athletes/${priya.id}?depth=2`, site), { headers: FORGED_SESSION })
   const restAnonBody = await restAnon.text()
   const restKeys = Object.keys(JSON.parse(restAnonBody) as object)
-  expect('the public REST reply has no member, birth year or leaderboard switch', [restAnon.status, restKeys.includes('member'), restKeys.includes('birthYear'), restKeys.includes('leaderboards'), restAnonBody.includes('1931'), restAnonBody.includes(asha.email)], [200, false, false, false, false, false])
+  expect('REST refuses the profile to anyone but staff, so no member, birth year or leaderboard switch leaks', [restAnon.status, restKeys.includes('member'), restKeys.includes('birthYear'), restKeys.includes('leaderboards'), restAnonBody.includes('1931'), restAnonBody.includes(asha.email)], [403, false, false, false, false, false])
   const restStaff = (await (await fetch(new URL(`/api/athletes/${priya.id}`, site), { headers: staffHeaders })).json()) as Record<string, unknown>
   expect('staff do not read the birth year either, but do see the member link', ['birthYear' in restStaff, restStaff.member !== undefined && restStaff.member !== null], [false, true])
   const oracle = async (where: string) => {

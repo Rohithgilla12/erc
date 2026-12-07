@@ -119,7 +119,7 @@ export const HR_ZONES = [
 export type ZoneTime = { zone: (typeof HR_ZONES)[number]['zone']; fromBpm: number; toBpm: number | null; seconds: number }
 
 /** A gap longer than this between samples is a pause, not time spent at the earlier heart rate. */
-const MAX_SAMPLE_GAP_S = 30
+export const MAX_SAMPLE_GAP_S = 30
 
 /** Seconds in each zone, crediting each sample interval to the heart rate at its start. */
 export const timeInZones = (time: readonly number[], heartRate: readonly number[], maxHr: Bpm): readonly ZoneTime[] => {

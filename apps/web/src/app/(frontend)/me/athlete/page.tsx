@@ -51,7 +51,7 @@ const VISIBILITY_FORM: readonly FormField[] = VISIBILITY_KEYS.map((key) => ({
   required: true,
   options: [
     { value: 'hidden', label: 'Hidden' },
-    { value: 'public', label: 'Public' },
+    { value: 'public', label: 'Shown to club members' },
   ],
 }))
 
@@ -108,14 +108,14 @@ function Profile({ profile }: { profile: OwnProfile }) {
       <section aria-labelledby="status">
         <h2 id="status">Status</h2>
         {moderation.state === 'submitted' ? (
-          <p>Your profile is waiting for a coach to review it. Nothing on it is public until then, and you can keep editing it.</p>
+          <p>Your profile is waiting for a coach to review it. Nobody else sees it until then, and you can keep editing it.</p>
         ) : moderation.state === 'approved' ? (
           profile.publicPath ? (
             <p>
-              Your profile is public at <a href={profile.publicPath}>{profile.publicPath}</a>.
+              Signed-in club members can see your profile at <a href={profile.publicPath}>{profile.publicPath}</a>.
             </p>
           ) : (
-            <p>Your profile is approved and hidden. Nobody else can see it until you make it public below.</p>
+            <p>Your profile is approved and hidden. Nobody else can see it until you show it to club members below.</p>
           )
         ) : null}
       </section>

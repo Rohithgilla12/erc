@@ -2,6 +2,8 @@
 
 import React, { useActionState } from 'react'
 
+import { signInPath } from '@erc/domain'
+
 import { HONEYPOT_FIELD, TOKEN_FIELD } from '@/content/form-fields'
 import { signIn, type SignInFormState } from '@/members/actions'
 
@@ -40,6 +42,7 @@ export function SignInForm({ initial }: { initial: SignInFormState }) {
           <input type="hidden" name="step" value="code" />
           <input type="hidden" name={TOKEN_FIELD} value={state.token} />
           <input type="hidden" name="email" value={state.email} />
+          {state.next ? <input type="hidden" name="next" value={state.next} /> : null}
           <label className="member-field">
             <span>Code from the email</span>
             <input
@@ -66,11 +69,12 @@ export function SignInForm({ initial }: { initial: SignInFormState }) {
           <input type="hidden" name="step" value="email" />
           <input type="hidden" name={TOKEN_FIELD} value={state.token} />
           <input type="hidden" name="email" value={state.email} />
+          {state.next ? <input type="hidden" name="next" value={state.next} /> : null}
           <input type="hidden" name="over18" value="on" />
           <button className="button button-secondary" type="submit" disabled={pending}>
             Send a new code
           </button>
-          <a href="/sign-in">Use a different address</a>
+          <a href={signInPath(state.next)}>Use a different address</a>
         </form>
       </>
     )
@@ -80,6 +84,7 @@ export function SignInForm({ initial }: { initial: SignInFormState }) {
     <form className="member-form" action={action}>
       <input type="hidden" name="step" value="email" />
       <input type="hidden" name={TOKEN_FIELD} value={state.token} />
+      {state.next ? <input type="hidden" name="next" value={state.next} /> : null}
       {state.notice ? (
         <p className="member-alert" role="alert">
           {state.notice}

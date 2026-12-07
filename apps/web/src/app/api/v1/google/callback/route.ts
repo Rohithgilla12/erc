@@ -1,4 +1,4 @@
-import { deviceLabelOf } from '@erc/domain'
+import { deviceLabelOf, parseReturnPath } from '@erc/domain'
 import config from '@payload-config'
 import { NextResponse, type NextRequest } from 'next/server'
 import { getPayload } from 'payload'
@@ -33,7 +33,7 @@ export async function GET(request: NextRequest): Promise<Response> {
   // Signing in again from a browser that still holds a session replaces it, so the old row does not live on unseen.
   const previous = await resolveSessionFromCookie(payload, request.headers.get('cookie'))
   if (previous) await revokeSession(payload, previous)
-  const response = redirectTo('/me')
+  const response = redirectTo(parseReturnPath(handoff.next) ?? '/me')
   response.cookies.set(SESSION_COOKIE, entered.value.token, sessionCookie())
   return response
 }

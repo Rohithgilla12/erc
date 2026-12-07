@@ -23,6 +23,7 @@ import * as migration_20261208_100000_news_social from './20261208_100000_news_s
 import * as migration_20261208_120000_readings from './20261208_120000_readings';
 import * as migration_20261208_130000_shoe_market from './20261208_130000_shoe_market';
 import * as migration_20261208_140000_gear from './20261208_140000_gear';
+import * as migration_20261208_150000_training_load from './20261208_150000_training_load';
 
 export const migrations = [
   {
@@ -149,5 +150,10 @@ export const migrations = [
     up: migration_20261208_140000_gear.up,
     down: migration_20261208_140000_gear.down,
     name: '20261208_140000_gear',
+  },
+  {
+    up: migration_20261208_150000_training_load.up,
+    down: migration_20261208_150000_training_load.down,
+    name: '20261208_150000_training_load',
   },
 ];

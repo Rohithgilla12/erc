@@ -1,9 +1,10 @@
 'use client'
 
-import { INTAKE_QUESTIONS, type FieldErrors, type IntakeQuestion } from '@erc/domain'
+import { ANALYTICS_EVENTS, INTAKE_QUESTIONS, type FieldErrors, type IntakeQuestion, type IntakeSection } from '@erc/domain'
 import React, { useActionState } from 'react'
 
 import { saveIntakeAction, type IntakeFormState } from './actions'
+import { SECTION_TITLES } from './sections'
 
 const describedBy = (...ids: (string | false | undefined)[]) => ids.filter(Boolean).join(' ') || undefined
 
@@ -33,16 +34,23 @@ function Question({ question, value, error }: { question: IntakeQuestion; value:
     </span>
   )
 
-  if (question.kind === 'choice') {
+  if (question.kind === 'choice' || question.kind === 'multi') {
+    const ticked = new Set(value.split(','))
     return (
       <fieldset className="intake-choice" aria-describedby={describedBy(helpId, errorId)}>
         <legend>{label}</legend>
-        {question.options.map((option) => (
-          <label className="member-check" key={option.value}>
-            <input type="radio" name={question.key} value={option.value} required={question.required} defaultChecked={value === option.value} />
-            <span>{option.label}</span>
-          </label>
-        ))}
+        {question.options
+          .filter((option) => !option.retired)
+          .map((option) => (
+            <label className="member-check" key={option.value}>
+              {question.kind === 'choice' ? (
+                <input type="radio" name={question.key} value={option.value} required={question.required} defaultChecked={value === option.value} />
+              ) : (
+                <input type="checkbox" name={question.key} value={option.value} defaultChecked={ticked.has(option.value)} />
+              )}
+              <span>{option.label}</span>
+            </label>
+          ))}
         {notes}
       </fieldset>
     )
@@ -73,13 +81,22 @@ function Question({ question, value, error }: { question: IntakeQuestion; value:
   )
 }
 
-function Group({ title, note, questions, state }: { title: string; note?: string; questions: readonly IntakeQuestion[]; state: IntakeFormState }) {
+const SECTION_NOTES: Partial<Record<IntakeSection, string>> = {
+  lifestyle: 'Recovery and habits shape how much training you can absorb. There are no wrong answers.',
+  health: 'Answer what you are comfortable with. ERC never shows these to club staff.',
+}
+
+const QUESTIONS: readonly IntakeQuestion[] = INTAKE_QUESTIONS
+
+function Group({ section, state, children }: { section: IntakeSection; state: IntakeFormState; children?: React.ReactNode }) {
+  const note = SECTION_NOTES[section]
   return (
     <fieldset className="intake-group">
-      <legend>{title}</legend>
+      <legend>{SECTION_TITLES[section]}</legend>
       <div className="intake-questions">
         {note ? <p className="member-note">{note}</p> : null}
-        {questions.map((question) => (
+        {children}
+        {QUESTIONS.filter((q) => q.section === section).map((question) => (
           <Question key={question.key} question={question} value={state.values[question.key] ?? ''} error={state.errors?.[question.key]} />
         ))}
       </div>
@@ -87,21 +104,39 @@ function Group({ title, note, questions, state }: { title: string; note?: string
   )
 }
 
-const QUESTIONS: readonly IntakeQuestion[] = INTAKE_QUESTIONS
-const RUNNING = QUESTIONS.filter((q) => !q.sensitive)
-const HEALTH = QUESTIONS.filter((q) => q.sensitive)
+function HomeCity({ state, cityOptions }: { state: IntakeFormState; cityOptions: React.ReactNode }) {
+  const error = state.errors?.homeCity
+  return (
+    <label className="member-field">
+      <span>
+        Where you live<span className="intake-unit"> (optional)</span>
+      </span>
+      <select
+        name="homeCity"
+        defaultValue={state.homeCity}
+        aria-describedby={describedBy('intake-homeCity-help', error && 'intake-homeCity-error')}
+        aria-invalid={error ? true : undefined}
+      >
+        {cityOptions}
+      </select>
+      <span className="member-hint" id="intake-homeCity-help">
+        Heat, humidity, and hills change how a coach plans. This is the same home city that ranks races near you.
+      </span>
+      {error ? (
+        <span className="member-error" id="intake-homeCity-error">
+          {error}
+        </span>
+      ) : null}
+    </label>
+  )
+}
 
-export function IntakeForm({ initial, shareNote }: { initial: IntakeFormState; shareNote: string }) {
+export function IntakeForm({ initial, shareNote, cityOptions }: { initial: IntakeFormState; shareNote: string; cityOptions: React.ReactNode }) {
   const [state, action, pending] = useActionState(saveIntakeAction, initial)
   const errors: FieldErrors = state.errors ?? {}
 
   return (
-    <form className="intake-form" action={action}>
-      {state.saved ? (
-        <p className="member-saved" role="status">
-          Saved. {state.shareWithCoach ? 'Your coach can read these answers.' : 'Only you can read these answers.'}
-        </p>
-      ) : null}
+    <form className="intake-form" id="intake-form" action={action}>
       {state.notice ? (
         <p className="member-alert" role="alert">
           {state.notice}
@@ -113,8 +148,11 @@ export function IntakeForm({ initial, shareNote }: { initial: IntakeFormState; s
         </p>
       ) : null}
 
-      <Group title="Your running" questions={RUNNING} state={state} />
-      <Group title="Your health" note="Answer what you are comfortable with. ERC never shows these to club staff." questions={HEALTH} state={state} />
+      <Group section="running" state={state}>
+        <HomeCity state={state} cityOptions={cityOptions} />
+      </Group>
+      <Group section="lifestyle" state={state} />
+      <Group section="health" state={state} />
 
       <fieldset className="intake-group">
         <legend>Sharing and consent</legend>
@@ -146,9 +184,10 @@ export function IntakeForm({ initial, shareNote }: { initial: IntakeFormState; s
       </fieldset>
 
       <div className="member-row">
-        <button className="button" type="submit" disabled={pending}>
-          {pending ? 'Saving…' : 'Save intake'}
+        <button className="button" type="submit" disabled={pending} data-umami-event={ANALYTICS_EVENTS.intakeSave}>
+          {pending ? 'Saving…' : 'Save my answers'}
         </button>
+        {state.editing ? <a href="/me/intake">Cancel</a> : null}
       </div>
     </form>
   )

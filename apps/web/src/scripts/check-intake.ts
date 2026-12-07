@@ -67,10 +67,35 @@ const answers = {
   sleepHours: '6.5',
   sleepQuality: 'poor',
   nutrition: 'irregular',
-  healthCondition: 'cardiovascular',
+  alcohol: 'monthly',
+  tobacco: 'never',
+  caffeine: 'one_two',
+  conditions: ['high_blood_pressure', 'thyroid'],
   healthNotes: 'Controlled blood pressure',
+  pastConditions: '',
   injuries: 'Left knee ache on stairs',
-  medications: '',
+  pastInjuries: 'Stress fracture, right shin, 2023, healed',
+  onMedication: 'yes',
+  medications: 'Amlodipine for blood pressure',
+}
+
+/** A row saved before the habits and checklist questions existed, exactly as the old form stored it. */
+const savedBeforeDecember = {
+  birthYear: 1990,
+  goal: 'health',
+  goalDetail: null,
+  weeklyKm: 10,
+  recent5k: null,
+  recent10k: null,
+  eventsLastYear: null,
+  sleepHours: 7,
+  sleepQuality: 'good',
+  nutrition: 'regular',
+  nutritionNotes: null,
+  healthCondition: 'cardiovascular',
+  healthNotes: 'Stent in 2021',
+  injuries: null,
+  medications: 'Aspirin',
 }
 
 const intakeRows = async (member: MemberId) => {
@@ -117,7 +142,21 @@ try {
   expect('sharing defaults to off', saved.ok && saved.data.shareWithCoach, false)
   const mine = await run('myIntake', athlete, {})
   expect('the owner reads the answers back as typed values', mine.ok && mine.data && [mine.data.answers.recent5k, mine.data.answers.sleepHours, mine.data.answers.recent10k], [1880, 6.5, null])
-  expect('the owner reads the health answers', mine.ok && mine.data?.answers.healthCondition, 'cardiovascular')
+  expect('the owner reads the conditions checklist', mine.ok && mine.data?.answers.conditions, ['high_blood_pressure', 'thyroid'])
+  expect('and the habits', mine.ok && mine.data && [mine.data.answers.alcohol, mine.data.answers.tobacco, mine.data.answers.caffeine], ['monthly', 'never', 'one_two'])
+  const ticksNone = await run('saveIntake', athlete, { answers: { ...answers, conditions: ['none', 'asthma'] }, consent: 'on' })
+  expect('"None of these" with another condition is refused', !ticksNone.ok && Object.keys(ticksNone.error.fields ?? {}), ['conditions'])
+  const retired = await run('saveIntake', athlete, { answers: { ...answers, conditions: ['heart_or_bp'] }, consent: 'on' })
+  expect('the retired combined option cannot be newly chosen', !retired.ok && Object.keys(retired.error.fields ?? {}), ['conditions'])
+
+  await db.execute(sql`UPDATE intakes SET answers = ${JSON.stringify(savedBeforeDecember)}::jsonb WHERE member_id = ${athleteMember}`)
+  const legacy = await run('myIntake', athlete, {})
+  expect(
+    'a row saved before the new questions still reads, with the old answer carried over and the new ones unanswered',
+    legacy.ok && legacy.data && [legacy.data.answers.conditions, legacy.data.answers.medications, legacy.data.answers.alcohol, legacy.data.answers.onMedication],
+    [['heart_or_bp'], 'Aspirin', null, null],
+  )
+  await run('saveIntake', athlete, { answers, consent: 'on' })
 
   const othersView = await run('myIntake', other, {})
   expect('another member reads only their own, empty, intake', othersView.ok && othersView.data, null)

@@ -3,7 +3,7 @@
 import { randomUUID } from 'node:crypto'
 
 import type { RunView } from '@erc/contract'
-import type { FieldErrors } from '@erc/domain'
+import { parseReturnPath, type FieldErrors } from '@erc/domain'
 import { revalidatePath } from 'next/cache'
 import { cookies } from 'next/headers'
 import { redirect } from 'next/navigation'
@@ -18,9 +18,9 @@ import { clearedSessionCookie, SESSION_COOKIE, sessionCookie } from './session'
 /**
  * The sign-in form's two steps. `token` is the signed time the form was first shown and travels with every state, as
  * on the Phase 1 forms. `notice` carries a refusal, `errors` a field problem; both travel with the step that shows
- * the form again, so a retry keeps what was typed.
+ * the form again, so a retry keeps what was typed. `next` is where to go once signed in, as a parsed return path.
  */
-export type SignInFormState = { step: 'email' | 'code'; token: string; email: string; errors?: FieldErrors; notice?: string }
+export type SignInFormState = { step: 'email' | 'code'; token: string; email: string; next: string | null; errors?: FieldErrors; notice?: string }
 
 const TIMING_NOTICES = {
   too_fast: 'That was quicker than we expect from a person. Please send it again.',
@@ -31,29 +31,30 @@ export const signIn = guarded(async (_previous: SignInFormState, form: FormData)
   const fields = fieldsOf(form)
   const email = fields.email ?? ''
   const token = fields[TOKEN_FIELD] ?? ''
+  const next = parseReturnPath(fields.next)
   const caller = await currentCaller()
   if (fields.step === 'code') {
     const verified = await run('signInVerify', caller, fields)
     if (!verified.ok) {
       const { error } = verified
-      return error.code === 'invalid' ? { step: 'code', token, email, ...(error.fields ? { errors: error.fields } : {}) } : { step: 'code', token, email, notice: error.message }
+      return error.code === 'invalid' ? { step: 'code', token, email, next, ...(error.fields ? { errors: error.fields } : {}) } : { step: 'code', token, email, next, notice: error.message }
     }
     // Signing in again from a browser that still holds a session replaces it, so the old row does not live on unseen.
     if (caller.kind === 'member') await run('signOut', caller, {})
     const jar = await cookies()
     jar.set(SESSION_COOKIE, verified.data.token, sessionCookie())
-    redirect('/me')
+    redirect(next ?? '/me')
   }
   // Told it worked, so a bot learns nothing and spends no email.
-  if ((fields[HONEYPOT_FIELD] ?? '') !== '') return { step: 'code', token, email }
+  if ((fields[HONEYPOT_FIELD] ?? '') !== '') return { step: 'code', token, email, next }
   const timing = checkFormToken('sign-in', token)
-  if (timing === 'too_fast') return { step: 'email', token, email, notice: TIMING_NOTICES.too_fast }
-  if (timing !== 'ok') return { step: 'email', token: issueFormToken('sign-in'), email, notice: TIMING_NOTICES.expired }
+  if (timing === 'too_fast') return { step: 'email', token, email, next, notice: TIMING_NOTICES.too_fast }
+  if (timing !== 'ok') return { step: 'email', token: issueFormToken('sign-in'), email, next, notice: TIMING_NOTICES.expired }
   const started = await run('signInStart', caller, fields)
-  if (started.ok) return { step: 'code', token, email: email.trim().toLowerCase() }
+  if (started.ok) return { step: 'code', token, email: email.trim().toLowerCase(), next }
   const { error } = started
-  return error.code === 'invalid' ? { step: 'email', token, email, ...(error.fields ? { errors: error.fields } : {}) } : { step: 'email', token, email, notice: error.message }
-}, (previous, form) => ({ step: previous.step, token: previous.token, email: fieldsOf(form).email ?? previous.email, notice: ACTION_FAILED }))
+  return error.code === 'invalid' ? { step: 'email', token, email, next, ...(error.fields ? { errors: error.fields } : {}) } : { step: 'email', token, email, next, notice: error.message }
+}, (previous, form) => ({ step: previous.step, token: previous.token, email: fieldsOf(form).email ?? previous.email, next: previous.next, notice: ACTION_FAILED }))
 
 export const signOut = guarded(async (): Promise<void> => {
   const caller = await currentCaller()

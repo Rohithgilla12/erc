@@ -2,6 +2,14 @@
   display: grid;
   gap: var(--space-6);
 }
+.intake-purpose {
+  max-width: 40rem;
+  margin: var(--space-2) 0 0;
+  padding: var(--space-3) var(--space-4);
+  border-left: 3px solid var(--color-accent);
+  background: var(--color-surface-sunken);
+  font-size: var(--text-sm);
+}
 .intake-group {
   min-width: 0;
   margin: 0;

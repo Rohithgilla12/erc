@@ -7,6 +7,7 @@ import {
   parseAthleteSearch,
   parseCheckIn,
   parseHomeCity,
+  parseHeartRateSettings,
   parseClaim,
   parseIntakeSubmission,
   parseLocalDate,
@@ -34,7 +35,11 @@ import {
   type ActivityKey,
   type ActivitySource,
   type BestEffort,
+  type Bpm,
   type ChartSeries,
+  type HeartRateProfile,
+  type HeartRateSettings,
+  type LoadDay,
   type AthleteCheckIn,
   type AthleteVisibility,
   type Brand,
@@ -325,6 +330,10 @@ export type Dashboard = OwnerOnly<{
 
 export type StravaConnectionState = 'connected' | 'waitlisted' | 'disconnected'
 
+/**
+ * `shareWithCoach` is the athlete's own consent for their coach to see their Strava runs and training load; it is
+ * honoured only while `coachViewEnabled`, the club's switch. `totals` are the member's own Strava runs, for them only.
+ */
 export type StravaStatusView = {
   enabled: boolean
   status: StravaConnectionState
@@ -334,7 +343,37 @@ export type StravaStatusView = {
   cap: number
   isAtCap: boolean
   waitlistPosition: number | null
+  coachViewEnabled: boolean
+  shareWithCoach: boolean
+  totals: { last28Days: Totals; yearToDate: Totals } | null
 }
+
+/** A week of training load, Monday first. */
+export type TrainingWeek = { first: LocalDate; tss: number; runs: number }
+
+/**
+ * Heart-rate training load from the member's runs with heart rate, which today means Strava runs. `needs` says which
+ * number is missing before anything can be worked out.
+ */
+export type TrainingLoad =
+  | { kind: 'needs'; missing: 'resting' | 'max' }
+  | {
+      kind: 'ready'
+      profile: HeartRateProfile
+      today: LoadDay
+      weeks: readonly TrainingWeek[]
+      scored: number
+      unscored: number
+      firstRun: LocalDate | null
+    }
+
+export type TrainingLoadView = { settings: HeartRateSettings; recordedMax: Bpm | null; load: TrainingLoad }
+
+/** What a coach sees: nothing unless the club's switch is on and the athlete shares their Strava data. */
+export type AthleteTrainingLoadView = { shared: false } | { shared: true; load: TrainingLoad }
+
+const yesOrNo = (raw: unknown) => raw === true || ['on', 'true', 'yes'].includes(firstOf(raw))
+const parseStravaCoachSharing = (raw: RawInput): Result<{ share: boolean }, FieldErrors> => ok({ share: yesOrNo(raw.share) })
 
 export type StravaSyncResultView = {
   synced: number
@@ -487,10 +526,13 @@ export const parseSaveWeekReview = (raw: RawInput): Result<{ athleteSlug: Slug; 
 /** The member's own intake. Every save asks for consent again, so `consentedAt` is the latest save's. */
 export type IntakeView = { answers: IntakeAnswers; shareWithCoach: boolean; consentedAt: Instant; updatedAt: Instant }
 
-/** What a coach learns of an athlete's intake. Unshared and absent look the same, so a coach cannot tell one from the other. */
-export type AthleteIntakeView = { shared: false } | { shared: true; answers: IntakeAnswers; updatedAt: Instant }
+/**
+ * What a coach learns of an athlete's intake, with the member's home city as the intake's location question. Unshared
+ * and absent look the same, so a coach cannot tell one from the other.
+ */
+export type AthleteIntakeView = { shared: false } | { shared: true; answers: IntakeAnswers; homeCity: CitySlug | null; updatedAt: Instant }
 
-type IntakeFields = { answers: Readonly<Record<string, string | number | null>>; consent: string | boolean; shareWithCoach?: string | boolean }
+type IntakeFields = { answers: Readonly<Record<string, string | number | readonly string[] | null>>; consent: string | boolean; shareWithCoach?: string | boolean }
 
 const intakeInput = (raw: RawInput) => parseIntakeSubmission(raw, todayIn(CLUB_TIME_ZONE))
 
@@ -693,6 +735,31 @@ export const OPERATIONS = {
     parse: noInput,
     fields: phantom<Record<string, never>>(),
     output: phantom<OwnerOnly<StravaWaitlistView>>(),
+  }),
+  setStravaCoachSharing: op({
+    method: 'POST',
+    path: '/me/strava/coach-sharing',
+    access: 'member',
+    parse: parseStravaCoachSharing,
+    fields: phantom<{ share?: string | boolean }>(),
+    output: phantom<OwnerOnly<{ shareWithCoach: boolean }>>(),
+  }),
+  trainingLoad: op({ method: 'GET', path: '/me/training-load', access: 'member', parse: noInput, fields: phantom<Record<string, never>>(), output: phantom<OwnerOnly<TrainingLoadView>>() }),
+  saveHeartRate: op({
+    method: 'POST',
+    path: '/me/heart-rate',
+    access: 'member',
+    parse: parseHeartRateSettings,
+    fields: phantom<{ resting?: string | number; max?: string | number; threshold?: string | number }>(),
+    output: phantom<OwnerOnly<HeartRateSettings>>(),
+  }),
+  athleteTrainingLoad: op({
+    method: 'GET',
+    path: '/coach/athletes/training-load',
+    access: 'coach',
+    parse: parseAthleteSlugQuery,
+    fields: phantom<{ athleteSlug: string }>(),
+    output: phantom<AthleteTrainingLoadView>(),
   }),
   writeReview: op({ method: 'POST', path: '/me/reviews', access: 'member', parse: writeReviewInput, fields: phantom<ReviewFields>(), output: phantom<OwnerOnly<MyReview>>() }),
   myReviews: op({ method: 'GET', path: '/me/reviews', access: 'member', parse: noInput, fields: phantom<Record<string, never>>(), output: phantom<OwnerOnly<{ items: readonly MyReview[] }>>() }),

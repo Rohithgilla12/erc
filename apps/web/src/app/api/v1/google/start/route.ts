@@ -1,3 +1,4 @@
+import { parseReturnPath, signInPath } from '@erc/domain'
 import { NextResponse } from 'next/server'
 
 import { authorizeUrl, GOOGLE_HANDOFF_COOKIE, handoffCookie, newHandoff, sealHandoff } from '@/members/google'
@@ -12,10 +13,12 @@ export const dynamic = 'force-dynamic'
 export async function POST(request: Request): Promise<Response> {
   if (request.headers.get('origin') !== siteConfig().siteUrl.origin) return new Response('Forbidden', { status: 403 })
   const form = await request.formData().catch(() => null)
-  if (form?.get('over18') !== 'on') return NextResponse.redirect(absoluteUrl('/sign-in?google=age'), 303)
-  const handoff = newHandoff(new Date())
+  const next = parseReturnPath(form?.get('next'))
+  const back = signInPath(next)
+  if (form?.get('over18') !== 'on') return NextResponse.redirect(absoluteUrl(`${back}${back.includes('?') ? '&' : '?'}google=age`), 303)
+  const handoff = newHandoff(new Date(), next)
   const url = authorizeUrl(handoff)
-  if (!url) return NextResponse.redirect(absoluteUrl('/sign-in'), 303)
+  if (!url) return NextResponse.redirect(absoluteUrl(back), 303)
   const response = NextResponse.redirect(url, 303)
   response.cookies.set(GOOGLE_HANDOFF_COOKIE, sealHandoff(handoff), handoffCookie())
   return response

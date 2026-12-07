@@ -421,3 +421,38 @@
     transition: opacity var(--duration-press) var(--ease-out);
   }
 }
+
+.athlete-strava {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+}
+
+.athlete-strava dl {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+@media (min-width: 30rem) {
+  .athlete-strava dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.athlete-strava dt,
+.athlete-strava-note {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.athlete-strava dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.athlete-strava-note {
+  margin: 0;
+}

@@ -159,8 +159,8 @@ async function overHttp(site: string, athlete: { id: number; slug: string; name:
   expect('a forged session reads only approved races, without who submitted them', forged.docs.map((race) => [race.slug, race.moderation.submitter]), [
     [slugs.approved, undefined],
   ])
-  const forgedAthlete = (await json(`/api/athletes/${athlete.id}`, FORGED_SESSION)) as Listed['docs'][number]
-  expect('a forged session reads an approved athlete without who submitted it', [forgedAthlete.slug, forgedAthlete.moderation.submitter], [athlete.slug, undefined])
+  // Athlete pages need a signed-in member, so REST keeps athletes from everyone but staff, approved or not.
+  expect('a forged session is refused even an approved athlete', await status(`/api/athletes/${athlete.id}`, { headers: FORGED_SESSION }), 403)
   expect('a forged session is still refused staff accounts', await status('/api/staff', { headers: FORGED_SESSION }), 403)
 
   const login = await request('/api/staff/login', {
@@ -176,8 +176,10 @@ async function overHttp(site: string, athlete: { id: number; slug: string; name:
     [slugs.submitted, submitter],
   ])
 
+  const staffAthlete = (await json(`/api/athletes/${athlete.id}`, { cookie: `payload-token=${token}` })) as Listed['docs'][number]
+  expect('signed-in staff read the athlete with its submitter', [staffAthlete.slug, staffAthlete.moderation.submitter], [athlete.slug, submitter])
   const profile = await request(`/athletes/${athlete.slug}`)
-  expect('the public profile page still renders', [profile.status, (await profile.text()).includes(athlete.name)], [200, true])
+  expect('the profile page sends a visitor who is not signed in to sign in', [profile.status, (await profile.text()).includes(athlete.name)], [307, false])
 }
 
 if (failures.length > 0) {

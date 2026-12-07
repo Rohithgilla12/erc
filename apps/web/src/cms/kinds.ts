@@ -1,4 +1,4 @@
-import { buildConfig, type CollectionConfig, type Config, type Field, type Where } from 'payload'
+import { buildConfig, type Access, type CollectionConfig, type Config, type Field, type Where } from 'payload'
 
 import { isStaff } from './access'
 import {
@@ -55,8 +55,13 @@ export type RecordSpec = SpecBase &
         visibility: 'moderated'
         /** Narrows what the public reads beyond "approved", such as an athlete's own visibility choice. Staff read every row. */
         publicWhere?: Where
+        /**
+         * `members`: pages show these rows only to signed-in members, so the REST API serves them to staff alone. The
+         * site still reads them through the Local API with the rules above, behind its own sign-in check.
+         */
+        audience?: 'members'
       }
-    | { visibility: 'public' | 'private' | 'request'; publicWhere?: never }
+    | { visibility: 'public' | 'private' | 'request'; publicWhere?: never; audience?: never }
   )
 
 const staffWrites: WriteAccess = { create: isStaff, update: isStaff, delete: isStaff }
@@ -92,8 +97,15 @@ export const defineEditorial = ({ slug, fields, admin, access, hooks, ...rest }:
 
 const readByVisibility = { moderated: approvedUnlessStaff, public: () => true, private: isStaff, request: isStaff } as const satisfies Record<RecordVisibility, unknown>
 
-export const defineRecord = ({ slug, fields, admin, access, visibility, publicWhere, hooks, ...rest }: RecordSpec): ErcCollection => {
+/** Staff read over any API; everyone else only through the Local API, never over REST. */
+const localUnlessStaff =
+  (read: Access): Access =>
+  (args) =>
+    isStaff(args) || args.req.payloadAPI === 'local' ? read(args) : false
+
+export const defineRecord = ({ slug, fields, admin, access, visibility, publicWhere, audience, hooks, ...rest }: RecordSpec): ErcCollection => {
   const moderated = visibility === 'moderated' || visibility === 'request'
+  const read: Access = publicWhere ? approvedMatchingUnlessStaff(publicWhere) : readByVisibility[visibility]
   return brand({
     kind: 'record',
     slug,
@@ -105,7 +117,7 @@ export const defineRecord = ({ slug, fields, admin, access, visibility, publicWh
         ...staffWrites,
         ...(moderated ? { delete: moderatedDelete } : {}),
         ...access,
-        read: publicWhere ? approvedMatchingUnlessStaff(publicWhere) : readByVisibility[visibility],
+        read: audience === 'members' ? localUnlessStaff(read) : read,
       },
       hooks: withRevalidation(slug, moderated ? { ...hooks, beforeChange: [...(hooks?.beforeChange ?? []), applyModeration] } : hooks),
       fields: moderated ? [...fields, moderationField, ...decisionFields] : fields,

@@ -1,9 +1,10 @@
-import { DISTANCE_CATEGORIES, formatFinishTime, type Achievements, type RaceResult } from '@erc/domain'
+import type { StravaStatusView } from '@erc/contract'
+import { DISTANCE_CATEGORIES, formatDuration, formatFinishTime, formatKm, type Achievements, type RaceResult, type Totals } from '@erc/domain'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
-import { getAthleteProfile, type AthleteProfile, type RaceSlugs } from '@/content/athletes'
-import { absoluteUrl } from '@/site-config'
+import { getAthleteProfile, type RaceSlugs } from '@/content/athletes'
+import { currentCaller, requireMember, run } from '@/members/run'
 
 import {
   Avatar,
@@ -14,7 +15,6 @@ import {
   homeOf,
   Proof,
 } from '../_components/athlete-parts'
-import { breadcrumbList, JsonLd } from '../../structured-data'
 
 import '../_components/athletes.css'
 
@@ -26,41 +26,32 @@ const profileOf = async (params: Props['params']) => {
   return profile
 }
 
+const NOINDEX = { robots: { index: false, follow: false } } satisfies Metadata
+
+/** A visitor who is not signed in learns nothing from the title either, not even whether the athlete exists. */
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  if ((await currentCaller()).kind !== 'member') return { title: 'Athlete', ...NOINDEX }
   const { athlete } = await profileOf(params)
-  return {
-    title: athlete.name,
-    description: `${athlete.name}, ${homeOf(athlete)}. ${athlete.bio || 'An Endurance Run Club athlete.'}`,
-    alternates: { canonical: `/athletes/${athlete.slug}` },
-  }
+  return { title: athlete.name, description: `${athlete.name}, ${homeOf(athlete)}.`, ...NOINDEX }
 }
 
-/** Only the name and the profile's own address: nothing here may reveal what the athlete has not made public. */
-const profilePage = ({ athlete }: AthleteProfile) => ({
-  '@type': 'ProfilePage',
-  url: absoluteUrl(`/athletes/${athlete.slug}`),
-  mainEntity: { '@type': 'Person', name: athlete.name, url: absoluteUrl(`/athletes/${athlete.slug}`) },
-})
+/** The viewer's own Strava totals when this is their profile, else null: Strava's terms let no one else see them. */
+async function ownStrava(caller: Awaited<ReturnType<typeof requireMember>>, slug: string): Promise<StravaStatusView | null> {
+  const mine = await run('myAthlete', caller, {})
+  if (!mine.ok || mine.data.kind !== 'profile' || mine.data.profile.slug !== slug) return null
+  const strava = await run('stravaStatus', caller, {})
+  return strava.ok && strava.data.totals ? strava.data : null
+}
 
 export default async function AthletePage({ params }: Props) {
+  const caller = await requireMember(`/athletes/${encodeURIComponent((await params).slug)}`)
   const profile = await profileOf(params)
   const { athlete, record, raceSlugs } = profile
+  const strava = await ownStrava(caller, athlete.slug)
   const facts = [homeOf(athlete), ...(athlete.runningSince ? [`Running since ${athlete.runningSince}`] : [])]
 
   return (
     <article className="page athlete-page">
-      <JsonLd
-        data={{
-          '@graph': [
-            profilePage(profile),
-            breadcrumbList([
-              { name: 'Home', path: '/' },
-              { name: 'Athletes', path: '/athletes' },
-              { name: athlete.name, path: `/athletes/${athlete.slug}` },
-            ]),
-          ],
-        }}
-      />
       <header className="athlete-head">
         <BackLink href="/athletes">All athletes</BackLink>
         <div className="athlete-identity">
@@ -72,6 +63,8 @@ export default async function AthletePage({ params }: Props) {
         </div>
         {athlete.bio ? <p className="athlete-bio">{athlete.bio}</p> : null}
       </header>
+
+      {strava?.totals ? <OwnStrava last28Days={strava.totals.last28Days} yearToDate={strava.totals.yearToDate} /> : null}
 
       {record.visibility === 'hidden' ? (
         <p className="empty">{athlete.name} keeps their race results private.</p>
@@ -85,6 +78,31 @@ export default async function AthletePage({ params }: Props) {
         </>
       )}
     </article>
+  )
+}
+
+const totalsText = (totals: Totals) =>
+  totals.runs === 0 ? 'No runs' : `${formatKm(totals.distance)} in ${totals.runs === 1 ? '1 run' : `${totals.runs} runs`}, ${formatDuration(totals.moving)}`
+
+function OwnStrava({ last28Days, yearToDate }: { last28Days: Totals; yearToDate: Totals }) {
+  return (
+    <section className="athlete-strava" aria-labelledby="strava-heading">
+      <h2 id="strava-heading">Your Strava running</h2>
+      <p className="athlete-strava-note">
+        Only you see this. Strava’s terms do not let ERC show your Strava data to other members.
+      </p>
+      <dl>
+        <div>
+          <dt>Last 28 days</dt>
+          <dd>{totalsText(last28Days)}</dd>
+        </div>
+        <div>
+          <dt>This year</dt>
+          <dd>{totalsText(yearToDate)}</dd>
+        </div>
+      </dl>
+      <p className="athlete-strava-note">Powered by Strava</p>
+    </section>
   )
 }
 

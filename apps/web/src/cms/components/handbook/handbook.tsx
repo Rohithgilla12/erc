@@ -331,7 +331,7 @@ export function Handbook({ className }: { className: string }) {
                   Athletes and Results <span className="grp">Records</span>
                 </td>
                 <td>
-                  <code>/athletes</code>. A profile shows only when it is approved and the athlete has agreed to make it public.
+                  <code>/athletes</code>, for signed-in members only. A profile shows only when it is approved and the athlete has agreed to show it.
                 </td>
               </tr>
               <tr>

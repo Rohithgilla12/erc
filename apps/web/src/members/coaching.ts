@@ -43,11 +43,25 @@ import type { OpFailure } from './run'
 
 /**
  * Strava's terms let its data be shown to the athlete it came from; coaches see it only once the club has turned
- * this on. Public numbers never do, whatever this says: they read PUBLIC_SOURCES.
+ * this on, and then only for an athlete who has shared it. Public numbers never do: they read PUBLIC_SOURCES.
  */
 export const stravaCoachView = (): boolean => process.env.STRAVA_COACH_VIEW === 'true'
 
-const coachSources = () => (stravaCoachView() ? sql`('manual', 'file', 'strava')` : sql`('manual', 'file')`)
+/**
+ * Which of an athlete's runs their coach reads: manual and file runs always, Strava runs only while the club's switch
+ * is on and the athlete has ticked the box to share them, the express consent Strava's API Policy asks for.
+ */
+const coachSeesRun = () =>
+  stravaCoachView()
+    ? sql`(activities.source IN ('manual', 'file') OR (activities.source = 'strava' AND EXISTS (SELECT 1 FROM strava_connections c WHERE c.member_id = activities.member_id AND c.share_with_coach)))`
+    : sql`activities.source IN ('manual', 'file')`
+
+/** Whether this athlete's coach may see their Strava runs and training load now. */
+export async function stravaSharedWithCoach(db: Payload['db']['drizzle'], member: MemberId): Promise<boolean> {
+  if (!stravaCoachView()) return false
+  const { rows } = await db.execute(sql`SELECT 1 FROM strava_connections WHERE member_id = ${member} AND share_with_coach LIMIT 1`)
+  return rows.length > 0
+}
 
 function asStringArray(value: unknown): readonly string[] {
   if (Array.isArray(value)) return value.map(String)
@@ -213,8 +227,8 @@ export async function getMyCoaching(
 }
 
 /**
- * Ends the links `where` picks and turns off intake sharing for their athletes, in one statement, so an intake shared
- * with one coach is never left shared for whoever coaches that athlete next. Returns how many links ended.
+ * Ends the links `where` picks and turns off intake and Strava sharing for their athletes, in one statement, so what
+ * was shared with one coach is never left shared for whoever coaches that athlete next. Returns how many links ended.
  */
 export async function endLinks(
   db: Payload['db']['drizzle'],
@@ -229,6 +243,8 @@ export async function endLinks(
       RETURNING athlete_member_id
     ), unshared AS (
       UPDATE intakes SET share_with_coach = false WHERE share_with_coach AND member_id IN (SELECT athlete_member_id FROM ended)
+    ), strava_unshared AS (
+      UPDATE strava_connections SET share_with_coach = false WHERE share_with_coach AND member_id IN (SELECT athlete_member_id FROM ended)
     )
     SELECT count(*)::int AS n FROM ended
   `)
@@ -439,7 +455,7 @@ export async function getCoachRoster(
       SELECT member_id, source, ref, on_date::text AS on, on_date::text AS date, metres, metres AS distance, moving_s AS moving, moving_s AS seconds, logged_at, note
       FROM activities
       WHERE member_id IN ${sql`(${sql.join(activeMemberIds.map((id) => sql`${id}`), sql`, `)})`}
-        AND source IN ${coachSources()}
+        AND ${coachSeesRun()}
         AND on_date BETWEEN ${prevWeek.first} AND ${thisWeek.last}
       ORDER BY on_date DESC, logged_at DESC
     `)
@@ -572,7 +588,7 @@ export async function decideRequest(
 
 type CoachedAthlete = { athlete: { id: number; name: string; slug: string; member_id: number; photo_url: string | null }; linkId: string }
 
-async function coachedAthlete(payload: Payload, coachId: CoachId, athleteSlug: Slug): Promise<Result<CoachedAthlete, OpFailure>> {
+export async function coachedAthlete(payload: Payload, coachId: CoachId, athleteSlug: Slug): Promise<Result<CoachedAthlete, OpFailure>> {
   const db = payload.db.drizzle
   const athleteRes = await db.execute(sql`
     SELECT a.id, a.name, a.slug, a.member_id, m.url AS photo_url
@@ -603,7 +619,7 @@ async function coachedAthlete(payload: Payload, coachId: CoachId, athleteSlug: S
   return ok({ athlete: { ...athleteRow, member_id: athleteRow.member_id }, linkId: linkRow.id })
 }
 
-/** One run of an athlete the coach has an active link to. A Strava run is invisible unless the coach view is on. */
+/** One run of an athlete the coach has an active link to. A Strava run is invisible unless the athlete shares Strava. */
 export async function getAthleteRunDetail(
   payload: Payload,
   coachId: CoachId,
@@ -612,10 +628,9 @@ export async function getAthleteRunDetail(
 ): Promise<Result<RunDetailView, OpFailure>> {
   const coached = await coachedAthlete(payload, coachId, athleteSlug)
   if (!coached.ok) return coached
+  const member = coached.value.athlete.member_id as MemberId
   const detail =
-    key.source === 'strava' && !stravaCoachView()
-      ? null
-      : await readRunDetail(payload.db.drizzle, { member: coached.value.athlete.member_id as MemberId, ...key })
+    key.source === 'strava' && !(await stravaSharedWithCoach(payload.db.drizzle, member)) ? null : await readRunDetail(payload.db.drizzle, { member, ...key })
   return detail ? ok({ ...detail, run: runView(detail.run) }) : err({ code: 'not_found', message: 'That run is not in this athlete\'s log.' })
 }
 
@@ -649,7 +664,7 @@ export async function getAthleteWeek(
     SELECT member_id, source, ref, on_date::text AS on_date, metres, moving_s, logged_at, note
     FROM activities
     WHERE member_id = ${athleteRow.member_id}
-      AND source IN ${coachSources()}
+      AND ${coachSeesRun()}
       AND on_date BETWEEN ${prevWeek.first} AND ${thisWeek.last}
     ORDER BY on_date DESC, logged_at DESC
   `)
