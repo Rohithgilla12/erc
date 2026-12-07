@@ -72,6 +72,8 @@ const clubPages = (coaches: readonly number[]): Record<Slug, PageData> => ({
         ),
       },
       { blockType: 'featuredRaces', heading: 'Upcoming races', count: 3 },
+      { blockType: 'latestPosts', heading: 'Latest articles', count: 3 },
+      { blockType: 'featuredPlans', heading: 'Training plans', count: 3 },
       {
         blockType: 'callToAction',
         heading: 'Train with a coach',
