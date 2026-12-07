@@ -4,19 +4,17 @@ import { withUtm } from './outbound'
 
 describe('withUtm', () => {
   it('adds source, medium, campaign and content', () => {
-    const url = new URL(withUtm('https://example.com/race?x=1', { medium: 'race-register', campaign: 'races', content: 'pune-2026' }))
-    expect(url.searchParams.get('x')).toBe('1')
-    expect(url.searchParams.get('utm_source')).toBe('endurancerunclub')
-    expect(url.searchParams.get('utm_medium')).toBe('race-register')
-    expect(url.searchParams.get('utm_campaign')).toBe('races')
-    expect(url.searchParams.get('utm_content')).toBe('pune-2026')
+    expect(withUtm('https://example.com/race?x=1#top', { medium: 'race-register', campaign: 'races', content: 'pune 2026' })).toBe(
+      'https://example.com/race?x=1&utm_source=endurancerunclub&utm_medium=race-register&utm_campaign=races&utm_content=pune%202026#top',
+    )
+    expect(withUtm('https://example.com', { medium: 'm', campaign: 'c' })).toBe('https://example.com?utm_source=endurancerunclub&utm_medium=m&utm_campaign=c')
+    expect(withUtm('https://example.com/a?', { medium: 'm', campaign: 'c' })).toBe('https://example.com/a?utm_source=endurancerunclub&utm_medium=m&utm_campaign=c')
   })
 
   it('keeps utm parameters the link already has', () => {
-    const url = new URL(withUtm('https://example.com/?utm_source=partner', { medium: 'shoe-buy', campaign: 'shoes' }))
-    expect(url.searchParams.get('utm_source')).toBe('partner')
-    expect(url.searchParams.get('utm_medium')).toBe('shoe-buy')
-    expect(url.searchParams.has('utm_content')).toBe(false)
+    expect(withUtm('https://example.com/?utm_source=partner', { medium: 'shoe-buy', campaign: 'shoes' })).toBe(
+      'https://example.com/?utm_source=partner&utm_medium=shoe-buy&utm_campaign=shoes',
+    )
   })
 
   it('leaves site paths, mailto links and junk alone', () => {

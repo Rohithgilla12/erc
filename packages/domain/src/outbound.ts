@@ -14,21 +14,26 @@ export type OutboundTag = {
 export const UTM_SOURCE = 'endurancerunclub'
 
 export function withUtm(href: string, tag: OutboundTag): string {
-  let url: URL
-  try {
-    url = new URL(href)
-  } catch {
-    return href
-  }
-  if (url.protocol !== 'https:' && url.protocol !== 'http:') return href
-  const set = (name: string, value: string | undefined) => {
-    if (value && !url.searchParams.has(name)) url.searchParams.set(name, value)
-  }
-  set('utm_source', UTM_SOURCE)
-  set('utm_medium', tag.medium)
-  set('utm_campaign', tag.campaign)
-  set('utm_content', tag.content)
-  return url.toString()
+  if (!/^https?:\/\/[^\s/?#]+/i.test(href)) return href
+  const hashAt = href.indexOf('#')
+  const base = hashAt === -1 ? href : href.slice(0, hashAt)
+  const hash = hashAt === -1 ? '' : href.slice(hashAt)
+  const queryAt = base.indexOf('?')
+  const query = queryAt === -1 ? '' : base.slice(queryAt + 1)
+  const present = new Set(query.split('&').filter(Boolean).map((pair) => decodeURIComponent(pair.split('=')[0] ?? '')))
+  const added = (
+    [
+      ['utm_source', UTM_SOURCE],
+      ['utm_medium', tag.medium],
+      ['utm_campaign', tag.campaign],
+      ['utm_content', tag.content],
+    ] as const
+  )
+    .filter(([name, value]) => value && !present.has(name))
+    .map(([name, value]) => `${name}=${encodeURIComponent(value as string)}`)
+  if (added.length === 0) return href
+  const separator = queryAt === -1 ? '?' : query === '' ? '' : '&'
+  return `${base}${separator}${added.join('&')}${hash}`
 }
 
 /**
