@@ -3,6 +3,14 @@ title: "Building up to your first half marathon"
 slug: building-up-to-your-first-half-marathon
 excerpt: How much time to allow, how to grow your long run and weekly running safely, how to practise fuelling and pacing, and how to plan around the Indian race season for a first 21.1 kilometres.
 topics: marathon-and-ultra-preparation, training-plans-and-pacing
+reference: "Preventing Bone Stress Injuries in Runners with Optimal Workload | https://pmc.ncbi.nlm.nih.gov/articles/PMC8316280/ | Current Osteoporosis Reports (2021)"
+reference: "Impact of weather on marathon-running performance | https://pubmed.ncbi.nlm.nih.gov/17473775/ | Medicine and Science in Sports and Exercise (2007)"
+reference: "Effects of tapering on performance: a meta-analysis | https://pubmed.ncbi.nlm.nih.gov/17762369/ | Medicine and Science in Sports and Exercise (2007)"
+reference: "Nutrition and Supplement Update for the Endurance Athlete: Review and Recommendations | https://www.mdpi.com/2072-6643/11/6/1289 | Nutrients (2019)"
+reference: "The effectiveness of exercise interventions to prevent sports injuries: a systematic review and meta-analysis of randomised controlled trials | https://pubmed.ncbi.nlm.nih.gov/24100287/ | British Journal of Sports Medicine (2014)"
+reference: "PAR-Q+: The Physical Activity Readiness Questionnaire for Everyone | https://eparmedx.com/wp-content/uploads/2025/01/PARQPlus2025Fillable.pdf | PAR-Q+ Collaboration (2025)"
+reference: "Warning Signs of a Heart Attack | https://www.heart.org/en/health-topics/heart-attack/warning-signs-of-a-heart-attack | American Heart Association"
+reference: "Heat exhaustion and heatstroke | https://www.nhs.uk/conditions/heat-exhaustion-heatstroke/ | NHS"
 ---
 The half marathon is many runners' favourite distance. At 21.1 kilometres, it asks for real endurance and patience, but it does not take over your life the way marathon training can. Most Indian city races offer one, and the season from November to February is full of them. This article explains how to build up to your first, from where to start to what to practise along the way. Our separate article on race week for a half or full marathon covers the final days.
 
@@ -54,7 +62,7 @@ Keep these sessions controlled. The aim is to finish feeling you did good work, 
 
 ## Practise fuelling and drinking
 
-For a first half marathon, many runners will be out for somewhere between two and three hours. That is long enough that taking some carbohydrate during the race helps most people, especially in heat.
+For a first half marathon, many runners will be out for somewhere between two and three hours. That is long enough that taking some carbohydrate during the race helps most people.
 
 Use your longer runs to practise. Try energy gels, a sports drink, or simple foods such as bananas, dates, or chikki, and find out what your stomach tolerates while running. Find out what the race offers at its aid stations and practise with that if you can. Drink to thirst and sip regularly in hot weather. See our article on running in Indian heat and humidity for more on drinks and electrolytes.
 
@@ -72,4 +80,4 @@ A coach is especially helpful in a first half marathon build-up. An ERC coach ca
 
 ## See a doctor if
 
-Speak to a doctor before you start if you have a heart condition, chest pain on exertion, high blood pressure, diabetes, or any other medical condition, or if you are over 40 and new to endurance training and have any health concerns. During training or on race day, stop and get medical help for chest pain or tightness, fainting, confusion, unusual breathlessness, or pain that makes you limp. Do not race with a fever or after a recent illness without a doctor's advice. In an emergency in India, call 112.
+Speak to a doctor before you start if you have a heart condition, chest pain on exertion, high blood pressure, diabetes, or any other medical condition, or if you are over 45 and new to endurance training and have any health concerns. During training or on race day, stop and get medical help for chest pain or tightness, fainting, confusion, unusual breathlessness, or pain that makes you limp. Do not race with a fever or after a recent illness without a doctor's advice. In an emergency in India, call 112.

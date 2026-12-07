@@ -6,7 +6,7 @@
  */
 import { SESSION_INTENSITY_LABELS, type PlanLevel, type SessionIntensity, type WeekDay } from '@erc/domain'
 
-import { planPdf, type PdfBlock } from './plan-pdf'
+import { planPdf, type PdfBlock, type PdfReference } from './plan-pdf'
 
 export type FixtureTarget = { kind: 'duration'; minutes: number } | { kind: 'distance'; km: number } | { kind: 'none' }
 export type FixtureSession = { day: WeekDay; title: string; intensity: SessionIntensity; target: FixtureTarget; notes: string }
@@ -25,6 +25,8 @@ export type FixturePlan = {
   recovery: PdfBlock[]
   seoDescription: string
   pdf: { slug: string; title: string; description: string }
+  /** Sources for the health and progression advice, shown under the plan and at the end of its PDF. */
+  references: readonly PdfReference[]
 }
 
 const h = (text: string): PdfBlock => ({ kind: 'heading', text })
@@ -58,7 +60,7 @@ const HEAT: PdfBlock[] = [
     'Run early. In most Indian cities that means finishing before about 8 am for much of the year; after sunset is the next best choice.',
     'On hot or humid days, slow down, add walk breaks, or cut the session short. Effort matters more than the minutes on the clock.',
     'Drink through the day, not only around runs. Pale straw-coloured urine is a good sign. For runs over 45 minutes, carry water, and in heavy sweating add an electrolyte drink or oral rehydration solution.',
-    'Stop, find shade, and cool down if you get a headache, dizziness, nausea, chills or goosebumps in the heat, or feel confused. Get medical help if you do not improve quickly.',
+    'Stop, find shade, and cool down if you get a headache, dizziness, nausea, cramps, or feel unusually tired in the heat. Get emergency help for confusion, a fast heartbeat, or if you still feel unwell after 30 minutes of resting in the shade, cooling down, and drinking.',
     'In the monsoon, avoid waterlogged and unlit roads and wear something bright. On days of very poor air quality, rest or train indoors.',
   ),
 ]
@@ -74,21 +76,21 @@ const DOCTOR: PdfBlock[] = [
     'a close relative died suddenly of a heart problem before the age of 50',
     'you are over 40 and have not exercised regularly for some time',
   ),
-  p('Whatever your health, stop at once and get medical help if you feel chest pain or tightness, a racing or irregular heartbeat, faintness, or confusion during a run.'),
+  p('Most of this list follows the PAR-Q+ screening questionnaire; the family history and age items are extra caution from ERC coaches. Whatever your health, stop at once and get medical help if you feel chest pain or tightness, a racing or irregular heartbeat, faintness, or confusion during a run.'),
 ]
 
 const RULES = (lighterWeeks: string): PdfBlock[] => [
   h('The rules of the plan'),
   ul(
     'Leave at least one day between runs. The day numbers are a suggestion; keep the order and the rest days.',
-    `Weeks ${lighterWeeks} are lighter on purpose. Take them as written, even if you feel good: that is when the training sinks in.`,
+    `Weeks ${lighterWeeks} are lighter on purpose. Many coaches plan lighter weeks like these to let tiredness clear; take them as written, even if you feel good.`,
     'If a week felt hard, repeat it. Finishing a week later than planned costs nothing.',
     'Never make up a missed session by doubling up. Carry on with the plan; if you miss a whole week, repeat the week before it.',
   ),
 ]
 
 const STRENGTH_BASICS = (rounds: string): PdfBlock[] => [
-  p('Strength work makes running easier on your joints and tendons, and is one of the best defences against the common running injuries. It needs no gym and no equipment.'),
+  p('Strength work may help your muscles and tendons cope with the load of running. In a review of trials across many sports, strength training cut injuries to less than a third, while stretching made no clear difference. It needs no gym and no equipment.'),
   h('The routine'),
   ul(
     'Squats to a chair: sit back until you touch the chair, then stand. 10 to 12.',
@@ -105,7 +107,7 @@ const STRENGTH_BASICS = (rounds: string): PdfBlock[] => [
 
 const RECOVERY_BASICS: PdfBlock[] = [
   ul(
-    'Sleep is the most effective recovery there is. Aim for seven to nine hours, and protect it before long runs.',
+    'Sleep is a big part of recovery. Experts recommend seven to nine hours a night for adults; protect it, especially before long runs.',
     'Rest days are part of the plan, not a gap in it. A gentle walk, yoga, or stretching is fine; another run is not.',
     'Eat a proper meal or snack with carbohydrate and some protein within a couple of hours of running, such as idli and sambar, poha with peanuts, curd rice, or eggs and toast.',
     'Rehydrate after every run. If you finish heavily sweat-soaked, add salt or an electrolyte drink, not just plain water.',
@@ -113,7 +115,7 @@ const RECOVERY_BASICS: PdfBlock[] = [
   h('Soreness or injury?'),
   p('Some muscle soreness for a day or two after a new or longer session is normal. Pain that is sharp, sits in one spot, gets worse as you run, or makes you change how you run is not. Stop, rest for a few days, and if it is no better, see a physiotherapist or doctor before running again.'),
   h('When you are unwell'),
-  p('With a mild cold above the neck, an easy, shorter run is usually fine. With a fever, chest symptoms, body aches, or an upset stomach, do not run. After an illness, restart a week or two back in the plan.'),
+  p('A common rule of thumb: with a mild cold above the neck, an easy, shorter run may be fine. With a fever, chest symptoms, body aches, or an upset stomach, do not run. After an illness, restart a week or two back in the plan.'),
 ]
 
 const runWalk = (runMinutes: number, walkMinutes: number, repeats: number, day: WeekDay) =>
@@ -142,6 +144,69 @@ const runWalkWeek = (focus: string, runMinutes: number, walkMinutes: number, rep
     runWalk(runMinutes, walkMinutes, repeats, 6),
   ],
 })
+
+/** Sources shared by every plan: screening, effort, heat, fluids, strength, progression, sleep, and fuel. */
+const PLAN_REFERENCES: readonly PdfReference[] = [
+  {
+    title: 'PAR-Q+: The Physical Activity Readiness Questionnaire for Everyone',
+    url: 'https://eparmedx.com/wp-content/uploads/2025/01/PARQPlus2025Fillable.pdf',
+    publisher: 'PAR-Q+ Collaboration (2025)',
+  },
+  {
+    title: 'How to Measure Physical Activity Intensity',
+    url: 'https://www.cdc.gov/physical-activity-basics/measuring/index.html',
+    publisher: 'Centers for Disease Control and Prevention',
+  },
+  { title: 'Heat exhaustion and heatstroke', url: 'https://www.nhs.uk/conditions/heat-exhaustion-heatstroke/', publisher: 'NHS' },
+  {
+    title: "National Athletic Trainers' Association position statement: fluid replacement for the physically active",
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5634236/',
+    publisher: 'Journal of Athletic Training (2017)',
+  },
+  {
+    title: 'The effectiveness of exercise interventions to prevent sports injuries: a systematic review and meta-analysis of randomised controlled trials',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/24100287/',
+    publisher: 'British Journal of Sports Medicine (2014)',
+  },
+  {
+    title: 'No effect of a graded training program on the number of running-related injuries in novice runners: a randomized controlled trial',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/17940147/',
+    publisher: 'American Journal of Sports Medicine (2008)',
+  },
+  { title: 'How Much Sleep Is Enough?', url: 'https://www.nhlbi.nih.gov/health/sleep/how-much-sleep', publisher: 'National Heart, Lung, and Blood Institute' },
+  {
+    title: 'International society of sports nutrition position stand: nutrient timing',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5596471/',
+    publisher: 'Journal of the International Society of Sports Nutrition (2017)',
+  },
+]
+
+/**
+ * Wording changed after the plans first went live, as [now, before] pairs of text within a block. Putting each `now`
+ * back to `before` gives the text publish-plans.ts first wrote, which is how update-plan-references.ts tells a plan
+ * staff have not touched from one they have edited.
+ */
+export const EARLIER_PLAN_WORDING: readonly (readonly [now: string, before: string])[] = [
+  [
+    'cramps, or feel unusually tired in the heat. Get emergency help for confusion, a fast heartbeat, or if you still feel unwell after 30 minutes of resting in the shade, cooling down, and drinking.',
+    'chills or goosebumps in the heat, or feel confused. Get medical help if you do not improve quickly.',
+  ],
+  ['Most of this list follows the PAR-Q+ screening questionnaire; the family history and age items are extra caution from ERC coaches. ', ''],
+  [
+    'Many coaches plan lighter weeks like these to let tiredness clear; take them as written, even if you feel good.',
+    'Take them as written, even if you feel good: that is when the training sinks in.',
+  ],
+  [
+    'Strength work may help your muscles and tendons cope with the load of running. In a review of trials across many sports, strength training cut injuries to less than a third, while stretching made no clear difference.',
+    'Strength work makes running easier on your joints and tendons, and is one of the best defences against the common running injuries.',
+  ],
+  [
+    'Sleep is a big part of recovery. Experts recommend seven to nine hours a night for adults; protect it, especially before long runs.',
+    'Sleep is the most effective recovery there is. Aim for seven to nine hours, and protect it before long runs.',
+  ],
+  ['A common rule of thumb: with a mild cold above the neck, an easy, shorter run may be fine.', 'With a mild cold above the neck, an easy, shorter run is usually fine.'],
+  [', a cautious coaching habit rather than a proven way to avoid injury', ''],
+]
 
 const couchTo5k: FixturePlan = {
   title: 'Couch to 5K',
@@ -194,6 +259,7 @@ const couchTo5k: FixturePlan = {
     'Do two rounds once a week, on day 4. When two rounds feel easy, add a third, or add a second strength session on a rest day.',
   ),
   recovery: RECOVERY_BASICS,
+  references: PLAN_REFERENCES,
   seoDescription: 'A free eight-week run/walk plan from walking to your first 5K, with three short sessions a week and advice for running in Indian heat.',
   pdf: {
     slug: 'couch-to-5k-plan-pdf',
@@ -250,7 +316,7 @@ const first10k: FixturePlan = {
     'Runners who can already run for half an hour and want to finish their first 10K comfortably, over ten weeks with three runs and one strength session a week.',
   overview: [
     p('This plan builds you from 30 minutes of running to a comfortable 10K in ten weeks. The long run grows from 35 to 70 minutes, which covers the 10K distance at an easy pace for most runners, so race day holds no surprises.'),
-    p('Each week has an easy run, a second run that brings in a little steady running from week 5, one strength session, and a long run. Everything is set by time, not pace, so the plan works in any weather. Weekly running time grows by about 10% at most, and weeks 4 and 7 step back to let your body catch up.'),
+    p('Each week has an easy run, a second run that brings in a little steady running from week 5, one strength session, and a long run. Everything is set by time, not pace, so the plan works in any weather. Weekly running time grows by about 10% at most, a cautious coaching habit rather than a proven way to avoid injury, and weeks 4 and 7 step back to let your body catch up.'),
     ...RULES('4 and 7'),
     ...EFFORT,
     ...HEAT,
@@ -289,6 +355,7 @@ const first10k: FixturePlan = {
     'Do two rounds on day 5, building to three rounds by week 4. Keep strength away from the day before the long run. No strength work in race week.',
   ),
   recovery: RECOVERY_BASICS,
+  references: PLAN_REFERENCES,
   seoDescription: 'A free ten-week plan from 30 minutes of running to your first 10K: three runs and one strength session a week, built for Indian heat.',
   pdf: {
     slug: 'first-10k-plan-pdf',
@@ -352,7 +419,7 @@ const firstHalf: FixturePlan = {
     'Runners with a 10K or an hour of running behind them who want to finish their first half marathon strongly, over twelve weeks with three runs and one strength session a week.',
   overview: [
     p('This plan takes you from an hour of running to the 21.1 km of a half marathon in twelve weeks. The long run is the heart of it, growing from one hour to two, with a little tempo running in the middle of the week to make race pace feel easier.'),
-    p('Each week has an easy run, a steady or tempo run, one strength session, and a long run. Everything is set by time, not pace, so the plan works through Indian summers and monsoons alike. Weekly running time grows by about 10% at most; weeks 4 and 8 are lighter, and the last two weeks taper so you start the race fresh.'),
+    p('Each week has an easy run, a steady or tempo run, one strength session, and a long run. Everything is set by time, not pace, so the plan works through Indian summers and monsoons alike. Weekly running time grows by about 10% at most, a cautious coaching habit rather than a proven way to avoid injury; weeks 4 and 8 are lighter, and the last two weeks taper so you start the race fresh.'),
     ...RULES('4 and 8'),
     ...EFFORT,
     h('Fuel and drink on long runs'),
@@ -399,6 +466,7 @@ const firstHalf: FixturePlan = {
     h('After the long run'),
     p('Long runs of 90 minutes or more take a day or two to recover from. Walk for 5 minutes afterwards, eat within the hour, and keep the next day free of running. If your legs are still heavy on day 2, make that run shorter and easier.'),
   ],
+  references: PLAN_REFERENCES,
   seoDescription: 'A free twelve-week plan for your first half marathon: three runs and one strength session a week, easy by default, with cut-back weeks and a taper.',
   pdf: {
     slug: 'first-half-marathon-plan-pdf',
@@ -412,11 +480,15 @@ export const PLANS: readonly FixturePlan[] = [couchTo5k, first10k, firstHalf]
 const targetLabel = (target: FixtureTarget) =>
   target.kind === 'duration' ? `${target.minutes} min` : target.kind === 'distance' ? `${target.km} km` : '-'
 
-/** The printable copy of a plan: its text sections, then every session in a week-by-week table. */
-export const planPdfOf = (plan: FixturePlan) =>
+/**
+ * The printable copy of a plan: the disclaimer, its text sections, every session in a week-by-week table, and its
+ * references. `site` is the host every page's header names, from the configured site URL.
+ */
+export const planPdfOf = (plan: FixturePlan, site: string) =>
   planPdf({
     title: plan.title,
     subtitle: `A ${plan.weeks.length}-week plan from the ERC Coaching Team. Free to print and share.`,
+    site,
     before: [
       { kind: 'heading', text: 'Who it is for' },
       { kind: 'paragraph', text: plan.audience },
@@ -436,4 +508,5 @@ export const planPdfOf = (plan: FixturePlan) =>
       })),
     })),
     after: [{ kind: 'heading', text: 'Strength' }, ...plan.strength, { kind: 'heading', text: 'Recovery' }, ...plan.recovery],
+    references: plan.references,
   })

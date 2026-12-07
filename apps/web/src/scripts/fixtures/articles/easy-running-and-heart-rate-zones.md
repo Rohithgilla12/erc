@@ -4,12 +4,22 @@ slug: easy-running-and-heart-rate-zones
 excerpt: Why most of your running should feel easy, how to judge easy by breathing and by heart rate, and why a watch's zones are a rough guide rather than a rule, especially in Indian heat.
 topics: training-plans-and-pacing, heart-rate-zone-2-and-maf
 reference: "Target Heart Rates Chart | https://www.heart.org/en/healthy-living/fitness/fitness-basics/target-heart-rates | American Heart Association"
+reference: "What is best practice for training intensity and duration distribution in endurance athletes? | https://pubmed.ncbi.nlm.nih.gov/20861519/ | International Journal of Sports Physiology and Performance (2010)"
+reference: "Cardiovascular Adaptations to Exercise Training | https://pubmed.ncbi.nlm.nih.gov/26756625/ | Comprehensive Physiology (2015)"
+reference: "Adaptations of skeletal muscle to endurance exercise and their metabolic consequences | https://pubmed.ncbi.nlm.nih.gov/6373687/ | Journal of Applied Physiology (1984)"
+reference: "The impact of loading, unloading, ageing and injury on the human tendon | https://pmc.ncbi.nlm.nih.gov/articles/PMC6395417/ | The Journal of Physiology (2019)"
+reference: "Age-predicted maximal heart rate in healthy subjects: The HUNT fitness study | https://pubmed.ncbi.nlm.nih.gov/22376273/ | Scandinavian Journal of Medicine and Science in Sports (2013)"
+reference: "Types of Blood Pressure Medications | https://www.heart.org/en/health-topics/high-blood-pressure/changes-you-can-make-to-manage-high-blood-pressure/types-of-blood-pressure-medications | American Heart Association"
+reference: "Consensus recommendations on training and competing in the heat | https://pubmed.ncbi.nlm.nih.gov/26069301/ | British Journal of Sports Medicine (2015)"
+reference: "Cardiovascular drift during prolonged exercise: new perspectives | https://pubmed.ncbi.nlm.nih.gov/11337829/ | Exercise and Sport Sciences Reviews (2001)"
+reference: "PAR-Q+: The Physical Activity Readiness Questionnaire for Everyone | https://eparmedx.com/wp-content/uploads/2025/01/PARQPlus2025Fillable.pdf | PAR-Q+ Collaboration (2025)"
+reference: "Warning Signs of a Heart Attack | https://www.heart.org/en/health-topics/heart-attack/warning-signs-of-a-heart-attack | American Heart Association"
 ---
-Ask any experienced coach what most club runners get wrong, and the answer is usually the same: they run their easy days too hard. It feels productive to finish every run tired. In practice, it leaves you too worn out to run your hard sessions well, and it raises the chance of a niggle turning into an injury. This article explains what easy running is for, how to tell when you are doing it, and how to use heart rate without becoming a slave to it.
+Ask any experienced coach what most club runners get wrong, and the answer is usually the same: they run their easy days too hard. It feels productive to finish every run tired. In practice, it leaves you too worn out to run your hard sessions well, and it may raise the chance of a niggle turning into an injury. This article explains what easy running is for, how to tell when you are doing it, and how to use heart rate without becoming a slave to it.
 
 ## What easy running does
 
-Easy running is where most of your fitness is built. Steady, comfortable running over weeks and months strengthens your heart, grows the network of small blood vessels in your muscles, and helps your muscles use fuel more efficiently. Just as important, it gives your tendons, bones, and joints a gentle, repeated load they can adapt to.
+Easy running is where most of your fitness is built. Steady, comfortable running over weeks and months strengthens your heart, grows the network of small blood vessels in your muscles, and helps your muscles use fuel more efficiently. Just as important, it gives your tendons a gentle, repeated load they can adapt to.
 
 None of this needs you to run fast. It needs you to run often and consistently, and you can only do that if most of your running leaves you ready to run again the next day. Many training approaches, whatever they call it, end up with something like three quarters or more of a runner's weekly time at an easy effort, with a smaller amount of harder work on top.
 
@@ -40,7 +50,7 @@ Heat and humidity push your heart rate up at the same pace. Your body sends more
 
 Your heart rate also tends to creep up during a long run even when your pace stays the same, especially in the heat. This is called cardiac drift, and it is a normal response, not a sign that something is wrong.
 
-Other things nudge heart rate up too: poor sleep, stress, a cold coming on, caffeine, and dehydration. Wrist-based sensors can also give poor readings, particularly in the first few minutes of a run, in the rain, or with a loose strap.
+Other things can nudge heart rate up too: dehydration, and for many runners poor sleep, stress, a cold coming on, or caffeine. Wrist-based sensors can also give poor readings, particularly in the first few minutes of a run, in the rain, or with a loose strap.
 
 The practical lesson is simple. When heart rate and how you feel disagree, slow down to whichever is easier. If the watch says easy but you are gasping, slow down. If you feel fine but your heart rate is high on a hot morning, slow down a little and accept that hot-weather pace is slower.
 

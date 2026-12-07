@@ -87,6 +87,18 @@ export default function PrivacyPage() {
           shown. Once shown, it appears under your athlete name if your athlete profile is public, and as &ldquo;ERC
           member&rdquo; if not. Your email address is never shown.
         </p>
+        <h3>Accepting the disclaimer</h3>
+        <p>
+          Our articles and training plans, and the plans&apos; printable files, open only once you accept a disclaimer. When
+          you accept it, we store when you did, which version of the disclaimer you accepted, which article or plan you
+          accepted it on, a random identifier, and your account if you are signed in. We keep this as a record that you saw
+          and accepted the disclaimer. We do not store your IP address or details of your browser with it.
+        </p>
+        <p>
+          Accepting sets two cookies, each kept for one year: one remembers which version you accepted, so we do not ask
+          again until the wording changes, and one holds the random identifier. Neither is used for advertising or to
+          follow you to other sites. If you decline, nothing is stored.
+        </p>
         <h3>Keeping the forms safe</h3>
         <p>
           To limit how often one connection can send the forms, we store a keyed hash of the network each form was sent from, with
@@ -129,6 +141,11 @@ export default function PrivacyPage() {
             ask us and we will delete one sooner. Staff can also take either down.
           </li>
           <li>Your home city stays until you change it or your account is erased.</li>
+          <li>
+            A record of accepting the disclaimer has no set deletion date, because it shows what you agreed to. If your
+            account is erased, the record stays without the link to your account. The cookies expire a year after you
+            accept, and you can delete them in your browser at any time.
+          </li>
           <li>
             Visit statistics are kept on our server with no set deletion date. They are not linked to your name or email address.
           </li>

@@ -3,6 +3,16 @@ title: Race week for a half or full marathon
 slug: race-week-for-a-half-or-full-marathon
 excerpt: Tapering, food, sleep, kit, and the night before and morning of a big race with an early start, the kind you get at Indian winter marathons.
 topics: marathon-and-ultra-preparation
+reference: "Effects of tapering on performance: a meta-analysis | https://pubmed.ncbi.nlm.nih.gov/17762369/ | Medicine and Science in Sports and Exercise (2007)"
+reference: "Longer Disciplined Tapers Improve Marathon Performance for Recreational Runners | https://pubmed.ncbi.nlm.nih.gov/34651125/ | Frontiers in Sports and Active Living (2021)"
+reference: "Nutrition and Supplement Update for the Endurance Athlete: Review and Recommendations | https://www.mdpi.com/2072-6643/11/6/1289 | Nutrients (2019)"
+reference: "Gastrointestinal complaints during exercise: prevalence, etiology, and nutritional recommendations | https://pmc.ncbi.nlm.nih.gov/articles/PMC4008808/ | Sports Medicine (2014)"
+reference: "Dehydration | https://www.nhs.uk/conditions/dehydration/ | NHS"
+reference: "About Sleep | https://www.cdc.gov/sleep/about/index.html | Centers for Disease Control and Prevention"
+reference: "Sleep and athletic performance: the effects of sleep loss on exercise performance, and physiological and cognitive responses to exercise | https://pubmed.ncbi.nlm.nih.gov/25315456/ | Sports Medicine (2015)"
+reference: "PAR-Q+: The Physical Activity Readiness Questionnaire for Everyone | https://eparmedx.com/wp-content/uploads/2025/01/PARQPlus2025Fillable.pdf | PAR-Q+ Collaboration (2025)"
+reference: "Warning Signs of a Heart Attack | https://www.heart.org/en/health-topics/heart-attack/warning-signs-of-a-heart-attack | American Heart Association"
+reference: "Rhabdomyolysis | https://medlineplus.gov/ency/article/000473.htm | MedlinePlus, US National Library of Medicine"
 ---
 You have done the training. The long runs are behind you, and the race is a few days away. Race week cannot make you much fitter, but it can easily make you more tired, more anxious, or more sore than you need to be. The aim this week is to arrive at the start line rested, fed, calm, and with no surprises. This article walks through the week for a half or full marathon, with the very early start times common at Indian winter races, such as the Mumbai Marathon in January, in mind.
 
@@ -16,13 +26,13 @@ In race week itself:
 - **Keep a little intensity.** A short session early in the week, such as a few minutes at race pace or some strides, keeps your legs feeling sharp. Do not try to prove your fitness. The work is done.
 - **Rest the day or two before.** A full rest day, or a 15 to 20 minute jog with a few strides, is plenty.
 
-It is very common to feel sluggish, restless, or oddly achy during a taper. Your body is recovering, and with less running, you notice small things you would normally ignore. This is normal and usually passes by race day. Resist the urge to squeeze in an extra run to reassure yourself.
+Many runners feel sluggish, restless, or oddly achy during a taper. Your body is recovering, and with less running, you notice small things you would normally ignore. This is normal and usually passes by race day. Resist the urge to squeeze in an extra run to reassure yourself.
 
 ## Food: familiar, simple, and enough carbohydrate
 
 For a half marathon, eat your normal, balanced diet through the week and make sure your meals the day before include plenty of carbohydrate. For a full marathon, it is worth going further and making carbohydrate a larger share of what you eat over the last two to three days. Your muscles store carbohydrate as glycogen, and topping up those stores before a race lasting several hours helps you hold your pace later on.
 
-In practice, that means more rice, roti, idli, dosa, poha, upma, bread, potatoes, and fruit, and a little less of the very fibrous, fatty, or heavy foods that sit in your stomach. You will probably gain a little weight as your muscles store carbohydrate and water. That is expected.
+In practice, that means more rice, roti, idli, dosa, poha, upma, bread, potatoes, and fruit, and a little less of the very fibrous, fatty, or heavy foods that sit in your stomach.
 
 Keep to food you know. Race week is not the time for a new restaurant, a street-food adventure, very spicy dishes, or a supplement you have never tried. If you are travelling, think ahead about where you will eat the evening before and on race morning, especially for a start before dawn when nothing near your hotel may be open.
 
@@ -32,7 +42,7 @@ Drink normally through the week. There is no need to force down extra water. Pal
 
 Prioritise sleep in the days leading up to the race. Go to bed a little earlier from early in the week and keep screens out of the last half hour before bed.
 
-Almost everyone sleeps badly the night before a big race. Nerves, an alarm set for 3 am, and a strange hotel bed all play a part. Do not worry about it. Many experienced runners find that a few good nights earlier in the week matter more than the final one, and a single short night rarely spoils a race. Lie down, rest, and let it be.
+Many runners sleep badly the night before a big race. Nerves, an alarm set for 3 am, and a strange hotel bed all play a part. Do not worry about it. Many experienced runners find that a few good nights earlier in the week matter more than the final one, and that one short night does not spoil their race. Lie down, rest, and let it be.
 
 With very early starts, it helps to shift your routine gradually. If you will need to wake at 3 or 3:30 am, start going to bed and getting up a little earlier from a few days before.
 

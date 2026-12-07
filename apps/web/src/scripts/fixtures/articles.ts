@@ -125,7 +125,7 @@ function parseReference(value: string, file: string): Reference {
   return publisher ? { title, url, publisher } : { title, url }
 }
 
-function parseArticle(text: string, file: string): Article {
+export function parseArticle(text: string, file: string): Article {
   const match = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(text)
   if (!match) throw new Error(`${file}: missing front matter`)
   const lines = match[1]!.split('\n')

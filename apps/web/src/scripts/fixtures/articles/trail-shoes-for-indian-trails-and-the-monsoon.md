@@ -3,6 +3,7 @@ title: Trail shoes for Indian trails and the monsoon
 slug: trail-shoes-for-indian-trails-and-the-monsoon
 excerpt: What makes a trail shoe different, how lugs, rubber, and rock plates matter on Indian hills, laterite, and monsoon mud, when your road shoes are perfectly fine, and how to choose and care for a pair.
 topics: shoes-and-kit
+reference: "Athletic shoes | https://www.orthoinfo.org/en/staying-healthy/athletic-shoes/ | American Academy of Orthopaedic Surgeons (OrthoInfo)"
 ---
 More club runners are heading off the road: the ghats and forts around Pune and Mumbai, the hills near Bengaluru, Himalayan trails, forest paths, and the growing number of trail races across the country. A question that comes up quickly is whether you need trail shoes. Sometimes you do. Often your road shoes will do. This article explains the difference and how to decide.
 
@@ -70,7 +71,7 @@ Monsoon trails are beautiful and slippery. Shoes help, but how you move matters 
 The same principles apply as for road shoes. Fit and comfort come first.
 
 - **Try them on with the socks you will run in**, later in the day when your feet are larger.
-- **Your foot should not slide forward** when you walk or jog downhill. Many shops have a small ramp; use it. Toes hitting the front of the shoe on descents leads to black toenails.
+- **Your foot should not slide forward** when you walk or jog downhill. Many shops have a small ramp; use it. Toes hitting the front of the shoe on descents may lead to black toenails.
 - **Your heel should be held securely**, but leave enough room at the toes for your feet to swell on long runs.
 - **Choose lugs for the ground you run on most.** If that is dry, rocky hill trails, you do not need the deepest lugs on the shelf.
 - **Try them on a few shorter trail runs** before using them for a long run or a race. A firmer trail shoe can feel quite different from your road shoes.

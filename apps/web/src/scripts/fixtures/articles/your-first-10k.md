@@ -3,6 +3,13 @@ title: "Your first 10K: an eight-week shape"
 slug: your-first-10k
 excerpt: An eight-week outline for runners who can already run about 30 minutes, built on easy runs, one longer run, and one quality session each week, with a plan for pacing race day.
 topics: beginner-running, training-plans-and-pacing
+reference: "Cardiovascular Adaptations to Exercise Training | https://pubmed.ncbi.nlm.nih.gov/26756625/ | Comprehensive Physiology (2015)"
+reference: "The impact of loading, unloading, ageing and injury on the human tendon | https://pmc.ncbi.nlm.nih.gov/articles/PMC6395417/ | The Journal of Physiology (2019)"
+reference: "The effectiveness of exercise interventions to prevent sports injuries: a systematic review and meta-analysis of randomised controlled trials | https://pubmed.ncbi.nlm.nih.gov/24100287/ | British Journal of Sports Medicine (2014)"
+reference: "Impact of weather on marathon-running performance | https://pubmed.ncbi.nlm.nih.gov/17473775/ | Medicine and Science in Sports and Exercise (2007)"
+reference: "Nutrition and Supplement Update for the Endurance Athlete: Review and Recommendations | https://www.mdpi.com/2072-6643/11/6/1289 | Nutrients (2019)"
+reference: "PAR-Q+: The Physical Activity Readiness Questionnaire for Everyone | https://eparmedx.com/wp-content/uploads/2025/01/PARQPlus2025Fillable.pdf | PAR-Q+ Collaboration (2025)"
+reference: "Warning Signs of a Heart Attack | https://www.heart.org/en/health-topics/heart-attack/warning-signs-of-a-heart-attack | American Heart Association"
 ---
 Ten kilometres is a wonderful distance for a first race. It is long enough to feel like a real achievement and short enough that you can prepare for it in a couple of months without training taking over your life. This article gives you the shape of eight weeks of training and a plan for race day. It is a shape, not a rigid plan. Adjust it to your life, and talk to a coach if you want it tailored to you.
 
@@ -10,7 +17,7 @@ Ten kilometres is a wonderful distance for a first race. It is long enough to fe
 
 This outline assumes you can already run for about 30 minutes without stopping, at an easy pace, three times a week. If you cannot yet, spend a few more weeks getting there first, using run and walk intervals. There is no rush. A 10K will still be there in two months.
 
-You also need a rough sense of what "easy" means. An easy run is one where you can speak in full sentences. You should finish feeling you could have kept going. Most new runners run their easy days too fast, and that is the most common reason a first training block ends in tiredness or a niggle.
+You also need a rough sense of what "easy" means. An easy run is one where you can speak in full sentences. You should finish feeling you could have kept going. Most new runners run their easy days too fast, and in coaches' experience that is a common reason a first training block ends in tiredness or a niggle.
 
 ## The three ingredients
 

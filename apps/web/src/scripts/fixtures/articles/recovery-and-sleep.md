@@ -4,6 +4,15 @@ slug: recovery-and-sleep
 excerpt: Training only works if you recover from it. How rest days, easy weeks, food, and sleep fit together, how to spot when you are not recovering, and what to do about it.
 topics: strength-mobility-and-recovery
 reference: "About Sleep | https://www.cdc.gov/sleep/about/index.html | Centers for Disease Control and Prevention"
+reference: "Why Is Sleep Important? | https://www.nhlbi.nih.gov/health/sleep/why-sleep-important | National Heart, Lung, and Blood Institute (NIH)"
+reference: "Insomnia | https://www.nhs.uk/conditions/insomnia/ | NHS"
+reference: "Sleep apnoea | https://www.nhs.uk/conditions/sleep-apnoea/ | NHS"
+reference: "Stress Fractures | https://www.orthoinfo.org/en/diseases--conditions/stress-fractures/ | American Academy of Orthopaedic Surgeons (OrthoInfo)"
+reference: "International society of sports nutrition position stand: nutrient timing | https://pmc.ncbi.nlm.nih.gov/articles/PMC5596471/ | Journal of the International Society of Sports Nutrition (2017)"
+reference: "Missed or late periods | https://www.nhs.uk/conditions/stopped-or-missed-periods/ | NHS"
+reference: "Prevention, diagnosis, and treatment of the overtraining syndrome: joint consensus statement of the European College of Sport Science and the American College of Sports Medicine | https://pubmed.ncbi.nlm.nih.gov/23247672/ | Medicine and Science in Sports and Exercise (2013)"
+reference: "How much is too much? (Part 2) International Olympic Committee consensus statement on load in sport and risk of illness | https://pmc.ncbi.nlm.nih.gov/articles/PMC5013087/ | British Journal of Sports Medicine (2016)"
+reference: "Tiredness and fatigue | https://www.nhs.uk/conditions/tiredness-and-fatigue/ | NHS"
 ---
 Training does not make you fitter by itself. A hard session or a long run leaves you a little tired and a little damaged. It is in the hours and days afterwards, while you rest, eat, and sleep, that your body repairs itself and comes back slightly stronger. If you keep training without recovering, you do not get fitter; you get tired, slower, and more likely to get injured or ill.
 
@@ -23,7 +32,7 @@ If you follow a plan from an ERC coach, these weeks are already built in. If you
 
 ## Sleep
 
-Sleep is the most powerful recovery tool you have, and it costs nothing. During sleep your body releases hormones involved in repair, your muscles rebuild, and your brain consolidates the skills you practise in training. Short sleep makes hard sessions feel harder and is linked with a higher risk of illness and injury.
+Sleep is one of the most powerful recovery tools you have, and it costs nothing. Sleep helps your brain learn and lay down memories, people who do not sleep enough are more likely to catch colds and other infections, and short sleep is linked with a higher risk of bone stress injuries.
 
 The US Centers for Disease Control and Prevention recommends 7 or more hours of sleep a night for adults aged 18 to 60. Many runners, especially in a heavy training block, feel better with more.
 
@@ -34,7 +43,7 @@ Early morning running in India makes this tricky. If you are up at 4.30 for a 5 
 - **Cut caffeine after lunch.** Tea and coffee late in the day can disturb sleep even if you fall asleep easily.
 - **Keep the room cool and dark.** A fan, curtains that block street light, and earplugs can all help in a noisy city.
 - **Avoid a heavy meal or alcohol close to bedtime.**
-- **Nap if you can.** A short nap of 20 to 30 minutes in the afternoon can make up for an early start.
+- **Nap if it helps.** A short afternoon nap can help after an early start, but skip it if you then struggle to sleep at night.
 
 If you regularly sleep badly despite good habits, snore loudly, or feel very sleepy during the day, speak to a doctor. Sleep problems such as sleep apnoea are common and treatable.
 
@@ -42,18 +51,17 @@ If you regularly sleep badly despite good habits, snore loudly, or feel very sle
 
 After a long run or a hard session, eat a proper meal or a decent snack within an hour or two. Aim for carbohydrate to refill your energy stores and some protein to help repair muscle. Familiar Indian food works well: idli or dosa with sambar, poha with peanuts, rice with dal and curd, a roti roll with paneer or egg, or a banana with a glass of milk or buttermilk.
 
-Across the day, eat enough. Runners who try to lose weight quickly while training hard often recover poorly, get ill more often, and are more likely to get stress injuries. Women whose periods become irregular or stop while training should see a doctor, as this can be a sign of not eating enough for the training they are doing.
+Across the day, eat enough. Not eating enough for the training you do raises the risk of bone stress injuries, and runners who try to lose weight quickly while training hard often struggle to recover. Women whose periods become irregular or stop while training should see a doctor, as heavy exercise and weight loss can both disrupt periods.
 
 Rehydrate after your run, especially in hot weather. See our article on running in Indian heat and humidity for more on drinking and electrolytes.
 
 ## Signs you are not recovering
 
-Everyone has the odd heavy-legged day. A pattern is what matters. Watch for:
+Everyone has the odd heavy-legged day. A pattern is what matters. Signs coaches watch for include:
 
 - **Easy runs that feel hard** for more than a few days in a row.
 - **Lasting soreness or stiffness** that does not ease between sessions.
 - **Poor sleep**, despite being tired.
-- **A resting heart rate several beats higher than usual** on most mornings, if you track it.
 - **Low mood, irritability, or losing interest** in running.
 - **Frequent colds or minor illnesses.**
 

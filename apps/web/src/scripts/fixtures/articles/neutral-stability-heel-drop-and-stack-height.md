@@ -3,8 +3,11 @@ title: "Neutral or stability, heel drop, and stack height, explained plainly"
 slug: neutral-stability-heel-drop-and-stack-height
 excerpt: What neutral and stability shoes, heel drop, and stack height actually mean, what the research does and does not say about shoes and injury, and why comfort is still the most reliable way to choose.
 topics: shoes-and-kit
-reference: "Running shoes for preventing lower limb running injuries in adults | https://www.cochrane.org/evidence/CD013368_running-shoes-preventing-lower-limb-running-injuries-adults | Cochrane, 2022"
-reference: "Influence of the heel-to-toe drop of standard cushioned running shoes on injury risk in leisure-time runners | https://researchportal.lih.lu/en/publications/influence-of-the-heel-to-toe-drop-of-standard-cushioned-running-s/ | American Journal of Sports Medicine, 2016"
+reference: "Running shoes for preventing lower limb running injuries in adults | https://www.cochrane.org/evidence/CD013368_running-shoes-preventing-lower-limb-running-injuries-adults | Cochrane (2022)"
+reference: "Influence of the heel-to-toe drop of standard cushioned running shoes on injury risk in leisure-time runners | https://researchportal.lih.lu/en/publications/influence-of-the-heel-to-toe-drop-of-standard-cushioned-running-s/ | American Journal of Sports Medicine (2016)"
+reference: "Foot pronation is not associated with increased injury risk in novice runners wearing a neutral shoe: a 1-year prospective cohort study | https://pubmed.ncbi.nlm.nih.gov/23766439/ | British Journal of Sports Medicine (2014)"
+reference: "Running shoes and running injuries: mythbusting and a proposal for two new paradigms: 'preferred movement path' and 'comfort filter' | https://pubmed.ncbi.nlm.nih.gov/26221015/ | British Journal of Sports Medicine (2015)"
+reference: "Pain in the bottom of the foot | https://www.nhs.uk/conditions/foot-pain/pain-in-the-bottom-of-the-foot/ | NHS"
 ---
 Shoe descriptions are full of numbers and categories: neutral, stability, 8 mm drop, 35 mm stack. They sound precise and scientific, and they can make choosing a shoe feel like a test you might fail. This article explains what the terms mean, what the research says about them, and why the shoe that feels comfortable is usually a sound choice.
 
@@ -14,15 +17,15 @@ Shoe descriptions are full of numbers and categories: neutral, stability, 8 mm d
 
 **Stability shoes** add something meant to limit how much the foot rolls inwards after landing, a movement called pronation. Older designs used a firmer block of foam on the inner side of the midsole. Many newer ones use guide rails, wider bases, or raised sides instead. **Motion control shoes** are a stiffer, heavier version of the same idea, and are less common now.
 
-Some pronation is normal. It is part of how your foot absorbs the landing. For years, shops sorted runners by arch height or by filming how much their foot rolled in, and recommended stability or motion control shoes to "overpronators". It was a tidy theory, but it has not held up well when tested.
+Some pronation is normal. For years, shops sorted runners by arch height or by filming how much their foot rolled in, and recommended stability or motion control shoes to "overpronators". It was a tidy theory, but it has not held up well when tested.
 
 ## What the evidence says about shoes and injury
 
-A Cochrane review published in 2022 brought together 12 trials of running shoes and injury, involving more than 11,000 people, mostly recreational runners plus some military recruits. In plain terms, it found:
+A Cochrane review published in 2022 brought together 12 trials of running shoes and injury, involving more than 11,000 people. Nine of the trials were in recreational runners and three in military recruits. In plain terms, it found:
 
 - **Choosing shoes based on foot posture** probably makes little or no difference to injuries. This was the strongest finding, but the trials behind it were in military recruits, so it may not transfer exactly to club runners.
 - **Motion control or stability shoes compared with neutral shoes**: it is unclear whether they reduce injuries. The evidence was very low certainty.
-- **Soft compared with hard midsoles** probably make little or no difference to injuries, from low-certainty evidence.
+- **Soft compared with hard midsoles** may make little or no difference to injuries, from low-certainty evidence.
 - **Neutral cushioned shoes compared with minimalist shoes** may make little or no difference to injuries.
 
 The honest summary is that there is no good evidence that any one type of shoe prevents running injuries. That is partly because the studies are hard to do: runners know which shoe they are wearing, and injuries are defined in different ways. "No good evidence" is not the same as "proven not to matter". It means nobody can tell you with confidence that a particular category will keep you injury-free.

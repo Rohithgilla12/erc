@@ -3,6 +3,9 @@ title: Why a human coach
 slug: why-a-human-coach
 excerpt: What a coach notices that a generic or generated plan cannot, and how the weekly check-in and review work between ERC runners and their coaches.
 topics: coaching-at-erc
+reference: "How much is too much? (Part 2) International Olympic Committee consensus statement on load in sport and risk of illness | https://pubmed.ncbi.nlm.nih.gov/27535991/ | British Journal of Sports Medicine (2016)"
+reference: "PAR-Q+: The Physical Activity Readiness Questionnaire for Everyone | https://eparmedx.com/wp-content/uploads/2025/01/PARQPlus2025Fillable.pdf | PAR-Q+ Collaboration (2025)"
+reference: "Warning Signs of a Heart Attack | https://www.heart.org/en/health-topics/heart-attack/warning-signs-of-a-heart-attack | American Heart Association"
 ---
 You can find a free training plan for almost any race in a few seconds. You can ask an app or a chatbot to write one for you, with your goal time and the number of days you can run. Many of those plans are perfectly sensible on paper. So why does ERC put human coaches at the centre of the club?
 
