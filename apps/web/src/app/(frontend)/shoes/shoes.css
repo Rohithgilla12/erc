@@ -15,6 +15,11 @@
   margin: 0;
 }
 
+.shoe-filter-groups {
+  display: grid;
+  gap: var(--space-3);
+}
+
 .shoe-filters {
   display: flex;
   flex-wrap: wrap;
@@ -86,6 +91,30 @@
   overflow: hidden;
 }
 
+.shoe-summary {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.shoe-best-for,
+.shoe-specs {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 40rem;
+}
+
+.shoe-best-for h2,
+.shoe-specs h2 {
+  margin: 0;
+  font-size: var(--text-lg);
+}
+
+.shoe-best-for p {
+  margin: 0;
+}
+
 .shoe-image {
   width: 100%;
   max-width: 32rem;
@@ -105,6 +134,8 @@
 
 .shoe-facts dd {
   margin: 0;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
 }
 
 .shoe-about {

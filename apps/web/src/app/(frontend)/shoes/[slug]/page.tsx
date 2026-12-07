@@ -1,6 +1,7 @@
-import { SHOE_CATEGORIES } from '@erc/domain'
+import { SHOE_CATEGORIES, shoeSpecRows } from '@erc/domain'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { Fragment } from 'react'
 
 import { getShoe } from '@/content/reviews'
 
@@ -26,6 +27,8 @@ export default async function ShoePage({ params }: Props) {
   const shoe = await shoeOf(params)
   const path = `/shoes/${shoe.slug}`
   const category = SHOE_CATEGORIES.find(({ key }) => key === shoe.category)
+  // A shoe whose model name is its only version would repeat its heading.
+  const specRows = shoeSpecRows({ ...shoe.specs, currentVersion: shoe.specs.currentVersion === shoe.model ? null : shoe.specs.currentVersion })
 
   return (
     <article className="page shoe-detail">
@@ -49,13 +52,28 @@ export default async function ShoePage({ params }: Props) {
         {shoe.rating.count > 0 ? <RatingLine rating={shoe.rating} /> : null}
       </header>
       {shoe.image ? <img src={shoe.image.url} alt={shoe.image.alt} className="shoe-image" /> : null}
-      <dl className="shoe-facts">
-        <dt>Category</dt>
-        <dd>
-          <a href={`/shoes?category=${shoe.category}`}>{category?.label ?? shoe.category}</a>
-        </dd>
-      </dl>
       <p className="shoe-about">{shoe.description}</p>
+      {shoe.bestFor ? (
+        <section className="shoe-best-for" aria-labelledby="shoe-best-for">
+          <h2 id="shoe-best-for">Best for</h2>
+          <p>{shoe.bestFor}</p>
+        </section>
+      ) : null}
+      <section className="shoe-specs" aria-labelledby="shoe-specs">
+        <h2 id="shoe-specs">Specs</h2>
+        <dl className="shoe-facts">
+          <dt>Category</dt>
+          <dd>
+            <a href={`/shoes?category=${shoe.category}`}>{category?.label ?? shoe.category}</a>
+          </dd>
+          {specRows.map((row) => (
+            <Fragment key={row.label}>
+              <dt>{row.label}</dt>
+              <dd>{row.value}</dd>
+            </Fragment>
+          ))}
+        </dl>
+      </section>
       <ReviewsSection subject={{ kind: 'shoes', id: shoe.id }} path={path} noun="shoe" />
     </article>
   )
