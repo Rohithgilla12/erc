@@ -1,6 +1,6 @@
 /**
  * The Learn articles written for Indian club runners, read from `articles/*.md`. Each file has a small front matter
- * (title, slug, excerpt, topic slugs) and a body in the subset of Markdown the editor needs: `##` and `###` headings,
+ * (title, slug, excerpt, topic slugs, and any number of `reference: "Title | https://url | Publisher"` lines) and a body in the subset of Markdown the editor needs: `##` and `###` headings,
  * paragraphs, `-` lists, and `**bold**`. Anything else is refused, so a stray table or link cannot vanish silently.
  */
 import { readdirSync, readFileSync } from 'node:fs'
@@ -27,10 +27,22 @@ export const ARTICLE_TOPICS: readonly ArticleTopic[] = [
     order: 2,
   },
   {
+    slug: 'heart-rate-zone-2-and-maf',
+    title: 'Heart rate, Zone 2 and MAF',
+    description: 'What heart rate can and cannot tell you about effort, and how to keep easy running easy.',
+    order: 3,
+  },
+  {
     slug: 'marathon-and-ultra-preparation',
     title: 'Marathon and ultra preparation',
     description: 'Long runs, tapering, fuelling, and race week for the half marathon and beyond.',
     order: 4,
+  },
+  {
+    slug: 'strength-mobility-and-recovery',
+    title: 'Strength, mobility and recovery',
+    description: 'Strength work, rest, sleep, and dealing with niggles, so you can keep running for years.',
+    order: 5,
   },
   {
     slug: 'nutrition-hydration-and-running-in-hot-weather',
@@ -58,7 +70,16 @@ export const ARTICLE_TOPICS: readonly ArticleTopic[] = [
   },
 ]
 
-export type Article = { title: string; slug: string; excerpt: string; topics: readonly string[]; body: Body }
+export type Reference = { title: string; url: string; publisher?: string }
+
+export type Article = {
+  title: string
+  slug: string
+  excerpt: string
+  topics: readonly string[]
+  references: readonly Reference[]
+  body: Body
+}
 
 const block = { version: 1, direction: 'ltr' as const, format: '' as const, indent: 0 }
 const BOLD = 1
@@ -98,11 +119,19 @@ function parseBody(markdown: string, file: string): Body {
 
 const unquote = (value: string) => value.replace(/^"(.*)"$/, '$1')
 
+function parseReference(value: string, file: string): Reference {
+  const [title, url, publisher, ...rest] = unquote(value.trim()).split(' | ').map((part) => part.trim())
+  if (!title || !url?.startsWith('https://') || rest.length) throw new Error(`${file}: a reference is "Title | https://url | Publisher"`)
+  return publisher ? { title, url, publisher } : { title, url }
+}
+
 function parseArticle(text: string, file: string): Article {
   const match = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(text)
   if (!match) throw new Error(`${file}: missing front matter`)
+  const lines = match[1]!.split('\n')
+  const references = lines.filter((line) => line.startsWith('reference:')).map((line) => parseReference(line.slice(10), file))
   const meta = new Map(
-    match[1]!.split('\n').map((line) => {
+    lines.filter((line) => !line.startsWith('reference:')).map((line) => {
       const colon = line.indexOf(':')
       return [line.slice(0, colon).trim(), unquote(line.slice(colon + 1).trim())] as const
     }),
@@ -118,7 +147,7 @@ function parseArticle(text: string, file: string): Article {
   for (const slug of topics) {
     if (!ARTICLE_TOPICS.some((topic) => topic.slug === slug)) throw new Error(`${file}: unknown topic ${slug}`)
   }
-  return { title: field('title'), slug: field('slug'), excerpt, topics, body: parseBody(match[2]!, file) }
+  return { title: field('title'), slug: field('slug'), excerpt, topics, references, body: parseBody(match[2]!, file) }
 }
 
 const directory = join(import.meta.dirname, 'articles')
