@@ -54,7 +54,9 @@ pnpm --filter @erc/web payload run src/scripts/check-coaching.ts     # coaching 
 pnpm --filter @erc/web payload run src/scripts/check-intake.ts       # intake consent, sharing with an active coach only, clearing, and deletion with the member
 pnpm --filter @erc/web payload run src/scripts/seed-shoes.ts          # ten widely sold running shoes, upserted by slug
 pnpm --filter @erc/web payload run src/scripts/publish-shoes.ts       # 32 shoes sold in India with sourced specs; creates missing ones and fills only empty spec fields on existing ones; safe in production
-pnpm --filter @erc/web payload run src/scripts/publish-news.ts        # 15 checked running news items; creates and publishes missing ones, never touches existing ones; safe in production
+pnpm --filter @erc/web payload run src/scripts/publish-news.ts        # 29 checked news items; creates and publishes missing ones and only fills an empty category on existing ones; safe in production
+pnpm --filter @erc/web payload run src/scripts/ingest-news.ts         # files new items from the feeds in src/content/news-feeds.ts as drafts for staff; never publishes; the same as POST /api/v1/news/ingest
+pnpm --filter @erc/web payload run src/scripts/check-news-social.ts   # news likes, moderated comments, the fresh-news window, and feed ingest against a local feed
 ERC_CHECK_URL=<site> pnpm --filter @erc/web payload run src/scripts/check-reviews.ts   # shoe and race reviews, race questions, coach answers, limits, privacy
 pnpm --filter @erc/web payload run src/scripts/check-strava.ts       # Strava OAuth, token encryption, 10-cap waitlist, sync, run metrics, job queue drain, webhooks, coach view, disconnect, and privacy isolation
 pnpm --filter @erc/web payload run src/scripts/check-google.ts       # Continue with Google: start, callback refusals, account linking, races; Google's token endpoint is stubbed

@@ -1,5 +1,6 @@
 import config from '@payload-config'
-import { parseLocalDate, type HttpsUrl, type Id, type Instant, type ListPage, type LocalDate, type Slug } from '@erc/domain'
+import { freshNewsSince, parseLocalDate, parseNewsCategory, type HttpsUrl, type Id, type Instant, type ListPage, type LocalDate, type NewsCategory, type Slug } from '@erc/domain'
+import { sql } from '@payloadcms/db-postgres/drizzle'
 import { unstable_cache } from 'next/cache'
 import { getPayload, type Payload } from 'payload'
 import { cache } from 'react'
@@ -22,6 +23,8 @@ export type NewsItem = {
   sourceUrl: HttpsUrl
   sourceName: string
   publishedOn: LocalDate
+  /** Null for an item staff have not filed under a category yet; it shows under All only. */
+  category: NewsCategory | null
   race: { slug: Slug; name: string } | null
   updatedAt: Instant
 }
@@ -60,6 +63,7 @@ export const parseNewsDoc = (doc: NewsDoc) =>
         sourceUrl: httpsUrl(doc.sourceUrl, 'sourceUrl'),
         sourceName: nonEmpty(doc.sourceName, 'sourceName'),
         publishedOn: publishedOn.ok ? publishedOn.value : fail('publishedOn'),
+        category: doc.category ? (parseNewsCategory(doc.category) ?? fail('category')) : null,
         race: raceOf(doc.relatedRace),
         updatedAt: doc.updatedAt as Instant,
       }
@@ -75,19 +79,49 @@ const parseAll = (docs: readonly NewsDoc[], logger: Logger) =>
   })
 
 /** Uncached; pages call `findNews`. Exported for scripts that run outside Next.js. */
-export async function queryNews(payload: Payload, page: number, limit = NEWS_PER_PAGE): Promise<ListPage<NewsItem>> {
-  const result = await payload.find({ collection: 'news', ...anonymous, sort: ['-publishedOn', '-id'], limit, page })
+export async function queryNews(payload: Payload, page: number, limit = NEWS_PER_PAGE, category: NewsCategory | null = null): Promise<ListPage<NewsItem>> {
+  const result = await payload.find({
+    collection: 'news',
+    ...anonymous,
+    sort: ['-publishedOn', '-id'],
+    limit,
+    page,
+    ...(category ? { where: { category: { equals: category } } } : {}),
+  })
   return { items: parseAll(result.docs, payload.logger), total: result.totalDocs, page, totalPages: Math.max(1, result.totalPages) }
 }
 
-const readNewsPage = cachedRead('news:list', queryNews)
+const readNewsPage = cachedRead('news:list', (payload, page: number, category: NewsCategory | null) => queryNews(payload, page, NEWS_PER_PAGE, category))
 
-/** Published news, newest first. A page past the end gives the last page; page 1 is read first so it never becomes a key. */
-export const findNews = cache(async (page: number): Promise<ListPage<NewsItem>> => {
-  const first = await readNewsPage(1)
+/**
+ * Published news, newest first, in one category when asked. A page past the end gives the last page; page 1 is read
+ * first so it never becomes a key.
+ */
+export const findNews = cache(async (page: number, category: NewsCategory | null = null): Promise<ListPage<NewsItem>> => {
+  const first = await readNewsPage(1, category)
   const last = Math.min(page, first.totalPages)
-  return last === 1 ? first : readNewsPage(last)
+  return last === 1 ? first : readNewsPage(last, category)
 })
+
+export const FRESH_NEWS_MAX = 5
+
+/** Uncached; the home page calls `findFreshNews`. Published items dated from `since` to `today`, newest first. */
+export async function queryFreshNews(payload: Payload, since: LocalDate, today: LocalDate): Promise<NewsItem[]> {
+  const { docs } = await payload.find({
+    collection: 'news',
+    ...anonymous,
+    where: { and: [{ publishedOn: { greater_than_equal: since } }, { publishedOn: { less_than_equal: today } }] },
+    sort: ['-publishedOn', '-id'],
+    limit: FRESH_NEWS_MAX,
+    pagination: false,
+  })
+  return parseAll(docs, payload.logger)
+}
+
+const readFreshNews = cachedRead('news:fresh', queryFreshNews)
+
+/** News for the home strip: dated today or yesterday in IST. The day is part of the key, so midnight moves the window. */
+export const findFreshNews = cache((today: LocalDate) => readFreshNews(freshNewsSince(today), today))
 
 const readSlugs = cachedRead('news:slugs', async (payload): Promise<string[]> => {
   const { docs } = await payload.find({ collection: 'news', ...anonymous, depth: 0, pagination: false, select: { slug: true } })
@@ -104,3 +138,39 @@ const readItem = cachedRead('news:get', newsBySlug)
 
 /** A published item by slug. Unknown slugs are answered from the cached slug list, so a made-up URL adds no cache entry. */
 export const getNewsItem = cache(async (slug: string): Promise<NewsItem | null> => ((await readSlugs()).includes(slug) ? readItem(slug) : null))
+
+/** Uncached and per request: a like shows at once, and a count is one indexed lookup. */
+export const newsLikeCount = cache(async (news: Id<'news'>): Promise<number> => {
+  const payload = await getPayload({ config })
+  const { rows } = await payload.db.drizzle.execute(sql`SELECT count(*)::int AS n FROM news_likes WHERE news_id = ${news}`)
+  return (rows[0] as { n: number } | undefined)?.n ?? 0
+})
+
+/** Who wrote a comment as the public sees them: their approved athlete name while their profile is public, else "ERC member". */
+export type NewsCommentAuthor = { name: string; path: string | null }
+
+export type PublicNewsComment = { id: number; author: NewsCommentAuthor; text: string; at: Instant }
+
+type CommentRow = { id: number; text: string; created_at: Date | string; author_name: string | null; author_slug: string | null }
+
+/** Uncached; pages call `getNewsComments`. Approved comments on one item, oldest first, so a conversation reads in order. */
+export async function queryNewsComments(payload: Payload, news: Id<'news'>): Promise<PublicNewsComment[]> {
+  const { rows } = await payload.db.drizzle.execute(sql`
+    SELECT c.id, c.text, c.created_at, a.name AS author_name, a.slug AS author_slug
+    FROM news_comments c
+    LEFT JOIN athletes a ON a.member_id = c.member_id AND a.moderation_state = 'approved' AND a.visibility_profile = 'public'
+    WHERE c.news_id = ${news} AND c.moderation_state = 'approved'
+    ORDER BY c.created_at, c.id`)
+  return (rows as CommentRow[]).map((row) => ({
+    id: row.id,
+    author: row.author_name && row.author_slug ? { name: row.author_name, path: `/athletes/${row.author_slug}` } : { name: 'ERC member', path: null },
+    text: row.text,
+    at: new Date(row.created_at).toISOString() as Instant,
+  }))
+}
+
+/** Tagged with athletes too, so an athlete who hides their profile stops being named under their comments. */
+export const getNewsComments = unstable_cache(async (news: Id<'news'>) => queryNewsComments(await getPayload({ config }), news), ['news:comments'], {
+  tags: [collectionTag('newsComments'), collectionTag('athletes')],
+  revalidate: 3600,
+})

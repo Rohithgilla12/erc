@@ -6,6 +6,7 @@
     "sourceUrl": "https://telanganatoday.com/harmanjot-singh-kiran-matre-lead-42-member-indian-field-for-delhi-half-marathon",
     "sourceName": "Telangana Today",
     "publishedOn": "2026-10-08",
+    "category": "running",
     "relatedRaceSlug": null
   },
   {
@@ -15,6 +16,7 @@
     "sourceUrl": "https://chicago.suntimes.com/chicago-marathon/2026/10/11/amos-kipruto-finally-wins-mens-chicago-marathon-joining-three-familiar-gold-medalists-as-2026-champions",
     "sourceName": "Chicago Sun-Times",
     "publishedOn": "2026-10-11",
+    "category": "running",
     "relatedRaceSlug": null
   },
   {
@@ -24,6 +26,7 @@
     "sourceUrl": "https://newsonair.gov.in/kenyas-charles-matata-breaks-course-record-to-win-mens-elite-race-at-vedanta-delhi-half-marathon/",
     "sourceName": "All India Radio News",
     "publishedOn": "2026-10-18",
+    "category": "running",
     "relatedRaceSlug": null
   },
   {
@@ -33,6 +36,7 @@
     "sourceUrl": "https://www.runblogrun.com/2026/10/scott-simmons-working-with-indian-distance-runners-update-22-athletics-in-india-by-rupinder-singh.html",
     "sourceName": "RunBlogRun",
     "publishedOn": "2026-10-19",
+    "category": "running",
     "relatedRaceSlug": null
   },
   {
@@ -42,6 +46,7 @@
     "sourceUrl": "https://athleticsillustrated.com/ethiopians-dinki-yimer-win-frankfurt-marathon-germanys-dorfel-runs-22046-in-debut/",
     "sourceName": "Athletics Illustrated",
     "publishedOn": "2026-10-26",
+    "category": "running",
     "relatedRaceSlug": null
   },
   {
@@ -51,6 +56,17 @@
     "sourceUrl": "https://athleticsillustrated.com/swede-andreas-almgren-and-kenyan-sheila-chepkirui-win-new-york-city-marathon/",
     "sourceName": "Athletics Illustrated",
     "publishedOn": "2026-11-01",
+    "category": "running",
+    "relatedRaceSlug": null
+  },
+  {
+    "headline": "AFI postpones the National Inter-District Junior Athletics Meet in Hyderabad",
+    "slug": "afi-postpones-nidjam-2026",
+    "summary": "The 20th NIDJAM was due at Woxsen University, Hyderabad, from 14 to 16 November. AFI's Circular No. 95 cites unavoidable circumstances, says new dates will follow, and promises compensation under its guidelines.",
+    "sourceUrl": "https://indianathletics.in/wp-content/uploads/2026/11/Circular-No.-95_Postponement-of-20th-National-Inter-District-Junior-Athletics-Meet-2026.pdf",
+    "sourceName": "Athletics Federation of India",
+    "publishedOn": "2026-11-05",
+    "category": "official",
     "relatedRaceSlug": null
   },
   {
@@ -60,6 +76,7 @@
     "sourceUrl": "https://www.mykhel.com/more-sports/sawan-barwal-eyes-world-championships-qualification-after-asian-games-silver-458483.html",
     "sourceName": "MyKhel",
     "publishedOn": "2026-11-09",
+    "category": "running",
     "relatedRaceSlug": null
   },
   {
@@ -69,6 +86,7 @@
     "sourceUrl": "https://businessnewsweek.in/news/sumadhura-bharat-midnight-marathon-bengaluru-2026-unveils-its-theme-run-for-swasth-bharat/",
     "sourceName": "Business News Week",
     "publishedOn": "2026-11-12",
+    "category": "running",
     "relatedRaceSlug": "bharat-midnight-marathon-bengaluru-2026"
   },
   {
@@ -78,6 +96,17 @@
     "sourceUrl": "https://telanganatoday.com/amar-singh-devanda-scripts-history-with-155-6-km-run-at-hyderabad-stadium-run",
     "sourceName": "Telangana Today",
     "publishedOn": "2026-11-16",
+    "category": "running",
+    "relatedRaceSlug": null
+  },
+  {
+    "headline": "Dr Parveer Singh becomes chief national athletics coach, with Raj Mohan leading the juniors",
+    "slug": "parveer-singh-chief-national-athletics-coach",
+    "summary": "AFI named the Dronacharya Award-winning throws coach to succeed Radhakrishnan Nair, who held the post from 2020. Sprint coach Raj Mohan, in charge of the national 400m squad since 2017, will oversee junior development.",
+    "sourceUrl": "https://indianathletics.in/afi-appoints-parveer-singh-chief-national-coach-raj-mohan-junior/",
+    "sourceName": "Athletics Federation of India",
+    "publishedOn": "2026-11-16",
+    "category": "official",
     "relatedRaceSlug": null
   },
   {
@@ -87,6 +116,37 @@
     "sourceUrl": "https://www.mykhel.com/more-sports/kolkata-green-marathon-season-7-attracts-5-470-runners-anupam-mahata-shampa-gain-win-half-marathon-459347.html",
     "sourceName": "MyKhel",
     "publishedOn": "2026-11-18",
+    "category": "running",
+    "relatedRaceSlug": null
+  },
+  {
+    "headline": "National Cross-Country Championships set for 24 January 2027",
+    "slug": "national-cross-country-championships-2027-date",
+    "summary": "AFI's Circular No. 96 fixes the date of the 61st edition, with 10 km races for senior men and women and shorter races for under-20, under-18, and under-16 athletes. The venue and entry details will follow in a later circular.",
+    "sourceUrl": "https://indianathletics.in/wp-content/uploads/2026/11/Circular-No.-96.pdf",
+    "sourceName": "Athletics Federation of India",
+    "publishedOn": "2026-11-19",
+    "category": "official",
+    "relatedRaceSlug": null
+  },
+  {
+    "headline": "More than 22,500 runners take part in the Navy Half Marathon in Mumbai",
+    "slug": "navy-half-marathon-mumbai-2026",
+    "summary": "The ninth Western Naval Command race started from Cross Maidan, with 21 km, 10 km, and 5 km events and 59 runners from 20 countries. The Chief of the Naval Staff, Admiral Krishna Swaminathan, ran the half marathon.",
+    "sourceUrl": "https://newsonair.gov.in/over-22500-runners-participate-in-ninth-indian-oil-wnc-navy-half-marathon-2026-in-mumbai/",
+    "sourceName": "All India Radio News",
+    "publishedOn": "2026-11-22",
+    "category": "running",
+    "relatedRaceSlug": null
+  },
+  {
+    "headline": "COROS Vertix 4 adds a flashlight and a brighter AMOLED screen for US$799",
+    "slug": "coros-vertix-4-launch",
+    "summary": "Orders opened on 27 November for the adventure watch, which has a 49 mm case and a claimed 48 hours of multiband GPS with the screen always on. DC Rainmaker's review says free satellite map downloads are due in early 2027.",
+    "sourceUrl": "https://www.dcrainmaker.com/2026/11/coros-vertix-4-in-depth-review-flashlight-satellite.html",
+    "sourceName": "DC Rainmaker",
+    "publishedOn": "2026-11-24",
+    "category": "gear",
     "relatedRaceSlug": null
   },
   {
@@ -96,7 +156,28 @@
     "sourceUrl": "https://www.mykhel.com/more-sports/tata-steel-world-25k-kolkata-2026-isaia-lasoi-defending-champion-degitu-azimeraw-lead-star-studded-460235.html",
     "sourceName": "MyKhel",
     "publishedOn": "2026-11-27",
+    "category": "running",
     "relatedRaceSlug": "tata-steel-world-25k-kolkata-2026"
+  },
+  {
+    "headline": "India top the medal table at the first BIMSTEC Under-23 athletics meet in Bhubaneswar",
+    "slug": "india-win-bimstec-under-23-athletics-meet",
+    "summary": "India won 47 medals, 22 of them gold, at Kalinga Stadium from 25 to 27 November, ahead of Sri Lanka with 38. Odisha Chief Minister Mohan Charan Majhi closed the six-nation meet.",
+    "sourceUrl": "https://indianathletics.in/bimstec-u23-final-day-india-champions-closing-ceremony/",
+    "sourceName": "Athletics Federation of India",
+    "publishedOn": "2026-11-28",
+    "category": "running",
+    "relatedRaceSlug": null
+  },
+  {
+    "headline": "Sundays on Cycle reaches its 100th edition with a main ride in Pimpri-Chinchwad",
+    "slug": "sundays-on-cycle-100th-edition",
+    "summary": "Sports Minister Mansukh Mandaviya was due to lead about 50,000 riders in Pune on 29 November, with Olympians joining rides at 100 locations under the theme 'India Ready for Olympics'. The weekly Fit India ride began in December 2024.",
+    "sourceUrl": "https://newsonair.gov.in/100th-edition-of-the-nationwide-fit-india-sundays-on-cycle-campaign-will-be-organised-tomorrow/",
+    "sourceName": "All India Radio News",
+    "publishedOn": "2026-11-28",
+    "category": "cycling",
+    "relatedRaceSlug": null
   },
   {
     "headline": "Tirtha Kumar Pun sets a course record at the 10th Adani Ahmedabad Marathon",
@@ -105,6 +186,7 @@
     "sourceUrl": "https://theprint.in/sport/tirtha-kumar-wins-adani-ahmedabad-marathon-mens-race-with-course-record/3112378/",
     "sourceName": "ThePrint (PTI)",
     "publishedOn": "2026-11-29",
+    "category": "running",
     "relatedRaceSlug": null
   },
   {
@@ -114,7 +196,38 @@
     "sourceUrl": "https://www.uniindia.com/west-india/sports-pune-marathon/265831",
     "sourceName": "UNI",
     "publishedOn": "2026-12-03",
+    "category": "running",
     "relatedRaceSlug": "pune-international-marathon-2026"
+  },
+  {
+    "headline": "Nike Cycling becomes kit partner to Uno-X Mobility's men's and women's teams for 2027",
+    "slug": "nike-cycling-uno-x-mobility-2027",
+    "summary": "The Norwegian WorldTour team keeps its yellow and red colours, now with the swoosh, and riders will also wear Nike clothing and shoes off the bike. Uno-X is the second team in Nike's cycling push after Visma-Lease a Bike.",
+    "sourceUrl": "https://www.cyclingnews.com/pro-cycling/teams-riders/nike-cycling-joins-up-with-another-worldtour-team-for-2027-as-uno-x-mobility-reveal-new-partnership-and-race-kits/",
+    "sourceName": "Cyclingnews",
+    "publishedOn": "2026-12-03",
+    "category": "cycling",
+    "relatedRaceSlug": null
+  },
+  {
+    "headline": "Telangana prepares to host the Khelo India Youth Games from 11 to 22 December",
+    "slug": "telangana-hosts-khelo-india-youth-games-2026",
+    "summary": "At a review meeting in Hyderabad, Sports Minister Vakiti Srihari said the state wants the eighth edition to set a national benchmark. Transport is being planned so students from government schools and colleges can watch in person.",
+    "sourceUrl": "https://telanganatoday.com/telangana-aims-to-set-national-benchmark-with-khelo-india-youth-games-2026",
+    "sourceName": "Telangana Today",
+    "publishedOn": "2026-12-04",
+    "category": "official",
+    "relatedRaceSlug": null
+  },
+  {
+    "headline": "Raksha Khadse opens the relocated SAI training centre in Dimapur",
+    "slug": "sai-training-centre-dimapur-inaugurated",
+    "summary": "The Minister of State for Sports opened the centre at the Multi-Disciplinary Sports Complex and laid the foundation stone for a 100-bed athlete hostel. Athletics, wrestling, and archery are planned alongside football, boxing, and sepak takraw.",
+    "sourceUrl": "https://telanganatoday.com/nagalands-dimapur-sai-centre-gets-new-athlete-support-and-residential-facility",
+    "sourceName": "Telangana Today",
+    "publishedOn": "2026-12-05",
+    "category": "official",
+    "relatedRaceSlug": null
   },
   {
     "headline": "Agnes Ngetich wins on her marathon debut in Valencia; Tesfaye Deriba takes the men's race",
@@ -123,6 +236,27 @@
     "sourceUrl": "https://marathonhandbook.com/live/2026-valencia-marathon/",
     "sourceName": "Marathon Handbook",
     "publishedOn": "2026-12-06",
+    "category": "running",
+    "relatedRaceSlug": null
+  },
+  {
+    "headline": "Sports Ministry calls Khelo India academies to a national conclave in New Delhi on 8 December",
+    "slug": "khelo-india-academies-conclave-december-8",
+    "summary": "Mansukh Mandaviya will chair the meeting of more than 200 stakeholders, from academies and coaches to federations, state sports departments, and corporate partners. Sessions cover strength and conditioning, physiology, nutrition, and injury prevention.",
+    "sourceUrl": "https://newsonair.gov.in/khelo-india-national-conclave-for-sports-academies-to-be-held-in-new-delhi-on-dec-8/",
+    "sourceName": "All India Radio News",
+    "publishedOn": "2026-12-06",
+    "category": "official",
+    "relatedRaceSlug": null
+  },
+  {
+    "headline": "AllTrails ends free route downloads, closing a common way onto Garmin watches",
+    "slug": "alltrails-ends-free-gpx-downloads",
+    "summary": "Since early November, exporting a verified AllTrails route as GPX or any other file needs a Plus or Peak subscription. Routes you draw yourself and your own activities still export for free, and Garmin Connect's course creator remains an option.",
+    "sourceUrl": "https://the5krunner.com/2026/12/06/quick-read-alltrails-gpx-paywall/",
+    "sourceName": "the5krunner",
+    "publishedOn": "2026-12-06",
+    "category": "gear",
     "relatedRaceSlug": null
   },
   {
@@ -132,6 +266,27 @@
     "sourceUrl": "https://kashmirobserver.net/2026/12/07/jammu-girls-make-first-ever-entry-in-loc-marathon/",
     "sourceName": "Kashmir Observer (PTI)",
     "publishedOn": "2026-12-07",
+    "category": "running",
+    "relatedRaceSlug": null
+  },
+  {
+    "headline": "Amar Singh Devanda sets an Asian 24-hour record of 290.8 km in Taipei",
+    "slug": "amar-singh-devanda-asian-24-hour-record-taipei",
+    "summary": "Devanda won the Soochow University International Ultramarathon with 290.819 km, beating the course record of 285.366 km and finishing more than 34 km ahead of Japan's Hidekazu Tanaka. He earned a €1,000 bonus for the Asian record.",
+    "sourceUrl": "https://theprint.in/sport/indian-runner-devanda-wins-24-hour-ultramarathon-in-taipei-with-asian-record/3119872/",
+    "sourceName": "ThePrint",
+    "publishedOn": "2026-12-07",
+    "category": "running",
+    "relatedRaceSlug": null
+  },
+  {
+    "headline": "Decathlon CMA CGM launches a women's team for 2027 with 13 riders",
+    "slug": "decathlon-cma-cgm-womens-team-2027",
+    "summary": "The new Women's ProTeam includes Julie Bego, the 2023 junior world champion, and 2024 Tour de Pologne winner Laura Molenaar, and nine of its riders are 22 or younger. Romain Bardet joins as sports manager.",
+    "sourceUrl": "https://www.cyclingnews.com/pro-cycling/womens-cycling/decathlon-cma-cgm-launch-womens-team-for-2027-with-13-riders-on-board/",
+    "sourceName": "Cyclingnews",
+    "publishedOn": "2026-12-07",
+    "category": "cycling",
     "relatedRaceSlug": null
   }
 ]

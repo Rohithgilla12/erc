@@ -1,3 +1,4 @@
+import { ANALYTICS_EVENTS, withUtm } from '@erc/domain'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import React from 'react'
@@ -5,6 +6,7 @@ import React from 'react'
 import { getNewsItem, newsPath } from '@/content/news'
 
 import { breadcrumbList, JsonLd } from '../../structured-data'
+import { NewsActions, NewsComments } from '../_components/news-feedback'
 import { NewsMeta } from '../_components/news-list'
 
 type Props = { params: Promise<{ slug: string }> }
@@ -45,12 +47,21 @@ export default async function NewsItemPage({ params }: Props) {
       <div className="news-body">
         <p>{item.summary}</p>
         <p className="news-source">
-          <a className="button" href={item.sourceUrl} rel="noopener">
+          <a
+            className="button"
+            href={withUtm(item.sourceUrl, { medium: 'news-source', campaign: 'news', content: item.slug })}
+            rel="noopener"
+            data-umami-event={ANALYTICS_EVENTS.outbound}
+            data-umami-event-kind="news-source"
+            data-umami-event-news={item.slug}
+          >
             Read the full story at {item.sourceName}
           </a>
           {item.race ? <a href={`/races/${item.race.slug}`}>See {item.race.name} in the calendar</a> : null}
         </p>
+        <NewsActions item={item} />
       </div>
+      <NewsComments item={item} />
     </article>
   )
 }

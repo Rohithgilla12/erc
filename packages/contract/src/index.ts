@@ -22,6 +22,9 @@ import {
   parseActivityKey,
   parseAnswerQuestion,
   parseAskQuestion,
+  parseNewsComment,
+  parseNewsLike,
+  parseNewsRef,
   parseReviewRef,
   parseWriteReview,
   parseStoredRef,
@@ -365,6 +368,15 @@ export type MyQuestion = { id: Id<'questions'>; race: { id: number; name: string
 /** An approved question a coach may answer. `answeredByYou` is false for an answer from staff or another coach, which the coach cannot change. */
 export type CoachQuestion = { id: Id<'questions'>; race: { name: string; path: string }; text: string; answer: string | null; answeredByYou: boolean; askedAt: Instant }
 
+/** A like on a news item, with the public count after it. */
+export type NewsLikeView = { news: Id<'news'>; liked: boolean; count: number }
+
+/** A member's own comment on a news item as they see it: waiting, refused with the reason, or live. */
+export type MyNewsComment = { id: Id<'newsComments'>; news: { id: number; path: string }; text: string; moderation: ProfileModeration; submittedAt: Instant }
+
+/** What the signed-in member has done on one news item: their like and their own comments, newest first. */
+export type MyNewsActivity = { liked: boolean; comments: readonly MyNewsComment[] }
+
 const writeReviewInput = (raw: RawInput) => parseWriteReview(raw, todayIn(CLUB_TIME_ZONE))
 
 type ReviewFields = {
@@ -695,6 +707,9 @@ export const OPERATIONS = {
     fields: phantom<{ question: string | number; answer: string }>(),
     output: phantom<CoachQuestion>(),
   }),
+  likeNews: op({ method: 'POST', path: '/me/news/likes', access: 'member', parse: parseNewsLike, fields: phantom<{ news: string | number; liked: string | boolean }>(), output: phantom<OwnerOnly<NewsLikeView>>() }),
+  commentOnNews: op({ method: 'POST', path: '/me/news/comments', access: 'member', parse: parseNewsComment, fields: phantom<{ news: string | number; text: string }>(), output: phantom<OwnerOnly<MyNewsComment>>() }),
+  myNewsActivity: op({ method: 'GET', path: '/me/news', access: 'member', parse: parseNewsRef, fields: phantom<{ news: string | number }>(), output: phantom<OwnerOnly<MyNewsActivity>>() }),
 } as const
 
 export type Operations = typeof OPERATIONS

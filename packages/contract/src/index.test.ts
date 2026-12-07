@@ -67,6 +67,12 @@ describe('OPERATIONS', () => {
     expect(parsed).toEqual({ ok: true, value: { review: null, draft: { rating: 4, title: 'Fine', body: 'Fine.', subject: { kind: 'shoes', id: 2 }, kmRun: null } } })
   })
 
+  it('lets only signed-in members like and comment on news, and never lets them name the member or the moderation', () => {
+    expect([OPERATIONS.likeNews.access, OPERATIONS.commentOnNews.access, OPERATIONS.myNewsActivity.access]).toEqual(['member', 'member', 'member'])
+    expect(OPERATIONS.commentOnNews.parse({ news: '3', text: 'Well run.', member: 9, moderation: { state: 'approved' } })).toEqual({ ok: true, value: { news: 3, text: 'Well run.' } })
+    expect(OPERATIONS.likeNews.parse({ news: '3', liked: 'true', member: 9 })).toEqual({ ok: true, value: { news: 3, liked: true } })
+  })
+
   it('restricts Strava operations to member access tier', () => {
     expect(OPERATIONS.stravaStatus.access).toBe('member')
     expect(OPERATIONS.syncStrava.access).toBe('member')
