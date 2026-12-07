@@ -1,8 +1,8 @@
 /**
  * Upserts the real races in `fixtures/real-races.json` by slug and deletes the synthetic races from `seed-races.ts`:
  * `pnpm payload run src/scripts/seed-real-races.ts`. Each fixture race was checked against its `verifiedFrom` page on
- * `VERIFIED_ON`; re-check the page and bump that date rather than editing a race from memory. A re-run keeps each race's
- * status, and leaves alone a race staff verified after `VERIFIED_ON`.
+ * its `verifiedOn` date; re-check the page and bump that date rather than editing a race from memory. A re-run keeps
+ * each race's status, and leaves alone a race staff verified after its `verifiedOn`.
  */
 import { readFileSync } from 'node:fs'
 
@@ -31,12 +31,14 @@ type RealRace = {
   registrationUrl: string
   registrationClosesOn: LocalDate | null
   verifiedFrom: string
+  verifiedOn: LocalDate
+  /** The listing site that led to the race, if any. Only the organiser's own page is trusted for the facts. */
+  foundVia: string | null
   summary: string
 } & (
   { sourceKind: 'organiser'; sourceName: null } | { sourceKind: 'listing-site'; sourceName: string }
 )
 
-const VERIFIED_ON = '2026-11-27' as LocalDate
 /** `seed-races.ts` puts every synthetic race's official link on this domain. */
 const SYNTHETIC_DOMAIN = '.example.in'
 
@@ -64,7 +66,7 @@ const toData = (race: RealRace): Omit<RaceData, 'status'> => ({
     race.sourceKind === 'organiser'
       ? { kind: 'organiser', url: race.verifiedFrom }
       : { kind: 'listing-site', name: race.sourceName, url: race.verifiedFrom },
-  lastVerifiedOn: VERIFIED_ON,
+  lastVerifiedOn: race.verifiedOn,
   summary: race.summary,
   moderation: { state: 'submitted' },
 })
@@ -110,7 +112,7 @@ for (const race of fixture) {
     continue
   }
   // Staff re-checked this race after the fixture was verified, so what they saved is newer than the fixture.
-  if (existing.lastVerifiedOn > VERIFIED_ON) {
+  if (existing.lastVerifiedOn > race.verifiedOn) {
     newer++
     continue
   }
@@ -127,6 +129,6 @@ for (const race of fixture) {
   })
   updated++
 }
-console.log(`Created ${created} and updated ${updated} real races; left ${newer} that staff verified after ${VERIFIED_ON}`)
+console.log(`Created ${created} and updated ${updated} real races; left ${newer} that staff verified after the fixture`)
 await refreshRunningSite(payload, [collectionTag('races')])
 process.exit(0)

@@ -21,6 +21,8 @@
     "sourceKind": "organiser",
     "sourceName": null,
     "verifiedFrom": "https://bharatmidnightmarathon.run/bengaluru/",
+    "verifiedOn": "2026-11-27",
+    "foundVia": null,
     "summary": "The 19th edition of a night-time road race organised by Rotary Bangalore IT Corridor, starting and finishing at KTPO in Whitefield. The full marathon starts at 11 pm."
   },
   {
@@ -45,6 +47,8 @@
     "sourceKind": "organiser",
     "sourceName": null,
     "verifiedFrom": "https://konfhub.com/pim2026",
+    "verifiedOn": "2026-11-27",
+    "foundVia": null,
     "summary": "The 40th edition of Pune's long-running city marathon, organised by the Pune International Marathon Trust from Saras Baug. The 3.5 km category is a family run."
   },
   {
@@ -67,6 +71,8 @@
     "sourceKind": "organiser",
     "sourceName": null,
     "verifiedFrom": "https://registrations.indiarunning.com/dosti_thane_half_marathon_5th_edition_30911",
+    "verifiedOn": "2026-11-27",
+    "foundVia": null,
     "summary": "The fifth edition of a half marathon in Thane, starting from Dosti Westcounty in Balkum, with 10K and 5K categories alongside."
   },
   {
@@ -90,6 +96,8 @@
     "sourceKind": "organiser",
     "sourceName": null,
     "verifiedFrom": "https://www.wgrf.in/srtultra",
+    "verifiedOn": "2026-12-07",
+    "foundVia": null,
     "summary": "A Western Ghats trail ultra by the Western Ghats Running Foundation, linking the Sinhagad, Rajgad and Torna forts near Pune."
   },
   {
@@ -113,6 +121,8 @@
     "sourceKind": "organiser",
     "sourceName": null,
     "verifiedFrom": "https://bajajpunemarathon.com/",
+    "verifiedOn": "2026-11-27",
+    "foundVia": null,
     "summary": "The seventh edition of the race formerly run as the Bajaj Allianz Pune Half Marathon, now with a full marathon. The organiser has not yet named the start venue."
   },
   {
@@ -137,6 +147,8 @@
     "sourceKind": "organiser",
     "sourceName": null,
     "verifiedFrom": "https://www.skfgoarivermarathon.com/",
+    "verifiedOn": "2026-11-27",
+    "foundVia": null,
     "summary": "The 16th edition of an AIMS-certified road race starting at Chicalim near Vasco da Gama."
   },
   {
@@ -160,6 +172,8 @@
     "sourceKind": "organiser",
     "sourceName": null,
     "verifiedFrom": "https://vizagnavymarathon.run/",
+    "verifiedOn": "2026-11-27",
+    "foundVia": null,
     "summary": "The 11th edition of the Eastern Naval Command's Navy Day race, starting at RK Beach on the Visakhapatnam seafront."
   },
   {
@@ -182,7 +196,58 @@
     "sourceKind": "organiser",
     "sourceName": null,
     "verifiedFrom": "https://www.greenmarathon.in/race",
+    "verifiedOn": "2026-11-27",
+    "foundVia": null,
     "summary": "The Guwahati leg of season seven of the SBI Green Marathon series, from Sarusajai Sports Complex. The half marathon and 10K are AIMS certified."
+  },
+  {
+    "name": "Lokmat MahaMarathon Chhatrapati Sambhajinagar",
+    "slug": "lokmat-mahamarathon-chhatrapati-sambhajinagar-2026",
+    "discipline": "road",
+    "start": "2026-12-13",
+    "dayCount": 1,
+    "venue": "Divisional Sports Complex, Garkheda",
+    "city": "Chhatrapati Sambhajinagar",
+    "subdivision": "IN-MH",
+    "distances": [
+      { "metres": 21097, "terrain": "road" },
+      { "metres": 10000, "terrain": "road" },
+      { "metres": 5000, "terrain": "road" },
+      { "metres": 3000, "terrain": "road" }
+    ],
+    "officialUrl": "https://www.mahamarathon.com/csn.php",
+    "registrationUrl": "https://registration.eventforce.ai/event/49/lokmat-mahamarathon-season-10-csn",
+    "registrationClosesOn": null,
+    "sourceKind": "organiser",
+    "sourceName": null,
+    "verifiedFrom": "https://www.mahamarathon.com/",
+    "verifiedOn": "2026-12-07",
+    "foundVia": null,
+    "summary": "The Chhatrapati Sambhajinagar leg of season 10 of the Lokmat MahaMarathon, a half marathon series run by the Lokmat media group across Maharashtra, based at the Divisional Sports Complex in Garkheda."
+  },
+  {
+    "name": "The Border",
+    "slug": "the-border-2026",
+    "discipline": "trail",
+    "start": "2026-12-19",
+    "dayCount": 2,
+    "venue": "Jaisalmer",
+    "city": "Jaisalmer",
+    "subdivision": "IN-RJ",
+    "distances": [
+      { "metres": 160934, "terrain": "mixed" },
+      { "metres": 100000, "terrain": "mixed" },
+      { "metres": 50000, "terrain": "mixed" }
+    ],
+    "officialUrl": "https://thehellrace.com/the-border/",
+    "registrationUrl": "https://thehellrace.com/the-border/",
+    "registrationClosesOn": null,
+    "sourceKind": "organiser",
+    "sourceName": null,
+    "verifiedFrom": "https://thehellrace.com/the-border/",
+    "verifiedOn": "2026-12-07",
+    "foundVia": null,
+    "summary": "A point-to-point desert race by The Hell Race from Jaisalmer to the Indian Army's Longewala post near the border, starting at noon on 19 December. Cut-offs are 28 hours for 100 miles, 16 hours for 100 km, and 8 hours for 50 km. The organiser shows registration for this edition as closed."
   },
   {
     "name": "Tata Steel World 25K Kolkata",
@@ -203,7 +268,57 @@
     "sourceKind": "organiser",
     "sourceName": null,
     "verifiedFrom": "https://tatasteelworld25k.procam.in/",
+    "verifiedOn": "2026-11-27",
+    "foundVia": null,
     "summary": "A World Athletics Gold Label 25 km road race in Kolkata organised by Procam International, with an open 10K alongside."
+  },
+  {
+    "name": "Walkaroo Coimbatore Marathon",
+    "slug": "coimbatore-marathon-2026",
+    "discipline": "road",
+    "start": "2026-12-20",
+    "dayCount": 1,
+    "venue": "Coimbatore",
+    "city": "Coimbatore",
+    "subdivision": "IN-TN",
+    "distances": [
+      { "metres": 21097, "terrain": "road" },
+      { "metres": 10000, "terrain": "road" },
+      { "metres": 5000, "terrain": "road" }
+    ],
+    "officialUrl": "https://coimbatoremarathon.com/",
+    "registrationUrl": "https://register.coimbatoremarathon.com/",
+    "registrationClosesOn": "2026-11-20",
+    "sourceKind": "organiser",
+    "sourceName": null,
+    "verifiedFrom": "https://coimbatoremarathon.com/faqs",
+    "verifiedOn": "2026-12-07",
+    "foundVia": null,
+    "summary": "A half marathon, 10K, and 5K in Coimbatore that raises funds for the Coimbatore Cancer Foundation. The organiser has not yet published the start venue."
+  },
+  {
+    "name": "Garware Wai Half Marathon",
+    "slug": "garware-wai-half-marathon-2026",
+    "discipline": "road",
+    "start": "2026-12-20",
+    "dayCount": 1,
+    "venue": "Dravid High School Ground",
+    "city": "Wai",
+    "subdivision": "IN-MH",
+    "distances": [
+      { "metres": 21097, "terrain": "road" },
+      { "metres": 10000, "terrain": "road" },
+      { "metres": 3000, "terrain": "road" }
+    ],
+    "officialUrl": "https://www.waimarathon.com/",
+    "registrationUrl": "https://registrations.indiarunning.com/garwarewaihalfmarathon2026-66696",
+    "registrationClosesOn": null,
+    "sourceKind": "organiser",
+    "sourceName": null,
+    "verifiedFrom": "https://www.waimarathon.com/race_info.php",
+    "verifiedOn": "2026-12-07",
+    "foundVia": "India Running",
+    "summary": "A half marathon in Wai, Satara district, organised by Team Wai Marathon with Garware Technical Fibres as title sponsor, based at Dravid High School ground."
   },
   {
     "name": "Garhwal Highline",
@@ -226,7 +341,33 @@
     "sourceKind": "organiser",
     "sourceName": null,
     "verifiedFrom": "https://globeracers.run/races/garhwal-highline",
+    "verifiedOn": "2026-11-27",
+    "foundVia": null,
     "summary": "A three-day Globeracers mountain ultra from Rishikesh towards Uttarkashi in the Garhwal Himalaya. The organiser says the final route is still to be announced."
+  },
+  {
+    "name": "Chiplun Half Marathon",
+    "slug": "chiplun-half-marathon-2026",
+    "discipline": "road",
+    "start": "2026-12-27",
+    "dayCount": 1,
+    "venue": "Indira Gandhi Sanskrutik Kendra",
+    "city": "Chiplun",
+    "subdivision": "IN-MH",
+    "distances": [
+      { "metres": 21097, "terrain": "road" },
+      { "metres": 10000, "terrain": "road" },
+      { "metres": 5000, "terrain": "road" }
+    ],
+    "officialUrl": "https://runchiplun.in/",
+    "registrationUrl": "https://alpharacingsolution.com/e/Chiplun-Half-Marathon",
+    "registrationClosesOn": "2026-12-15",
+    "sourceKind": "organiser",
+    "sourceName": null,
+    "verifiedFrom": "https://runchiplun.in/",
+    "verifiedOn": "2026-12-07",
+    "foundVia": "India Running",
+    "summary": "The 3rd edition of the Chiplun Half Marathon, organised by Sangharsha Krida Mandal in Ratnagiri district. The course starts at Indira Gandhi Sanskrutik Kendra and finishes after circling Pavan Talav Ground."
   },
   {
     "name": "Freshworks Chennai Marathon",
@@ -249,7 +390,34 @@
     "sourceKind": "organiser",
     "sourceName": null,
     "verifiedFrom": "https://www.thechennaimarathon.com/",
+    "verifiedOn": "2026-11-27",
+    "foundVia": null,
     "summary": "The 15th edition of Chennai's city marathon, organised by Chennai Runners, with a 20-mile category alongside the full and half. The start venue is still to be announced."
+  },
+  {
+    "name": "Lokmat MahaMarathon Nashik",
+    "slug": "lokmat-mahamarathon-nashik-2027",
+    "discipline": "road",
+    "start": "2027-01-03",
+    "dayCount": 1,
+    "venue": "Hutatma Anant Kanhere Maidan, Golf Club",
+    "city": "Nashik",
+    "subdivision": "IN-MH",
+    "distances": [
+      { "metres": 21097, "terrain": "road" },
+      { "metres": 10000, "terrain": "road" },
+      { "metres": 5000, "terrain": "road" },
+      { "metres": 3000, "terrain": "road" }
+    ],
+    "officialUrl": "https://www.mahamarathon.com/nashik.php",
+    "registrationUrl": "https://registration.eventforce.ai/event/47/lokmat-mahamarathon-season-10-nashik",
+    "registrationClosesOn": null,
+    "sourceKind": "organiser",
+    "sourceName": null,
+    "verifiedFrom": "https://www.mahamarathon.com/",
+    "verifiedOn": "2026-12-07",
+    "foundVia": null,
+    "summary": "The Nashik leg of Season 10 of the Lokmat MahaMarathon, run by the Lokmat media group. The race is based at Hutatma Anant Kanhere Maidan, the Golf Club ground in Nashik."
   },
   {
     "name": "I-Run Goa Marathon",
@@ -273,6 +441,8 @@
     "sourceKind": "organiser",
     "sourceName": null,
     "verifiedFrom": "https://irungoamarathon.com/race-categories/",
+    "verifiedOn": "2026-11-27",
+    "foundVia": null,
     "summary": "The eighth edition of a road race run by the I-Help Foundation Goa from Taleigao, near Panaji. The 2 km category is a charity run."
   },
   {
@@ -295,6 +465,8 @@
     "sourceKind": "organiser",
     "sourceName": null,
     "verifiedFrom": "https://tatamumbaimarathon.procam.in/race-categories/marathon/information",
+    "verifiedOn": "2026-11-27",
+    "foundVia": null,
     "summary": "A city marathon through Mumbai organised by Procam International. The start point had not been published when last checked. Marathon registration closed on 5 November 2026."
   },
   {
@@ -318,7 +490,34 @@
     "sourceKind": "organiser",
     "sourceName": null,
     "verifiedFrom": "https://sur.pfsindia.in/",
+    "verifiedOn": "2026-11-27",
+    "foundVia": null,
     "summary": "The first edition of a trail ultra in the Sirmaur hills of Himachal Pradesh, starting from Zen Resort Bariuri near Pacchad."
+  },
+  {
+    "name": "Lokmat MahaMarathon Kolhapur",
+    "slug": "lokmat-mahamarathon-kolhapur-2027",
+    "discipline": "road",
+    "start": "2027-01-17",
+    "dayCount": 1,
+    "venue": "Police Ground, Kasba Bawada Road",
+    "city": "Kolhapur",
+    "subdivision": "IN-MH",
+    "distances": [
+      { "metres": 21097, "terrain": "road" },
+      { "metres": 10000, "terrain": "road" },
+      { "metres": 5000, "terrain": "road" },
+      { "metres": 3000, "terrain": "road" }
+    ],
+    "officialUrl": "https://www.mahamarathon.com/kolhapur.php",
+    "registrationUrl": "https://registration.eventforce.ai/event/38/lokmat-mahamarathon-season-10-kolhapur",
+    "registrationClosesOn": null,
+    "sourceKind": "organiser",
+    "sourceName": null,
+    "verifiedFrom": "https://www.mahamarathon.com/",
+    "verifiedOn": "2026-12-07",
+    "foundVia": null,
+    "summary": "The Kolhapur leg of Season 10 of the Lokmat MahaMarathon, run by the Lokmat media group. The race is based at the Police Ground on Kasba Bawada Road."
   },
   {
     "name": "BURJ 100 Mountain Trail Run",
@@ -342,6 +541,8 @@
     "sourceKind": "organiser",
     "sourceName": null,
     "verifiedFrom": "https://thejumpinggorilla.com/",
+    "verifiedOn": "2026-11-27",
+    "foundVia": null,
     "summary": "A Jumping Gorilla mountain trail race in the Sahyadri near Pune, held over 22 to 24 January with distances up to 100 miles."
   },
   {
@@ -365,6 +566,8 @@
     "sourceKind": "organiser",
     "sourceName": null,
     "verifiedFrom": "https://www.mahethon.in/",
+    "verifiedOn": "2026-11-27",
+    "foundVia": null,
     "summary": "The second edition of the Manipal Academy of Higher Education's run from its Yelahanka campus, open to the public."
   },
   {
@@ -389,6 +592,8 @@
     "sourceKind": "organiser",
     "sourceName": null,
     "verifiedFrom": "https://idovent.com/",
+    "verifiedOn": "2026-11-27",
+    "foundVia": null,
     "summary": "A marathon in Coorg organised by iDOVENT, with a 5:30 am flag-off. The organiser has not yet named the start venue."
   },
   {
@@ -411,7 +616,34 @@
     "sourceKind": "organiser",
     "sourceName": null,
     "verifiedFrom": "https://thehellrace.com/the-hell-race/red-stone-ultra/",
+    "verifiedOn": "2026-11-27",
+    "foundVia": null,
     "summary": "A Hell Race trail ultra in Gurugram, starting at 6 am from Sector 59, with 50 km, 32 km and 10-mile categories."
+  },
+  {
+    "name": "Goa Marathon",
+    "slug": "goa-marathon-2027",
+    "discipline": "road",
+    "start": "2027-01-24",
+    "dayCount": 1,
+    "venue": "SAG Ground, Campal",
+    "city": "Panaji",
+    "subdivision": "IN-GA",
+    "distances": [
+      { "metres": 42195, "terrain": "road" },
+      { "metres": 21097, "terrain": "road" },
+      { "metres": 10000, "terrain": "road" },
+      { "metres": 5000, "terrain": "road" }
+    ],
+    "officialUrl": "https://goamarathon.org/",
+    "registrationUrl": "https://www.runindia.in/events/DsZ2gUEhFgjpGWOcifSqrg",
+    "registrationClosesOn": "2027-01-15",
+    "sourceKind": "organiser",
+    "sourceName": null,
+    "verifiedFrom": "https://goamarathon.org/",
+    "verifiedOn": "2026-12-07",
+    "foundVia": null,
+    "summary": "The 15th edition of the Goa Marathon, run in support of El Shaddai Charitable Trust, with all four races starting and finishing at SAG Ground, Campal, in Panaji."
   },
   {
     "name": "GTech Marathon",
@@ -433,7 +665,34 @@
     "sourceKind": "organiser",
     "sourceName": null,
     "verifiedFrom": "https://www.pninews.com/gtech-marathon-2027-website-launch-and-registrations-open-for-5th-edition/",
+    "verifiedOn": "2026-11-27",
+    "foundVia": null,
     "summary": "The fifth edition of a road race in Thiruvananthapuram organised by GTech, the Group of Technology Companies in Kerala."
+  },
+  {
+    "name": "Lokmat MahaMarathon Nagpur",
+    "slug": "lokmat-mahamarathon-nagpur-2027",
+    "discipline": "road",
+    "start": "2027-01-31",
+    "dayCount": 1,
+    "venue": "Kasturchand Park Ground",
+    "city": "Nagpur",
+    "subdivision": "IN-MH",
+    "distances": [
+      { "metres": 21097, "terrain": "road" },
+      { "metres": 10000, "terrain": "road" },
+      { "metres": 5000, "terrain": "road" },
+      { "metres": 3000, "terrain": "road" }
+    ],
+    "officialUrl": "https://www.mahamarathon.com/nagpur.php",
+    "registrationUrl": "https://registration.eventforce.ai/event/48/lokmat-mahamarathon-season-10-nagpur",
+    "registrationClosesOn": null,
+    "sourceKind": "organiser",
+    "sourceName": null,
+    "verifiedFrom": "https://www.mahamarathon.com/",
+    "verifiedOn": "2026-12-07",
+    "foundVia": null,
+    "summary": "The Nagpur leg of Season 10 of the Lokmat MahaMarathon, run by the Lokmat media group. The race is based at Kasturchand Park Ground on Kingsway."
   },
   {
     "name": "Vadodara International Marathon",
@@ -456,7 +715,33 @@
     "sourceKind": "organiser",
     "sourceName": null,
     "verifiedFrom": "https://vadodaramarathon.com/price_chart",
+    "verifiedOn": "2026-11-27",
+    "foundVia": null,
     "summary": "Vadodara's annual city marathon, with full, half, 10K and 5K categories on the city's roads."
+  },
+  {
+    "name": "Indian Navy Half Marathon",
+    "slug": "indian-navy-half-marathon-2027",
+    "discipline": "road",
+    "start": "2027-02-07",
+    "dayCount": 1,
+    "venue": "Jawaharlal Nehru Stadium",
+    "city": "New Delhi",
+    "subdivision": "IN-DL",
+    "distances": [
+      { "metres": 21097, "terrain": "road" },
+      { "metres": 10000, "terrain": "road" },
+      { "metres": 5000, "terrain": "road" }
+    ],
+    "officialUrl": "https://www.indiannavyhalfmarathon.com/",
+    "registrationUrl": "https://registrations.indiarunning.com/indiannavyhalfmarathon2027-21281",
+    "registrationClosesOn": "2027-01-26",
+    "sourceKind": "organiser",
+    "sourceName": null,
+    "verifiedFrom": "https://www.indiannavyhalfmarathon.com/",
+    "verifiedOn": "2026-12-07",
+    "foundVia": "India Running",
+    "summary": "The third edition of a half marathon run with the Indian Navy and organised by India Running, starting from Jawaharlal Nehru Stadium and running through central Delhi."
   },
   {
     "name": "AU Jaipur Marathon",
@@ -479,6 +764,8 @@
     "sourceKind": "organiser",
     "sourceName": null,
     "verifiedFrom": "https://www.marathonjaipur.com/42k-run/",
+    "verifiedOn": "2026-11-27",
+    "foundVia": null,
     "summary": "The 18th edition of Jaipur's marathon, organised by IIEMR and starting at the south gate of Albert Hall on JLN Marg."
   },
   {
@@ -497,6 +784,8 @@
     "sourceKind": "organiser",
     "sourceName": null,
     "verifiedFrom": "https://www.aurovillemarathon.com/",
+    "verifiedOn": "2026-11-27",
+    "foundVia": null,
     "summary": "A marathon in the township of Auroville near Puducherry. Registration closes at noon on 31 December 2026 and bibs are collected the day before."
   },
   {
@@ -520,7 +809,60 @@
     "sourceKind": "organiser",
     "sourceName": null,
     "verifiedFrom": "https://theprint.in/ani-press-releases/5th-edition-of-federal-bank-kochi-marathon-officially-launched-for-february-14-2027-asian-games-silver-medallist-vidarsha-k-vinod-honoured/3073626/",
+    "verifiedOn": "2026-11-27",
+    "foundVia": null,
     "summary": "The fifth edition of Kochi's city marathon, organised by CleoSportz under the Athletics Federation of India. The start venue is still to be announced."
+  },
+  {
+    "name": "Bodhgaya Marathon",
+    "slug": "bodhgaya-marathon-2027",
+    "discipline": "road",
+    "start": "2027-02-14",
+    "dayCount": 1,
+    "venue": "Kalachakra Maidan",
+    "city": "Bodhgaya",
+    "subdivision": "IN-BR",
+    "distances": [
+      { "metres": 42195, "terrain": "road" },
+      { "metres": 21097, "terrain": "road" },
+      { "metres": 10000, "terrain": "road" },
+      { "metres": 5000, "terrain": "road" },
+      { "metres": 3000, "terrain": "road" }
+    ],
+    "officialUrl": "https://bodhgayamarathon.com/",
+    "registrationUrl": "https://erp.bodhgayamarathon.com/register",
+    "registrationClosesOn": null,
+    "sourceKind": "organiser",
+    "sourceName": null,
+    "verifiedFrom": "https://bodhgayamarathon.com/",
+    "verifiedOn": "2026-12-07",
+    "foundVia": "Thrill Zone's event list (thrillzone.in)",
+    "summary": "The fourth edition of a road marathon in Bodhgaya, organised by the Bodhgaya Marathon Committee, an initiative of the Borisu Sesang Foundation. Races start from the Kalachakra Maidan."
+  },
+  {
+    "name": "Lokmat MahaMarathon Pune",
+    "slug": "lokmat-mahamarathon-pune-2027",
+    "discipline": "road",
+    "start": "2027-02-14",
+    "dayCount": 1,
+    "venue": "Savitribai Phule Pune University Cricket Ground, Ganeshkhind",
+    "city": "Pune",
+    "subdivision": "IN-MH",
+    "distances": [
+      { "metres": 21097, "terrain": "road" },
+      { "metres": 10000, "terrain": "road" },
+      { "metres": 5000, "terrain": "road" },
+      { "metres": 3000, "terrain": "road" }
+    ],
+    "officialUrl": "https://www.mahamarathon.com/pune.php",
+    "registrationUrl": "https://registration.eventforce.ai/event/45/lokmat-mahamarathon-season-10-pune",
+    "registrationClosesOn": null,
+    "sourceKind": "organiser",
+    "sourceName": null,
+    "verifiedFrom": "https://www.mahamarathon.com/",
+    "verifiedOn": "2026-12-07",
+    "foundVia": null,
+    "summary": "The Pune leg of season 10 of the Lokmat MahaMarathon, run by the Lokmat media group, based at the Savitribai Phule Pune University cricket ground."
   },
   {
     "name": "IEM-UEM Kolkata Marathon",
@@ -543,6 +885,8 @@
     "sourceKind": "organiser",
     "sourceName": null,
     "verifiedFrom": "https://iemuemkolkatamarathon.org/",
+    "verifiedOn": "2026-11-27",
+    "foundVia": null,
     "summary": "The tenth edition of a Kolkata marathon organised by the IEM and UEM institutions in Salt Lake."
   },
   {
@@ -561,7 +905,34 @@
     "sourceKind": "organiser",
     "sourceName": null,
     "verifiedFrom": "https://tataultra.com/",
+    "verifiedOn": "2026-11-27",
+    "foundVia": null,
     "summary": "The tenth edition of a 50 km ultra around Lonavala in the Western Ghats, with a 35 km Tata Challenge Run alongside."
+  },
+  {
+    "name": "KD Amdavad Marathon",
+    "slug": "kd-amdavad-marathon-2027",
+    "discipline": "road",
+    "start": "2027-02-21",
+    "dayCount": 1,
+    "venue": "Sabarmati Riverfront",
+    "city": "Ahmedabad",
+    "subdivision": "IN-GJ",
+    "distances": [
+      { "metres": 32187, "terrain": "road" },
+      { "metres": 21097, "terrain": "road" },
+      { "metres": 10000, "terrain": "road" },
+      { "metres": 5000, "terrain": "road" }
+    ],
+    "officialUrl": "https://www.kdamdavadmarathon.com/",
+    "registrationUrl": "https://www.kdamdavadmarathon.com/",
+    "registrationClosesOn": null,
+    "sourceKind": "organiser",
+    "sourceName": null,
+    "verifiedFrom": "https://www.kdamdavadmarathon.com/about-race.html",
+    "verifiedOn": "2026-12-07",
+    "foundVia": null,
+    "summary": "A road race on the Sabarmati Riverfront organised by KD Hospital. The longest race is 20 miles (32.2 km), not a full marathon."
   },
   {
     "name": "Munnar Marathon",
@@ -584,6 +955,8 @@
     "sourceKind": "organiser",
     "sourceName": null,
     "verifiedFrom": "https://munnarmarathon.com/",
+    "verifiedOn": "2026-11-27",
+    "foundVia": null,
     "summary": "The seventh edition of a high-altitude race through the tea estates of Munnar, organised by Kestrel Adventures over 27 and 28 February. The organiser has not said which category runs on which day."
   },
   {
@@ -607,6 +980,8 @@
     "sourceKind": "organiser",
     "sourceName": null,
     "verifiedFrom": "https://www.newdelhimarathon.com/",
+    "verifiedOn": "2026-11-27",
+    "foundVia": null,
     "summary": "The 12th edition of the New Delhi Marathon, organised by NEB Sports from Jawaharlal Nehru Stadium and formerly sponsored by Apollo Tyres."
   },
   {
@@ -629,6 +1004,8 @@
     "sourceKind": "organiser",
     "sourceName": null,
     "verifiedFrom": "https://chandigarh10k.com/",
+    "verifiedOn": "2026-11-27",
+    "foundVia": null,
     "summary": "A 10K road race from Sector 1, Chandigarh, with a 5K and an untimed 3K fun run."
   },
   {
@@ -652,6 +1029,8 @@
     "sourceKind": "organiser",
     "sourceName": null,
     "verifiedFrom": "https://www.indiarunning.com/events/international_womens_day_run__mana_hyderabad_37854",
+    "verifiedOn": "2026-11-27",
+    "foundVia": null,
     "summary": "An International Women's Day run from Gachibowli Stadium presented by Gagner Sports, open to all runners."
   },
   {
@@ -675,7 +1054,34 @@
     "sourceKind": "organiser",
     "sourceName": null,
     "verifiedFrom": "https://sikkimtsomgoultra.com/",
+    "verifiedOn": "2026-11-27",
+    "foundVia": null,
     "summary": "The sixth edition of a mountain race from Gangtok towards Tsomgo Lake, organised by Kudum and Serenity Home. Registration had not opened when last checked."
+  },
+  {
+    "name": "Dehradun Ultra Run",
+    "slug": "dehradun-ultra-run-2027",
+    "discipline": "road",
+    "start": "2027-03-14",
+    "dayCount": 1,
+    "venue": "Hotel JSR Inn, Kimadi Road",
+    "city": "Dehradun",
+    "subdivision": "IN-UK",
+    "distances": [
+      { "metres": 50000, "terrain": "road" },
+      { "metres": 25000, "terrain": "road" },
+      { "metres": 10000, "terrain": "road" },
+      { "metres": 5000, "terrain": "road" }
+    ],
+    "officialUrl": "https://www.thrillzone.in/dehradun-ultra-run.html",
+    "registrationUrl": "https://www.sportifiindia.com/events/ddn-ultra-run",
+    "registrationClosesOn": "2027-03-12",
+    "sourceKind": "organiser",
+    "sourceName": null,
+    "verifiedFrom": "https://www.thrillzone.in/dehradun-ultra-run.html",
+    "verifiedOn": "2026-12-07",
+    "foundVia": "India Running",
+    "summary": "The fourth edition of a hill road ultra on Kimadi Road outside Dehradun, organised by Thrill Zone. The 50 km has a 9-hour cut-off."
   },
   {
     "name": "Western Ghats Ultra Marathon",
@@ -698,6 +1104,8 @@
     "sourceKind": "organiser",
     "sourceName": null,
     "verifiedFrom": "https://www.wgrf.in/westernghtasultramarathon",
+    "verifiedOn": "2026-11-27",
+    "foundVia": null,
     "summary": "A trail ultra by the Western Ghats Running Foundation that starts and finishes at Panshet, south-west of Pune."
   },
   {
@@ -710,19 +1118,21 @@
     "city": "Ooty",
     "subdivision": "IN-TN",
     "distances": [
-      { "metres": 90000 },
-      { "metres": 75000 },
-      { "metres": 60000 },
-      { "metres": 50000 },
-      { "metres": 30000 },
-      { "metres": 15000 }
+      { "metres": 90000, "terrain": "road" },
+      { "metres": 75000, "terrain": "road" },
+      { "metres": 60000, "terrain": "road" },
+      { "metres": 50000, "terrain": "road" },
+      { "metres": 30000, "terrain": "road" },
+      { "metres": 15000, "terrain": "road" }
     ],
     "officialUrl": "https://ootyultra.com/",
-    "registrationUrl": "https://ootyultra.com/register.html",
+    "registrationUrl": "https://races.kfita.in",
     "registrationClosesOn": "2027-02-20",
     "sourceKind": "organiser",
     "sourceName": null,
     "verifiedFrom": "https://ootyultra.com/",
+    "verifiedOn": "2026-12-07",
+    "foundVia": null,
     "summary": "The tenth edition of a Nilgiris ultra by KaysFIT Academy from the Ooty Boat House. The 90 km is by application and the 30 km to 75 km need a qualifying time."
   },
   {
@@ -732,13 +1142,13 @@
     "start": "2027-03-27",
     "dayCount": 2,
     "venue": "Dholavira",
-    "city": "Kutch",
+    "city": "Dholavira",
     "subdivision": "IN-GJ",
     "distances": [
-      { "metres": 217261, "terrain": "trail" },
-      { "metres": 160934, "terrain": "trail" },
-      { "metres": 100000, "terrain": "trail" },
-      { "metres": 50000, "terrain": "trail" }
+      { "metres": 217261, "terrain": "mixed" },
+      { "metres": 160934, "terrain": "mixed" },
+      { "metres": 100000, "terrain": "mixed" },
+      { "metres": 50000, "terrain": "mixed" }
     ],
     "officialUrl": "https://thehellrace.com/the-hell-race/white-sand-ultra/",
     "registrationUrl": "https://konfhub.com/white-sand-ultra-2027",
@@ -746,7 +1156,9 @@
     "sourceKind": "organiser",
     "sourceName": null,
     "verifiedFrom": "https://thehellrace.com/the-hell-race/white-sand-ultra/",
-    "summary": "A Hell Race ultra on the white salt desert of the Rann of Kutch near Dholavira, starting at 4 pm and running through the night, up to 135 miles."
+    "verifiedOn": "2026-12-07",
+    "foundVia": null,
+    "summary": "A Hell Race ultra from Dholavira in the Rann of Kutch, starting at 4 pm and running through the night on an out-and-back course of roads and salt flats, up to 135 miles."
   },
   {
     "name": "The Ultra Beast",
@@ -770,7 +1182,34 @@
     "sourceKind": "organiser",
     "sourceName": null,
     "verifiedFrom": "https://globeracers.run/races/ultra-beast",
+    "verifiedOn": "2026-11-27",
+    "foundVia": null,
     "summary": "A Globeracers desert ultra from Fort Pokhran in the Thar, with race day on 10 April inside a 9 to 11 April event window."
+  },
+  {
+    "name": "Prayagraj Half Marathon",
+    "slug": "prayagraj-half-marathon-2027",
+    "discipline": "road",
+    "start": "2027-04-18",
+    "dayCount": 1,
+    "venue": "Arail Ghat",
+    "city": "Prayagraj",
+    "subdivision": "IN-UP",
+    "distances": [
+      { "metres": 21097, "terrain": "road" },
+      { "metres": 10000, "terrain": "road" },
+      { "metres": 5000, "terrain": "road" },
+      { "metres": 2000, "terrain": "road" }
+    ],
+    "officialUrl": "https://www.thrillzone.in/",
+    "registrationUrl": "https://sportifiindia.com/events/prayagraj-half-marathon",
+    "registrationClosesOn": "2027-04-13",
+    "sourceKind": "organiser",
+    "sourceName": null,
+    "verifiedFrom": "https://sportifiindia.com/events/prayagraj-half-marathon",
+    "verifiedOn": "2026-12-07",
+    "foundVia": "India Running",
+    "summary": "The sixth edition of a half marathon from Arail Ghat in Prayagraj, organised by Thrill Zone. The half marathon has a 3 hour 30 minute cut-off."
   },
   {
     "name": "TCS World 10K Bengaluru",
@@ -788,6 +1227,8 @@
     "sourceKind": "organiser",
     "sourceName": null,
     "verifiedFrom": "https://tcsworld10k.procam.in/",
+    "verifiedOn": "2026-11-27",
+    "foundVia": null,
     "summary": "Procam International's 10 km road race in Bengaluru. The 2027 venue and registration had not been published when last checked."
   },
   {
@@ -810,7 +1251,32 @@
     "sourceKind": "organiser",
     "sourceName": null,
     "verifiedFrom": "https://thehellrace.com/the-buddha-trails/",
+    "verifiedOn": "2026-11-27",
+    "foundVia": null,
     "summary": "A Hell Race trail run from Rimbick in Darjeeling district, with 65 km, 30 km and 12 km categories."
+  },
+  {
+    "name": "Bir Running Festival",
+    "slug": "bir-running-festival-2027",
+    "discipline": "trail",
+    "start": "2027-05-29",
+    "dayCount": 2,
+    "venue": "Bir",
+    "city": "Bir",
+    "subdivision": "IN-HP",
+    "distances": [
+      { "metres": 21097, "terrain": "road" },
+      { "metres": 19000, "terrain": "trail" }
+    ],
+    "officialUrl": "https://thehellrace.com/the-hell-race/bir-running-festival/",
+    "registrationUrl": "https://thehellrace.com/the-hell-race/bir-running-festival/",
+    "registrationClosesOn": null,
+    "sourceKind": "organiser",
+    "sourceName": null,
+    "verifiedFrom": "https://thehellrace.com/the-hell-race/bir-running-festival/",
+    "verifiedOn": "2026-12-07",
+    "foundVia": null,
+    "summary": "A two-day festival by The Hell Race in Bir, with a half marathon on the roads between Bir and Billing and a 19 km trail run to Hanumangarh Peak and back. Registration for 2027 has not opened yet."
   },
   {
     "name": "Bison Ultra",
@@ -828,12 +1294,14 @@
       { "metres": 18000, "terrain": "trail" }
     ],
     "officialUrl": "https://bisonultra.com/",
-    "registrationUrl": "https://bisonultra.com/",
+    "registrationUrl": "https://races.kfita.in",
     "registrationClosesOn": null,
     "sourceKind": "organiser",
     "sourceName": null,
     "verifiedFrom": "https://bisonultra.com/",
-    "summary": "The ninth edition of a trail ultra in the Shevaroy hills of Yercaud by KaysFIT Academy. Registration had not opened when last checked."
+    "verifiedOn": "2026-12-07",
+    "foundVia": null,
+    "summary": "The ninth edition of a trail ultra through the coffee estates and forests of the Shevaroy hills near Yercaud, by KaysFIT Academy."
   },
   {
     "name": "The Great Mawla Ghaati Ultra",
@@ -859,6 +1327,8 @@
     "sourceKind": "organiser",
     "sourceName": null,
     "verifiedFrom": "https://thejumpinggorilla.com/",
+    "verifiedOn": "2026-11-27",
+    "foundVia": null,
     "summary": "A Sahyadri mountain ultra by The Jumping Gorilla from Velha, south-west of Pune, held over 17 to 20 June with distances up to 200 miles."
   },
   {
@@ -877,6 +1347,28 @@
     "sourceKind": "organiser",
     "sourceName": null,
     "verifiedFrom": "https://thehellrace.com/the-hell-race/great-himalayan-running-festival/",
+    "verifiedOn": "2026-11-27",
+    "foundVia": null,
     "summary": "The 12th edition of The Hell Race's high-altitude festival on the Manali to Leh highway, held from 19 to 27 June, with categories up to 480 km."
+  },
+  {
+    "name": "Silk Route Ultra",
+    "slug": "silk-route-ultra-2027",
+    "discipline": "mountain",
+    "start": "2027-09-09",
+    "dayCount": 2,
+    "venue": "Kyagar in Nubra Valley to Leh Market",
+    "city": "Leh",
+    "subdivision": "IN-LA",
+    "distances": [{ "metres": 122000, "terrain": "road" }],
+    "officialUrl": "https://ladakhmarathon.com/races/silk-route-ultra",
+    "registrationUrl": "https://ladakhmarathon.com/how-to-register/",
+    "registrationClosesOn": null,
+    "sourceKind": "organiser",
+    "sourceName": null,
+    "verifiedFrom": "https://ladakhmarathon.com/races/silk-route-ultra",
+    "verifiedOn": "2026-12-07",
+    "foundVia": null,
+    "summary": "A 122 km overnight ultra by the Ladakh Marathon organisers, starting at 7 pm in Kyagar (3,140 m) and climbing over the Khardung La pass (5,370 m) to Leh, with a 22-hour cut-off. Entry is by application and needs a qualifying finish, such as the Khardung La Challenge."
   }
 ]

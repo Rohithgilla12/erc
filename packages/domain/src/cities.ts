@@ -36,21 +36,25 @@ export const CITIES: readonly City[] = [
   city('itanagar', 'Itanagar', 'IN-AR', 27.08, 93.61),
   city('guwahati', 'Guwahati', 'IN-AS', 26.14, 91.74, 'dispur'),
   city('patna', 'Patna', 'IN-BR', 25.59, 85.14),
+  city('bodhgaya', 'Bodhgaya', 'IN-BR', 24.7, 84.99, 'bodh-gaya'),
   city('chandigarh', 'Chandigarh', 'IN-CH', 30.73, 76.78),
   city('raipur', 'Raipur', 'IN-CG', 21.25, 81.63),
   city('daman', 'Daman', 'IN-DH', 20.4, 72.83),
   city('delhi', 'Delhi', 'IN-DL', 28.61, 77.21, 'new-delhi'),
   city('panaji', 'Panaji', 'IN-GA', 15.5, 73.83, 'panjim', 'goa'),
   city('margao', 'Margao', 'IN-GA', 15.28, 73.96, 'madgaon'),
+  city('vasco-da-gama', 'Vasco da Gama', 'IN-GA', 15.4, 73.81, 'vasco'),
   city('gandhinagar', 'Gandhinagar', 'IN-GJ', 23.22, 72.65),
   city('ahmedabad', 'Ahmedabad', 'IN-GJ', 23.02, 72.57),
   city('vadodara', 'Vadodara', 'IN-GJ', 22.31, 73.18, 'baroda'),
   city('surat', 'Surat', 'IN-GJ', 21.17, 72.83),
+  city('dholavira', 'Dholavira', 'IN-GJ', 23.89, 70.21),
   city('gurugram', 'Gurugram', 'IN-HR', 28.46, 77.03, 'gurgaon'),
   city('faridabad', 'Faridabad', 'IN-HR', 28.41, 77.32),
   city('shimla', 'Shimla', 'IN-HP', 31.1, 77.17, 'simla'),
   city('manali', 'Manali', 'IN-HP', 32.24, 77.19),
   city('dharamshala', 'Dharamshala', 'IN-HP', 32.22, 76.32, 'dharamsala'),
+  city('bir', 'Bir', 'IN-HP', 32.05, 76.7, 'bir-billing'),
   city('srinagar', 'Srinagar', 'IN-JK', 34.08, 74.8),
   city('jammu', 'Jammu', 'IN-JK', 32.73, 74.86),
   city('ranchi', 'Ranchi', 'IN-JH', 23.34, 85.31),
@@ -77,6 +81,9 @@ export const CITIES: readonly City[] = [
   city('lonavala', 'Lonavala', 'IN-MH', 18.75, 73.41, 'lonavla'),
   city('satara', 'Satara', 'IN-MH', 17.68, 74.02),
   city('chhatrapati-sambhajinagar', 'Chhatrapati Sambhajinagar', 'IN-MH', 19.88, 75.34, 'aurangabad'),
+  city('kolhapur', 'Kolhapur', 'IN-MH', 16.69, 74.23),
+  city('wai', 'Wai', 'IN-MH', 17.95, 73.89),
+  city('chiplun', 'Chiplun', 'IN-MH', 17.53, 73.52),
   city('imphal', 'Imphal', 'IN-MN', 24.82, 93.94),
   city('shillong', 'Shillong', 'IN-ML', 25.58, 91.89),
   city('cherrapunji', 'Cherrapunji', 'IN-ML', 25.3, 91.7, 'sohra'),
@@ -91,6 +98,7 @@ export const CITIES: readonly City[] = [
   city('udaipur', 'Udaipur', 'IN-RJ', 24.59, 73.71),
   city('jodhpur', 'Jodhpur', 'IN-RJ', 26.24, 73.02),
   city('jaisalmer', 'Jaisalmer', 'IN-RJ', 26.92, 70.91),
+  city('pokhran', 'Pokhran', 'IN-RJ', 26.92, 71.92, 'pokaran'),
   city('gangtok', 'Gangtok', 'IN-SK', 27.33, 88.61),
   city('chennai', 'Chennai', 'IN-TN', 13.08, 80.27, 'madras'),
   city('coimbatore', 'Coimbatore', 'IN-TN', 11.02, 76.96),
@@ -98,6 +106,8 @@ export const CITIES: readonly City[] = [
   city('tiruchirappalli', 'Tiruchirappalli', 'IN-TN', 10.79, 78.7, 'trichy'),
   city('ooty', 'Ooty', 'IN-TN', 11.41, 76.7, 'udhagamandalam'),
   city('kodaikanal', 'Kodaikanal', 'IN-TN', 10.24, 77.49),
+  city('yercaud', 'Yercaud', 'IN-TN', 11.78, 78.2),
+  city('auroville', 'Auroville', 'IN-TN', 12.01, 79.81),
   city('hyderabad', 'Hyderabad', 'IN-TS', 17.39, 78.49),
   city('secunderabad', 'Secunderabad', 'IN-TS', 17.44, 78.5),
   city('warangal', 'Warangal', 'IN-TS', 17.97, 79.59),
@@ -109,6 +119,7 @@ export const CITIES: readonly City[] = [
   city('noida', 'Noida', 'IN-UP', 28.54, 77.39),
   city('ghaziabad', 'Ghaziabad', 'IN-UP', 28.67, 77.45),
   city('agra', 'Agra', 'IN-UP', 27.18, 78.01),
+  city('prayagraj', 'Prayagraj', 'IN-UP', 25.44, 81.85, 'allahabad'),
   city('dehradun', 'Dehradun', 'IN-UK', 30.32, 78.03),
   city('rishikesh', 'Rishikesh', 'IN-UK', 30.09, 78.27),
   city('mussoorie', 'Mussoorie', 'IN-UK', 30.46, 78.07),
@@ -194,6 +205,10 @@ export const distanceKm = (a: LatLng, b: LatLng): number => {
   const h = Math.sin(dLat / 2) ** 2 + Math.cos(radians(a.lat)) * Math.cos(radians(b.lat)) * Math.sin(dLng / 2) ** 2
   return 2 * EARTH_RADIUS_KM * Math.asin(Math.min(1, Math.sqrt(h)))
 }
+
+/** The city in the table closest to a point, such as the one a browser reports, and how far away it is. */
+export const nearestCity = (point: LatLng): { city: City; km: number } =>
+  CITIES.map((city) => ({ city, km: distanceKm(point, city) })).reduce((best, next) => (next.km < best.km ? next : best))
 
 /**
  * How far a race is from the runner's city. `capital` means the race's city is not in `CITIES` and its state's

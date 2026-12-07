@@ -1,6 +1,7 @@
 import { CITIES, INDIAN_SUBDIVISIONS, type City, type LocalDate, type NearRace, type PublicRace, type RaceDistance } from '@erc/domain'
 import React from 'react'
 
+import { NearMeButton } from './near-me'
 import { RaceCard } from './race-calendar'
 
 import './races.css'
@@ -43,13 +44,19 @@ export const formatRaceDistance = (distance: RaceDistance, origin: City): string
   return distance.km < 20 ? `Near ${distance.capital.name} (approx.)` : `~${roundKm(distance.km)} km away (approx.)`
 }
 
-/** A plain GET form, so choosing a city works without JavaScript. An empty choice goes back to the full calendar. */
+const SELECT_ID = 'near-city'
+
+/**
+ * A plain GET form, so choosing a city works without JavaScript. An empty choice goes back to the full calendar. With
+ * JavaScript and geolocation, a "Races near me" button picks the city from the device's location instead.
+ */
 export function NearForm({ selected }: { selected: City | null }) {
   return (
     <form className="near-form" action="/races" method="get">
+      <NearMeButton selectId={SELECT_ID} />
       <label className="field">
         Races near
-        <select name="near" defaultValue={selected?.slug ?? ''}>
+        <select id={SELECT_ID} name="near" defaultValue={selected?.slug ?? ''}>
           <CityOptions placeholder="Choose a city" />
         </select>
       </label>
