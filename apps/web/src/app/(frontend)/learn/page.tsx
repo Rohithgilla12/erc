@@ -1,12 +1,15 @@
-import { parseListPage, withPageParam } from '@erc/domain'
+import { NO_READING_FILTER, parseListPage, READINGS_PATH, withPageParam } from '@erc/domain'
 import type { Metadata } from 'next'
 import { redirect } from 'next/navigation'
 import React from 'react'
 
 import { findPosts, listTopics } from '@/content/learn'
+import { findReadings, READINGS_PREVIEW } from '@/content/readings'
 
 import { FEED_PATH } from './_components/feed'
 import { Pagination, PostList } from './_components/lists'
+import { ReadingList } from './_components/readings'
+import { VIDEOS_LIVE } from '../site-nav'
 import { collectionPage, JsonLd } from '../structured-data'
 
 import './_components/learn.css'
@@ -26,7 +29,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 
 export default async function LearnPage({ searchParams }: Props) {
   const page = parseListPage((await searchParams).page)
-  const [topics, posts] = await Promise.all([listTopics(), findPosts(null, page)])
+  const [topics, posts, readings] = await Promise.all([listTopics(), findPosts(null, page), findReadings(NO_READING_FILTER, 1)])
   // Temporary, because the page can exist again once more articles are published.
   if (posts.page !== page) redirect(withPageParam('/learn', posts.page))
   const crumbs = [
@@ -41,7 +44,7 @@ export default async function LearnPage({ searchParams }: Props) {
         <h1>Learning centre</h1>
         <p className="lede">{description}</p>
         <p className="learn-links">
-          <a href="/videos">Browse the video library</a>
+          {VIDEOS_LIVE ? <a href="/videos">Browse the video library</a> : null}
           <a href={FEED_PATH}>Follow new articles by RSS</a>
         </p>
       </header>
@@ -72,6 +75,18 @@ export default async function LearnPage({ searchParams }: Props) {
         {posts.items.length === 0 ? <p className="empty-note">No articles yet.</p> : <PostList posts={posts.items} headingLevel="h3" />}
         <Pagination list={posts} href="/learn" />
       </section>
+
+      {page === 1 && readings.items.length > 0 ? (
+        <section aria-labelledby="reading-heading">
+          <h2 id="reading-heading" className="section-label">
+            Reading from around the web
+          </h2>
+          <ReadingList readings={readings.items.slice(0, READINGS_PREVIEW)} />
+          <a className="reading-more" href={READINGS_PATH}>
+            {`Browse all ${readings.total} by topic and source`}
+          </a>
+        </section>
+      ) : null}
     </div>
   )
 }

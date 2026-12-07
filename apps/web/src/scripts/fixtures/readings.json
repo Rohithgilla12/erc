@@ -1,0 +1,480 @@
+[
+  {
+    "title": "Why late-race fitness matters more than fresh-legs fitness",
+    "summary": "Explains durability: how threshold and VO2 peak slip after long efforts. You will learn to finish long runs at marathon pace, practise fuelling, and set race pacing from more than a fresh 5K time.",
+    "url": "https://geeksonfeet.com/run/durability/",
+    "sourceName": "Geeks on Feet",
+    "sourceKind": "coach",
+    "topics": [
+      "marathon-and-ultra-preparation",
+      "training-plans-and-pacing"
+    ],
+    "publishedOn": "2025-12-09",
+    "medical": false,
+    "checkedOn": "2026-12-07"
+  },
+  {
+    "title": "How to judge an easy run by breathing rather than pace",
+    "summary": "A coach's case for using conversation and breathing to keep easy days genuinely easy. You will learn why heat, stress, and tiredness make pace unreliable, and how walk breaks and group running help.",
+    "url": "https://www.mcmillanrunning.com/keep-easy-runs-easy/",
+    "sourceName": "Greg McMillan",
+    "sourceKind": "coach",
+    "topics": [
+      "training-plans-and-pacing",
+      "heart-rate-zone-2-and-maf"
+    ],
+    "publishedOn": null,
+    "medical": false,
+    "checkedOn": "2026-12-07"
+  },
+  {
+    "title": "A marathon fuelling plan built on carbohydrate, fluid, and sodium",
+    "summary": "A long read on setting hourly carbohydrate and fluid targets by finish time, then adding sodium, caffeine, and gut practice. Useful for marathoners who want a structured race-day plan, including for warm weather.",
+    "url": "https://www.precisionhydration.com/performance-advice/nutrition/how-to-fuel-your-marathon/",
+    "sourceName": "Precision Fuel & Hydration",
+    "sourceKind": "nutrition",
+    "topics": [
+      "marathon-and-ultra-preparation",
+      "nutrition-hydration-and-running-in-hot-weather"
+    ],
+    "publishedOn": null,
+    "medical": true,
+    "checkedOn": "2026-12-07"
+  },
+  {
+    "title": "Why too many moderate runs hold you back",
+    "summary": "A coach explains how running most sessions at a medium effort leaves you tired without the gains of truly easy or truly hard days. Useful for club runners who find every run drifting to the same pace.",
+    "url": "https://www.trainingpeaks.com/blog/training-in-the-grey-zone-how-to-avoid-the-zone-3-plateau/",
+    "sourceName": "TrainingPeaks",
+    "sourceKind": "platform",
+    "topics": [
+      "heart-rate-zone-2-and-maf",
+      "training-plans-and-pacing"
+    ],
+    "publishedOn": "2017-05-01",
+    "medical": false,
+    "checkedOn": "2026-12-07"
+  },
+  {
+    "title": "Choosing a first pair of running shoes: a physio-led guide",
+    "summary": "Physiotherapists explain why comfort beats arch type, why beginners should avoid carbon racers, and how rotating pairs may help. A sensible read before club runners buy shoes.",
+    "url": "https://www.doctorsofrunning.com/best-running-shoes-for-beginners/",
+    "sourceName": "Doctors of Running",
+    "sourceKind": "coach",
+    "topics": [
+      "shoes-and-kit",
+      "beginner-running"
+    ],
+    "publishedOn": "2025-07-20",
+    "medical": false,
+    "checkedOn": "2026-12-07"
+  },
+  {
+    "title": "Running in the heat: a coach's checklist for before, during, and after",
+    "summary": "Covers how heat slows pace, how to hydrate, acclimatise, and spot heat illness, and how to adjust race goals. Directly relevant to Indian summers and pre-monsoon long runs.",
+    "url": "https://www.mcmillanrunning.com/a-runners-guide-to-running-in-the-heat/",
+    "sourceName": "Greg McMillan",
+    "sourceKind": "coach",
+    "topics": [
+      "nutrition-hydration-and-running-in-hot-weather",
+      "running-through-the-seasons"
+    ],
+    "publishedOn": null,
+    "medical": true,
+    "checkedOn": "2026-12-07"
+  },
+  {
+    "title": "Making the long run count for marathon speed",
+    "summary": "Once your aerobic base is in place, this piece shows four ways to add faster segments to a long run, with example sessions. Helpful for marathon runners who want more than slow, steady mileage on Sundays.",
+    "url": "https://www.trainingpeaks.com/blog/get-the-most-out-of-your-long-run-for-a-better-marathon/",
+    "sourceName": "TrainingPeaks",
+    "sourceKind": "platform",
+    "topics": [
+      "marathon-and-ultra-preparation",
+      "training-plans-and-pacing"
+    ],
+    "publishedOn": "2019-05-31",
+    "medical": false,
+    "checkedOn": "2026-12-07"
+  },
+  {
+    "title": "The case for strength work in a runner's week",
+    "summary": "Explains which muscles do the work when you run and why lifting can improve speed and cut injury risk. Includes a few staple exercises, so club runners can start a simple gym routine.",
+    "url": "https://www.trainingpeaks.com/blog/why-runners-need-to-strength-train/",
+    "sourceName": "TrainingPeaks",
+    "sourceKind": "platform",
+    "topics": [
+      "strength-mobility-and-recovery"
+    ],
+    "publishedOn": "2022-03-18",
+    "medical": false,
+    "checkedOn": "2026-12-07"
+  },
+  {
+    "title": "Is it worth owning more than one pair of running shoes?",
+    "summary": "Looks at how alternating pairs may spread load across your legs, and why changes in cushioning or heel drop should be gradual. A practical read for runners deciding whether to buy a second pair.",
+    "url": "https://www.trainingpeaks.com/blog/should-you-rotate-your-running-shoes/",
+    "sourceName": "TrainingPeaks",
+    "sourceKind": "platform",
+    "topics": [
+      "shoes-and-kit"
+    ],
+    "publishedOn": "2023-10-05",
+    "medical": false,
+    "checkedOn": "2026-12-07"
+  },
+  {
+    "title": "Keeping easy days easy: how Garmin data can help",
+    "summary": "Argues that progress comes from pairing hard sessions with properly gentle ones, and shows how heart-rate-based effort and recovery readings can stop you overdoing it. Handy for runners who struggle to slow down.",
+    "url": "https://www.garmin.com/en-US/blog/fitness/go-slow-to-go-fast/",
+    "sourceName": "Garmin",
+    "sourceKind": "platform",
+    "topics": [
+      "training-plans-and-pacing",
+      "heart-rate-zone-2-and-maf"
+    ],
+    "publishedOn": "2019-07-02",
+    "medical": false,
+    "checkedOn": "2026-12-07"
+  },
+  {
+    "title": "A runner's first guide to training by heart rate",
+    "summary": "A personal account of switching to heart rate training, with a plain outline of the five zones and a tip to focus on a ceiling for each workout. Useful for beginners wondering how to start with zones.",
+    "url": "https://www.garmin.com/en-US/blog/general/get-zone-train-using-heart-rate/",
+    "sourceName": "Garmin",
+    "sourceKind": "platform",
+    "topics": [
+      "heart-rate-zone-2-and-maf",
+      "beginner-running"
+    ],
+    "publishedOn": "2016-10-18",
+    "medical": false,
+    "checkedOn": "2026-12-07"
+  },
+  {
+    "title": "Reading your running form numbers on a watch",
+    "summary": "Defines the form metrics a modern running watch can report, such as ground contact time, cadence, and vertical oscillation, and what each suggests. Helps club runners judge which numbers are worth watching.",
+    "url": "https://www.garmin.com/en-US/blog/fitness/how-to-help-improve-your-training-with-running-dynamics/",
+    "sourceName": "Garmin",
+    "sourceKind": "platform",
+    "topics": [
+      "training-plans-and-pacing"
+    ],
+    "publishedOn": "2026-11-24",
+    "medical": false,
+    "checkedOn": "2026-12-07"
+  },
+  {
+    "title": "What easy running in Zones 1 and 2 actually does",
+    "summary": "Covers why relaxed running builds aerobic fitness and aids recovery, how often to do it, and the common habit of running easy days too fast. A good reference for runners building a base.",
+    "url": "https://coros.com/stories/coros-coaches/zone-2-easy-runs",
+    "sourceName": "COROS",
+    "sourceKind": "platform",
+    "topics": [
+      "heart-rate-zone-2-and-maf",
+      "beginner-running"
+    ],
+    "publishedOn": "2024-12-13",
+    "medical": false,
+    "checkedOn": "2026-12-07"
+  },
+  {
+    "title": "Easing back into running after a marathon",
+    "summary": "Explains why muscles need longer to recover than you feel, gives typical rest periods by race distance, and outlines a gradual return plan. Useful for anyone finishing a marathon season.",
+    "url": "https://coros.com/stories/coros-coaches/post-marathon-recovery-how-long-does-it-take",
+    "sourceName": "COROS",
+    "sourceKind": "platform",
+    "topics": [
+      "strength-mobility-and-recovery",
+      "marathon-and-ultra-preparation"
+    ],
+    "publishedOn": "2024-10-21",
+    "medical": false,
+    "checkedOn": "2026-12-07"
+  },
+  {
+    "title": "Building a balanced training week, with a sample schedule",
+    "summary": "A coach shares eight tips for structuring a week of running, from alternating hard and easy days to cross-training and strength. Includes an example week that runners of any level can adapt.",
+    "url": "https://stories.strava.com/articles/a-productive-weekly-training-program-for-runners",
+    "sourceName": "Strava",
+    "sourceKind": "platform",
+    "topics": [
+      "training-plans-and-pacing",
+      "beginner-running"
+    ],
+    "publishedOn": "2024-08-15",
+    "medical": false,
+    "checkedOn": "2026-12-07"
+  },
+  {
+    "title": "Using heart rate zones on Apple Watch",
+    "summary": "Shows how to see your current zone and time in each zone during a workout, and how to set zone limits yourself. Handy for runners using an Apple Watch for easy-pace control.",
+    "url": "https://support.apple.com/guide/watch/view-heart-rate-zones-apd897dccddf/watchos",
+    "sourceName": "Apple",
+    "sourceKind": "platform",
+    "topics": [
+      "heart-rate-zone-2-and-maf"
+    ],
+    "publishedOn": null,
+    "medical": false,
+    "checkedOn": "2026-12-07"
+  },
+  {
+    "title": "Running metrics and form measures on Apple Watch",
+    "summary": "Explains the workout views for an outdoor run and what measures such as cadence, stride length, ground contact time, and vertical oscillation mean. Useful for runners curious about their form data.",
+    "url": "https://support.apple.com/guide/watch/workout-views-and-running-metrics-apd1f24d4d35/watchos",
+    "sourceName": "Apple",
+    "sourceKind": "platform",
+    "topics": [
+      "training-plans-and-pacing"
+    ],
+    "publishedOn": null,
+    "medical": false,
+    "checkedOn": "2026-12-07"
+  },
+  {
+    "title": "Why salty sweaters need to know their sweat sodium, and how to estimate it",
+    "summary": "Explains why sweat sodium varies so much between runners, how to spot signs of a salty sweater, and how to turn sweat rate into an hourly sodium estimate. Relevant if you train long in heat and humidity.",
+    "url": "https://www.precisionhydration.com/performance-advice/hydration/how-to-estimate-sweat-salt-loss/",
+    "sourceName": "Precision Fuel & Hydration",
+    "sourceKind": "nutrition",
+    "topics": [
+      "nutrition-hydration-and-running-in-hot-weather"
+    ],
+    "publishedOn": null,
+    "medical": true,
+    "checkedOn": "2026-12-07"
+  },
+  {
+    "title": "A flexible way to plan how much to drink on the run",
+    "summary": "Sets out a framework for fluid and sodium intake across short, medium, and ultra-length efforts, plus signs of drinking too much or too little. Helps you refine a plan in training rather than follow a fixed schedule.",
+    "url": "https://www.precisionhydration.com/performance-advice/hydration/how-much-should-you-drink/",
+    "sourceName": "Precision Fuel & Hydration",
+    "sourceKind": "nutrition",
+    "topics": [
+      "nutrition-hydration-and-running-in-hot-weather"
+    ],
+    "publishedOn": null,
+    "medical": true,
+    "checkedOn": "2026-12-07"
+  },
+  {
+    "title": "Maurten's guide to fuelling training and racing for runners",
+    "summary": "Covers carbohydrate intake ranges, hydration, and caffeine, with answers to session-specific questions. It stresses adapting plans to your body, climate, and gut tolerance. Brand page, so it also refers to Maurten products.",
+    "url": "https://www.maurten.com/education/how-to-fuel",
+    "sourceName": "Maurten",
+    "sourceKind": "nutrition",
+    "topics": [
+      "nutrition-hydration-and-running-in-hot-weather",
+      "marathon-and-ultra-preparation"
+    ],
+    "publishedOn": null,
+    "medical": true,
+    "checkedOn": "2026-12-07"
+  },
+  {
+    "title": "How many carbs per hour, and how to build up gut tolerance gradually",
+    "summary": "A short FAQ on hourly carbohydrate targets, why 30 to 60 g may suit many runners better than 90 g, and how to start low and increase while training. Brand-written, so it also describes Maurten products.",
+    "url": "https://www.maurten.com/faq/about-maurten",
+    "sourceName": "Maurten",
+    "sourceKind": "nutrition",
+    "topics": [
+      "marathon-and-ultra-preparation",
+      "nutrition-hydration-and-running-in-hot-weather"
+    ],
+    "publishedOn": null,
+    "medical": true,
+    "checkedOn": "2026-12-07"
+  },
+  {
+    "title": "Treating long runs as fuelling rehearsals for race day",
+    "summary": "Shows how to test carbohydrate timing, amounts, and products on long runs, with targets scaled to effort and duration. Also touches on carb loading and common fuelling mistakes. Brand article that mentions its own products.",
+    "url": "https://www.scienceinsport.com/sports-nutrition/long-run-fueling/",
+    "sourceName": "Science in Sport",
+    "sourceKind": "nutrition",
+    "topics": [
+      "marathon-and-ultra-preparation",
+      "training-plans-and-pacing"
+    ],
+    "publishedOn": null,
+    "medical": true,
+    "checkedOn": "2026-12-07"
+  },
+  {
+    "title": "Gut training for marathoners: the research and a stepwise progression",
+    "summary": "Summarises research on training the stomach to absorb more carbohydrate, then lays out a three-level build-up with timings and symptom adjustments. Helpful if gels upset your stomach late in a race. Mentions the brand's products.",
+    "url": "https://www.scienceinsport.com/sports-nutrition/inside-the-science-of-gut-training/",
+    "sourceName": "Science in Sport",
+    "sourceKind": "nutrition",
+    "topics": [
+      "marathon-and-ultra-preparation",
+      "nutrition-hydration-and-running-in-hot-weather"
+    ],
+    "publishedOn": null,
+    "medical": true,
+    "checkedOn": "2026-12-07"
+  },
+  {
+    "title": "Electrolytes for runners: what you lose in sweat and when to replace it",
+    "summary": "Names the main electrolytes lost through sweat and suggests replacing them before, during, and after a run, favouring low-sugar options. Relevant for runners in heat. Brand blog, so treat product advice as marketing.",
+    "url": "https://in.fastandup.com/blog/importance-of-electrolytes-for-runners",
+    "sourceName": "Fast&Up",
+    "sourceKind": "nutrition",
+    "topics": [
+      "nutrition-hydration-and-running-in-hot-weather"
+    ],
+    "publishedOn": "2025-02-11",
+    "medical": true,
+    "checkedOn": "2026-12-07"
+  },
+  {
+    "title": "How fluid loss affects athletes, and why hydration planning matters in the heat",
+    "summary": "Explains how sweating in hot conditions leads to dehydration, and the fluid-loss percentages the article links to weaker performance and heat illness risk. Ends with a promotion for the brand's own hydration tablets.",
+    "url": "https://in.fastandup.com/blog/importance-of-hydration-for-athletes",
+    "sourceName": "Fast&Up",
+    "sourceKind": "nutrition",
+    "topics": [
+      "nutrition-hydration-and-running-in-hot-weather"
+    ],
+    "publishedOn": "2025-02-11",
+    "medical": true,
+    "checkedOn": "2026-12-07"
+  },
+  {
+    "title": "Fitting strength sessions around your running season",
+    "summary": "A phase-by-phase guide to lifting through off-season, base, peak mileage, and taper. Useful for club runners who want strength work that helps their running instead of leaving them too tired to train.",
+    "url": "https://geeksonfeet.com/run/strength-periodization/",
+    "sourceName": "Geeks on Feet",
+    "sourceKind": "coach",
+    "topics": [
+      "strength-mobility-and-recovery",
+      "training-plans-and-pacing"
+    ],
+    "publishedOn": "2025-04-14",
+    "medical": false,
+    "checkedOn": "2026-12-07"
+  },
+  {
+    "title": "Podcast: what is really in an energy gel, and how to practise with them",
+    "summary": "A podcast episode with a sports-nutrition researcher on gel ingredients, carbohydrate mixes, hourly intake, and gut training. Handy for first-time marathoners planning a fuelling routine for long runs.",
+    "url": "https://geeksonfeet.com/podcast/ep48/",
+    "sourceName": "Geeks on Feet",
+    "sourceKind": "coach",
+    "topics": [
+      "nutrition-hydration-and-running-in-hot-weather",
+      "marathon-and-ultra-preparation"
+    ],
+    "publishedOn": "2026-08-12",
+    "medical": true,
+    "checkedOn": "2026-12-07"
+  },
+  {
+    "title": "Easy versus hard training: why the debate misses the point",
+    "summary": "A coach and author argues that most training should be easy, with hard sessions varied and used sparingly. You will see why short studies favour intervals, and why long-term progress comes from consistent volume.",
+    "url": "https://www.stevemagness.org/p/the-debate-over-easy-vs-high-intensity",
+    "sourceName": "Steve Magness",
+    "sourceKind": "coach",
+    "topics": [
+      "training-plans-and-pacing",
+      "heart-rate-zone-2-and-maf"
+    ],
+    "publishedOn": "2025-07-05",
+    "medical": false,
+    "checkedOn": "2026-12-07"
+  },
+  {
+    "title": "Finding your maximum aerobic heart rate with the 180 formula",
+    "summary": "The originator's own explanation of the MAF method: subtract your age from 180, then adjust for health and training history. Read it to understand the idea and its caveats before trying low-heart-rate training.",
+    "url": "https://philmaffetone.com/180-formula/",
+    "sourceName": "Phil Maffetone",
+    "sourceKind": "coach",
+    "topics": [
+      "heart-rate-zone-2-and-maf"
+    ],
+    "publishedOn": "2015-05-06",
+    "medical": true,
+    "checkedOn": "2026-12-07"
+  },
+  {
+    "title": "Foot strength for runners: three simple exercises and the bigger picture",
+    "summary": "Shows why strong feet help with repeated impact, and gives three simple toe, towel, and barefoot-walking drills. Also reminds you that most foot injuries come from adding load too quickly.",
+    "url": "https://strengthrunning.com/2019/10/foot-strengthening-exercises-for-runners/",
+    "sourceName": "Jason Fitzgerald",
+    "sourceKind": "coach",
+    "topics": [
+      "strength-mobility-and-recovery"
+    ],
+    "publishedOn": "2019-10-07",
+    "medical": true,
+    "checkedOn": "2026-12-07"
+  },
+  {
+    "title": "Video: why running slowly builds speed and protects you",
+    "summary": "A video on the slow-running paradox: easy miles build the aerobic base, aid recovery, and cut injury risk. Good viewing for club runners who feel they should always push the pace.",
+    "url": "https://www.youtube.com/watch?v=23o_S6OuuGc",
+    "sourceName": "The Running Channel",
+    "sourceKind": "coach",
+    "topics": [
+      "training-plans-and-pacing",
+      "heart-rate-zone-2-and-maf"
+    ],
+    "publishedOn": null,
+    "medical": false,
+    "checkedOn": "2026-12-07"
+  },
+  {
+    "title": "A simple weekly strength routine for runners new to the gym",
+    "summary": "A template of short, repeatable strength sessions built on squats, lunges, and other multi-muscle moves. Explains where to put hard strength days around hard runs, and when to stop if something hurts.",
+    "url": "https://www.trailrunnermag.com/training/trail-tips-training/all-in-one-strength-work-cheat-sheet/",
+    "sourceName": "David Roche",
+    "sourceKind": "coach",
+    "topics": [
+      "strength-mobility-and-recovery"
+    ],
+    "publishedOn": "2021-03-17",
+    "medical": false,
+    "checkedOn": "2026-12-07"
+  },
+  {
+    "title": "Running smart in hot weather: effort, clothing, and fluids",
+    "summary": "A beginner-friendly guide to why the same pace feels harder in the heat. Covers running by effort, drinking to thirst, clothing, and knowing the warning signs of heat illness.",
+    "url": "https://www.irunfar.com/the-basics-of-running-smart-in-hot-weather",
+    "sourceName": "iRunFar",
+    "sourceKind": "publication",
+    "topics": [
+      "nutrition-hydration-and-running-in-hot-weather",
+      "running-through-the-seasons"
+    ],
+    "publishedOn": "2019-07-23",
+    "medical": true,
+    "checkedOn": "2026-12-07"
+  },
+  {
+    "title": "The six running injuries to know, and when to see a doctor",
+    "summary": "A hospital-system explainer on common overuse injuries such as shin splints, runner's knee, and stress fractures. It covers causes, load reduction, prevention, and signs that pain needs medical review.",
+    "url": "https://health.clevelandclinic.org/the-most-common-running-injuries-plus-how-to-treat-them",
+    "sourceName": "Cleveland Clinic",
+    "sourceKind": "publication",
+    "topics": [
+      "strength-mobility-and-recovery",
+      "beginner-running"
+    ],
+    "publishedOn": "2020-10-28",
+    "medical": true,
+    "checkedOn": "2026-12-07"
+  },
+  {
+    "title": "Six ways to keep easy runs genuinely easy",
+    "summary": "Practical tips for slowing down: start gently, stay conversational, breathe through the nose, and judge effort by feel or Zone 2 rather than pace. Includes a nudge to stop chasing fast Strava numbers.",
+    "url": "https://runningmagazine.ca/sections/training/are-your-easy-runs-actually-easy/",
+    "sourceName": "Canadian Running",
+    "sourceKind": "publication",
+    "topics": [
+      "training-plans-and-pacing",
+      "heart-rate-zone-2-and-maf"
+    ],
+    "publishedOn": "2025-12-19",
+    "medical": false,
+    "checkedOn": "2026-12-07"
+  }
+]

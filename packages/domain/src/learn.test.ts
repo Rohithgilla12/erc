@@ -110,9 +110,11 @@ describe('video categories', () => {
 })
 
 describe('isReservedPostSlug', () => {
-  it('reserves the topic route segment only', () => {
+  it('reserves the topic and reading route segments only', () => {
     expect(isReservedPostSlug('topic')).toBe(true)
+    expect(isReservedPostSlug('reading')).toBe(true)
     expect(isReservedPostSlug('topics')).toBe(false)
+    expect(isReservedPostSlug('readings')).toBe(false)
   })
 })
 

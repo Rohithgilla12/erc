@@ -10,7 +10,7 @@ import {
 import { unstable_cache } from 'next/cache'
 import { getPayload, type Payload } from 'payload'
 
-import { PRIVACY_NOTICE, SITE_SECTIONS } from '@/app/(frontend)/site-nav'
+import { PRIVACY_NOTICE, SITE_SECTIONS, VIDEOS_LIVE } from '@/app/(frontend)/site-nav'
 import { collectionTag } from '@/cms/revalidate'
 import { EDITORIAL_SLUGS } from '@/cms/slugs'
 
@@ -50,13 +50,14 @@ const newestBy = () => {
 const isIndexed = (doc: { seo?: { noindex?: boolean | null } | null }) => !doc.seo?.noindex
 
 async function editorialEntries(payload: Payload) {
-  const [posts, videos, topics, coaches, pages, news] = await Promise.all([
+  const [posts, videos, topics, coaches, pages, news, readings] = await Promise.all([
     payload.find({ collection: 'posts', ...anonymous, select: { slug: true, topics: true, authors: true, updatedAt: true, workflow: true, seo: { noindex: true } } }),
     payload.find({ collection: 'videos', ...anonymous, select: { slug: true, updatedAt: true, workflow: true, seo: { noindex: true } } }),
     payload.find({ collection: 'topics', ...anonymous, select: { slug: true, updatedAt: true, workflow: true } }),
     payload.find({ collection: 'coaches', ...anonymous, select: { slug: true, updatedAt: true, workflow: true } }),
     payload.find({ collection: 'pages', ...anonymous, select: { slug: true, updatedAt: true, workflow: true, seo: { noindex: true } } }),
     payload.find({ collection: 'news', ...anonymous, select: { slug: true, updatedAt: true, workflow: true } }),
+    payload.find({ collection: 'readings', ...anonymous, select: { updatedAt: true, workflow: true } }),
   ])
   const byTopic = newestBy()
   const byCoach = newestBy()
@@ -65,7 +66,7 @@ async function editorialEntries(payload: Payload) {
     for (const coach of post.authors) byCoach.see(String(typeof coach === 'object' ? coach.id : coach), changedAt(post))
   }
   const indexedPosts = posts.docs.filter(isIndexed)
-  const indexedVideos = videos.docs.filter(isIndexed)
+  const indexedVideos = VIDEOS_LIVE ? videos.docs.filter(isIndexed) : []
   const pageBySlug = new Map(pages.docs.map((page) => [page.slug, page]))
   const sitePage = (slug: string, path: string): SitemapEntry[] => {
     const page = pageBySlug.get(slug)
@@ -78,6 +79,7 @@ async function editorialEntries(payload: Payload) {
     news: latest(news.docs.map(changedAt)),
     sitePage,
     entries: [
+      ...(readings.docs.length > 0 ? [{ path: '/learn/reading', lastModified: latest(readings.docs.map(changedAt)) }] : []),
       ...indexedPosts.map((post) => ({ path: `/learn/${post.slug}`, lastModified: changedAt(post) })),
       ...indexedVideos.map((video) => ({ path: `/videos/${video.slug}`, lastModified: changedAt(video) })),
       ...news.docs.map((item) => ({ path: `/news/${item.slug}`, lastModified: changedAt(item) })),

@@ -11,6 +11,7 @@ import { getPayload, type RequiredDataFromCollectionSlug } from 'payload'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 
+import { VIDEOS_LIVE } from '@/app/(frontend)/site-nav'
 import { RichText } from '@/content/rich-text'
 import type { Staff } from '@/payload-types'
 
@@ -87,7 +88,7 @@ const linkNode = (fields: object, text: string, type = 'link') => ({
   children: [{ type: 'text', version: 1, text }],
 })
 
-const internalLink = (relationTo: string, value: number, text: string) => linkNode({ linkType: 'internal', newTab: false, doc: { relationTo, value } }, text)
+const internalLink = (relationTo: string, value: number | { slug: string }, text: string) => linkNode({ linkType: 'internal', newTab: false, doc: { relationTo, value } }, text)
 const customLink = (url: string, text: string, type?: string) => linkNode({ linkType: 'custom', newTab: false, url }, text, type)
 
 const withLinks = (...links: object[]) => {
@@ -111,20 +112,22 @@ function richTextLinkCases() {
         customLink('mailto:coach@example.org', 'mail link'),
         customLink('tel:+919876543210', 'phone link'),
         internalLink('posts', 2_147_483_647, 'unresolved link'),
+        internalLink('videos', { slug: 'a-video' }, 'video link'),
       ) as unknown as RichTextValue,
     }),
   )
   const anchors = [...html.matchAll(/<a href="([^"]*)"[^>]*>([^<]*)<\/a>/g)].map((match) => [match[2], match[1]])
-  expect('rich text links only to site paths, web, mail and phone addresses', anchors, [
+  expect('rich text links only to site paths, web, mail and phone addresses, and to videos only while they are live', anchors, [
     ['https link', 'https://example.org/a'],
     ['http link', 'http://example.org/b'],
     ['mail link', 'mailto:coach@example.org'],
     ['phone link', 'tel:+919876543210'],
+    ...(VIDEOS_LIVE ? [['video link', '/videos/a-video']] : []),
   ])
   expect(
-    'script, data and unresolved links keep their text, unlinked',
-    ['script link', 'data link', 'script autolink', 'unresolved link'].map((text) => html.includes(text)),
-    [true, true, true, true],
+    'script, data, unresolved and hidden-video links keep their text, unlinked',
+    ['script link', 'data link', 'script autolink', 'unresolved link', 'video link'].map((text) => html.includes(text)),
+    [true, true, true, true, true],
   )
   expect('no javascript: or data: address reaches the page', /javascript:|data:/i.test(html), false)
 }
@@ -281,14 +284,15 @@ async function siteCases(site: string) {
   const SEEDED_VIDEO = '/videos/placeholder-video-running-form-drills'
   const SEEDED_COACH = '/coaches/placeholder-coach-a'
 
-  for (const path of ['/learn', '/learn/topic/beginner-running', SEEDED_POST, '/videos', '/videos?category=technique', SEEDED_VIDEO, `${SEEDED_VIDEO}?play=1`, SEEDED_COACH]) {
+  const videoRoutes = ['/videos', '/videos?category=technique', SEEDED_VIDEO, `${SEEDED_VIDEO}?play=1`, `${SEEDED_VIDEO}/thumbnail.jpg`]
+  for (const path of ['/learn', '/learn/topic/beginner-running', '/learn/reading', SEEDED_POST, SEEDED_COACH, ...(VIDEOS_LIVE ? videoRoutes : [])]) {
     expect(`route ${path} renders`, (await html(site, path)).status, 200)
   }
-  for (const path of ['/learn/no-such-post', '/learn/topic/no-such-topic', '/videos/no-such-video', '/coaches/no-such-coach', '/videos?category=cooking', '/videos/no-such-video/thumbnail.jpg']) {
+  for (const path of ['/learn/no-such-post', '/learn/topic/no-such-topic', '/learn/reading?kind=blogs', '/learn/reading?topic=no-such-topic', '/videos/no-such-video', '/coaches/no-such-coach', '/videos?category=cooking', '/videos/no-such-video/thumbnail.jpg']) {
     expect(`route ${path} is a 404`, (await html(site, path)).status, 404)
   }
-  const thumbnail = await fetch(new URL(`${SEEDED_VIDEO}/thumbnail.jpg`, site))
-  expect('a published video’s thumbnail is served from this site', [thumbnail.status, thumbnail.headers.get('content-type')?.startsWith('image/')], [200, true])
+  if (VIDEOS_LIVE) await videoPageCases(site, SEEDED_VIDEO)
+  else for (const path of videoRoutes) expect(`route ${path} is a 404 while videos are hidden`, (await html(site, path)).status, 404)
   const pastTheEnd = await html(site, '/learn/topic/beginner-running?page=40')
   expect('a page past the end redirects to the last page', [pastTheEnd.status, pastTheEnd.location], [307, '/learn/topic/beginner-running'])
 
@@ -333,21 +337,6 @@ async function siteCases(site: string) {
   await payload.update({ collection: 'posts', id: gone.id, data: { _status: 'draft' }, ...as(editor) })
   expect('route: an unpublished post is a 404 on the next request', (await html(site, `/learn/${goneSlug}`)).status, 404)
 
-  const plain = await html(site, SEEDED_VIDEO)
-  const playing = await html(site, `${SEEDED_VIDEO}?play=1`)
-  expect('the plain video page has no iframe', plain.body.includes('<iframe'), false)
-  expect('the plain video page loads nothing from YouTube', loadedUrls(plain.body).filter((url) => YOUTUBE_HOSTS.test(url)), [])
-  expect('the plain video page is indexable', robotsOf(plain.body), null)
-  expect('the play link goes to ?play=1', plain.body.includes(`href="${SEEDED_VIDEO}?play=1"`), true)
-  expect(
-    '?play=1 embeds the youtube-nocookie player',
-    /<iframe[^>]*src="https:\/\/www\.youtube-nocookie\.com\/embed\/placehold-a\?/.test(playing.body),
-    true,
-  )
-  expect('?play=1 is noindex', robotsOf(playing.body), 'noindex, follow')
-  expect('?play=1 is canonical to the plain page', canonicalOf(playing.body), new URL(SEEDED_VIDEO, site).href)
-  expect('the plain page is canonical to itself', canonicalOf(plain.body), new URL(SEEDED_VIDEO, site).href)
-
   const post = await html(site, SEEDED_POST)
   const articleLd = ofType<ArticleLd>(post.body, 'Article')
   expect(
@@ -372,6 +361,44 @@ async function siteCases(site: string) {
   )
   expect('the post page shows its references', post.body.includes('Placeholder reference one'), true)
 
+  const coach = await html(site, SEEDED_COACH)
+  const personLd = ofType<{ mainEntity?: { name?: string; url?: string } }>(coach.body, 'ProfilePage')?.mainEntity
+  expect('Person JSON-LD has name and profile URL', [personLd?.name, personLd?.url], ['Placeholder Coach A', new URL(SEEDED_COACH, site).href])
+  expect('the coach page lists their posts', coach.body.includes('Placeholder: planning a first ultra'), true)
+
+  for (const [label, body] of [
+    ['post', post.body],
+    ['coach', coach.body],
+  ] as const) {
+    const crumbs = ofType<{ itemListElement?: { position: number; item: string }[] }>(body, 'BreadcrumbList')
+    const items = crumbs?.itemListElement ?? []
+    expect(
+      `${label} BreadcrumbList is ordered from home with absolute URLs`,
+      [items.length >= 3, items.every((item, index) => item.position === index + 1 && item.item.startsWith(site))],
+      [true, true],
+    )
+  }
+}
+
+/** The player, its privacy, and its JSON-LD; run only while videos are live. */
+async function videoPageCases(site: string, path: string) {
+  const thumbnail = await fetch(new URL(`${path}/thumbnail.jpg`, site))
+  expect('a published video’s thumbnail is served from this site', [thumbnail.status, thumbnail.headers.get('content-type')?.startsWith('image/')], [200, true])
+  const plain = await html(site, path)
+  const playing = await html(site, `${path}?play=1`)
+  expect('the plain video page has no iframe', plain.body.includes('<iframe'), false)
+  expect('the plain video page loads nothing from YouTube', loadedUrls(plain.body).filter((url) => YOUTUBE_HOSTS.test(url)), [])
+  expect('the plain video page is indexable', robotsOf(plain.body), null)
+  expect('the play link goes to ?play=1', plain.body.includes(`href="${path}?play=1"`), true)
+  expect(
+    '?play=1 embeds the youtube-nocookie player',
+    /<iframe[^>]*src="https:\/\/www\.youtube-nocookie\.com\/embed\/placehold-a\?/.test(playing.body),
+    true,
+  )
+  expect('?play=1 is noindex', robotsOf(playing.body), 'noindex, follow')
+  expect('?play=1 is canonical to the plain page', canonicalOf(playing.body), new URL(path, site).href)
+  expect('the plain page is canonical to itself', canonicalOf(plain.body), new URL(path, site).href)
+
   const videoLd = ofType<VideoLd>(plain.body, 'VideoObject')
   expect(
     'VideoObject JSON-LD has name, description, thumbnail, upload date, duration, and embed URL',
@@ -385,25 +412,12 @@ async function siteCases(site: string) {
     ],
     ['string', 'string', true, 'string', 'PT4M12S', 'https://www.youtube-nocookie.com/embed/placehold-a'],
   )
-
-  const coach = await html(site, SEEDED_COACH)
-  const personLd = ofType<{ mainEntity?: { name?: string; url?: string } }>(coach.body, 'ProfilePage')?.mainEntity
-  expect('Person JSON-LD has name and profile URL', [personLd?.name, personLd?.url], ['Placeholder Coach A', new URL(SEEDED_COACH, site).href])
-  expect('the coach page lists their posts', coach.body.includes('Placeholder: planning a first ultra'), true)
-
-  for (const [label, body] of [
-    ['post', post.body],
-    ['video', plain.body],
-    ['coach', coach.body],
-  ] as const) {
-    const crumbs = ofType<{ itemListElement?: { position: number; item: string }[] }>(body, 'BreadcrumbList')
-    const items = crumbs?.itemListElement ?? []
-    expect(
-      `${label} BreadcrumbList is ordered from home with absolute URLs`,
-      [items.length >= 3, items.every((item, index) => item.position === index + 1 && item.item.startsWith(site))],
-      [true, true],
-    )
-  }
+  const crumbs = ofType<{ itemListElement?: { position: number; item: string }[] }>(plain.body, 'BreadcrumbList')?.itemListElement ?? []
+  expect(
+    'video BreadcrumbList is ordered from home with absolute URLs',
+    [crumbs.length >= 3, crumbs.every((item, index) => item.position === index + 1 && item.item.startsWith(site))],
+    [true, true],
+  )
 }
 
 try {

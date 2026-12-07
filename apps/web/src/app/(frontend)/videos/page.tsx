@@ -6,6 +6,7 @@ import React from 'react'
 import { findVideos, listVideoShelves } from '@/content/learn'
 
 import { Breadcrumbs, Pagination, VideoGrid } from '../learn/_components/lists'
+import { VIDEOS_LIVE } from '../site-nav'
 import { collectionPage, JsonLd } from '../structured-data'
 
 import '../learn/_components/learn.css'
@@ -16,6 +17,7 @@ const description = 'Technique, coach explainers, strength sessions, race prepar
 
 /** No category is the shelf view; an unknown category is a 404 rather than a silent fallback. */
 const readView = async (searchParams: Props['searchParams']) => {
+  if (!VIDEOS_LIVE) notFound()
   const params = await searchParams
   const page = parseListPage(params.page)
   if (params.category === undefined) return { category: null, page: 1 }

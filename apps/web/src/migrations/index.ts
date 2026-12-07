@@ -19,6 +19,7 @@ import * as migration_20261127_120000_intake from './20261127_120000_intake';
 import * as migration_20261127_120100_reviews from './20261127_120100_reviews';
 import * as migration_20261127_120200_nearest_news from './20261127_120200_nearest_news';
 import * as migration_20261207_120000_shoe_specs from './20261207_120000_shoe_specs';
+import * as migration_20261208_120000_readings from './20261208_120000_readings';
 
 export const migrations = [
   {
@@ -125,5 +126,10 @@ export const migrations = [
     up: migration_20261207_120000_shoe_specs.up,
     down: migration_20261207_120000_shoe_specs.down,
     name: '20261207_120000_shoe_specs',
+  },
+  {
+    up: migration_20261208_120000_readings.up,
+    down: migration_20261208_120000_readings.down,
+    name: '20261208_120000_readings',
   },
 ];

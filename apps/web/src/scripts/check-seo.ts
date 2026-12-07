@@ -8,6 +8,7 @@ import config from '@payload-config'
 import { todayIn } from '@erc/domain'
 import { getPayload, type RequiredDataFromCollectionSlug, type Where } from 'payload'
 
+import { VIDEOS_LIVE } from '@/app/(frontend)/site-nav'
 import type { Staff } from '@/payload-types'
 
 const site = process.env.ERC_CHECK_URL ?? ''
@@ -109,13 +110,14 @@ async function sitemapCases() {
   expect('no filtered or paginated view is listed', paths.filter((path) => path.includes('?')), [])
   expect(
     'the static sections and site pages are listed',
-    ['/', '/races', '/learn', '/videos', '/plans', '/athletes', '/coaching', '/about', '/contact', '/resources', '/privacy'].filter((path) => !listed.has(path)),
+    ['/', '/races', '/learn', ...(VIDEOS_LIVE ? ['/videos'] : []), '/plans', '/athletes', '/coaching', '/about', '/contact', '/resources', '/privacy'].filter((path) => !listed.has(path)),
     [],
   )
   expect('the published post is listed', listed.has(`/learn/${slugs.live}`), true)
   expect('a draft post is not listed', listed.has(`/learn/${slugs.draft}`), false)
   expect('a noindex post is not listed', listed.has(`/learn/${slugs.hidden}`), false)
   expect('a draft video is not listed', listed.has(`/videos/${slugs.video}`), false)
+  if (!VIDEOS_LIVE) expect('no video page is listed while videos are hidden', paths.filter((path) => path.startsWith('/videos')), [])
 
   const athletes = await payload.find({ collection: 'athletes', depth: 0, pagination: false, select: { slug: true, moderation: true, visibility: true } })
   const privateAthletes = athletes.docs.filter((a) => a.moderation.state !== 'approved' || a.visibility.profile !== 'public').map((a) => a.slug)
@@ -197,8 +199,13 @@ async function structuredDataCases() {
     ['/learn', 'CollectionPage'],
     ['/learn/topic/beginner-running', 'CollectionPage'],
     [`/learn/${slugs.live}`, 'Article'],
-    ['/videos', 'CollectionPage'],
-    ['/videos/placeholder-video-running-form-drills', 'VideoObject'],
+    ...(VIDEOS_LIVE
+      ? ([
+          ['/videos', 'CollectionPage'],
+          ['/videos/placeholder-video-running-form-drills', 'VideoObject'],
+        ] as [string, string][])
+      : []),
+    ['/learn/reading', 'CollectionPage'],
     ['/coaches/placeholder-coach-a', 'ProfilePage'],
     ['/plans', 'ItemList'],
     ['/plans/beginner-5k-placeholder', 'Course'],

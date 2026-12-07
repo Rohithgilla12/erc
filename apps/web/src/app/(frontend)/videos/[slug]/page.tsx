@@ -12,6 +12,7 @@ import { absoluteUrl } from '@/site-config'
 import { formatDay } from '../../learn/_components/format'
 import { Breadcrumbs, RelatedList } from '../../learn/_components/lists'
 import { thumbnailPath, videoObject } from '../../learn/_components/structured-data'
+import { VIDEOS_LIVE } from '../../site-nav'
 import { breadcrumbList, JsonLd } from '../../structured-data'
 
 import '../../learn/_components/learn.css'
@@ -19,6 +20,7 @@ import '../../learn/_components/learn.css'
 type Props = { params: Promise<{ slug: string }>; searchParams: Promise<{ play?: string | string[] }> }
 
 const videoOf = async (params: Props['params']) => {
+  if (!VIDEOS_LIVE) notFound()
   const video = await getVideo((await params).slug)
   if (!video) notFound()
   return video

@@ -39,7 +39,7 @@ export const contentKindOf = (collection: string): ContentKind | null =>
   (Object.keys(CONTENT_KINDS) as ContentKind[]).find((kind) => CONTENT_KINDS[kind].collection === collection) ?? null
 
 /** A post at `/learn/<slug>` with one of these slugs would be shadowed by a learning-centre route. */
-export const isReservedPostSlug = (slug: string): boolean => slug === 'topic'
+export const isReservedPostSlug = (slug: string): boolean => slug === 'topic' || slug === 'reading'
 
 const WORDS_PER_MINUTE = 200
 

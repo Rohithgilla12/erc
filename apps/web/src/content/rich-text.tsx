@@ -4,17 +4,21 @@ import type { SerializedEditorState } from '@payloadcms/richtext-lexical/lexical
 import { RichText as LexicalRichText, type JSXConverter, type JSXConvertersFunction } from '@payloadcms/richtext-lexical/react'
 import React from 'react'
 
+import { VIDEOS_LIVE } from '@/app/(frontend)/site-nav'
+
 type LinkNode = SerializedLinkNode | SerializedAutoLinkNode
 
 /**
  * Where a link sends the reader, or null to show its text unlinked. Payload stores any URL that parses, `javascript:`
  * and `data:` included, so a custom link renders only if `parseTextLinkHref` accepts it. An internal link resolves only
- * while the reader may see its target; otherwise the target arrives unpopulated and has no public address.
+ * while the reader may see its target; otherwise the target arrives unpopulated and has no public address. A link to a
+ * video renders as text while videos are hidden.
  */
 const hrefOf = ({ fields }: LinkNode): string | null => {
   if ('linkType' in fields && fields.linkType === 'internal') {
     const doc = fields.doc
     const kind = doc ? contentKindOf(doc.relationTo) : null
+    if (kind === 'video' && !VIDEOS_LIVE) return null
     const slug = doc && typeof doc.value === 'object' ? parseSlug(String((doc.value as { slug?: unknown }).slug ?? '')) : null
     return kind && slug?.ok ? contentPath({ kind, slug: slug.value }) : null
   }

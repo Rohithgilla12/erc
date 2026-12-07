@@ -1,9 +1,16 @@
+/**
+ * Videos are hidden until the library has real videos. This one switch takes the section out of the nav and sitemap,
+ * makes `/videos` and every video page a 404, and drops videos from related links and article bodies. The collection
+ * and its admin stay as they are; set it to true to bring everything back.
+ */
+export const VIDEOS_LIVE: boolean = false
+
 /** The one list of top-level sections. Header, footer and sitemap read it, so adding a section is one line. */
 export const SITE_SECTIONS = [
   { href: '/races', label: 'Races' },
   { href: '/news', label: 'News' },
   { href: '/learn', label: 'Learn' },
-  { href: '/videos', label: 'Videos' },
+  ...(VIDEOS_LIVE ? [{ href: '/videos', label: 'Videos' } as const] : []),
   { href: '/plans', label: 'Training plans' },
   { href: '/shoes', label: 'Shoes' },
   { href: '/athletes', label: 'Athletes' },

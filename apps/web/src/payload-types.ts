@@ -77,6 +77,7 @@ export interface Config {
     posts: Post;
     videos: Video;
     news: News;
+    readings: Reading;
     pages: Page;
     enquiries: Enquiry;
     subscribers: Subscriber;
@@ -105,6 +106,7 @@ export interface Config {
     posts: PostsSelect<false> | PostsSelect<true>;
     videos: VideosSelect<false> | VideosSelect<true>;
     news: NewsSelect<false> | NewsSelect<true>;
+    readings: ReadingsSelect<false> | ReadingsSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
     enquiries: EnquiriesSelect<false> | EnquiriesSelect<true>;
     subscribers: SubscribersSelect<false> | SubscribersSelect<true>;
@@ -830,6 +832,58 @@ export interface News {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Articles on other sites that Learn links to. Write the title and summary yourself; never paste their text.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "readings".
+ */
+export interface Reading {
+  id: number;
+  /**
+   * Our own title for the card, not the article’s headline.
+   */
+  title: string;
+  /**
+   * What a club runner will learn from it, in your own words. Up to 280 characters.
+   */
+  summary: string;
+  /**
+   * The original article. Each link can be listed once.
+   */
+  url: string;
+  /**
+   * Who published it, such as TrainingPeaks or a coach’s name.
+   */
+  sourceName: string;
+  sourceKind: 'platform' | 'nutrition' | 'coach' | 'publication';
+  topics?: (number | Topic)[] | null;
+  /**
+   * Optional. When the source published it, if the page says.
+   */
+  publishedOn?: string | null;
+  /**
+   * Shows a note that this is general information and to check with a coach or doctor.
+   */
+  medical?: boolean | null;
+  workflow?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  /**
+   * Applied when you save.
+   */
+  reviewRequest?: ('submit' | 'request_changes') | null;
+  reviewNote?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
  * Home, About, Coaching and Contact. Until a page is published, the site shows a built-in version of it.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1514,6 +1568,10 @@ export interface PayloadLockedDocument {
         value: number | News;
       } | null)
     | ({
+        relationTo: 'readings';
+        value: number | Reading;
+      } | null)
+    | ({
         relationTo: 'pages';
         value: number | Page;
       } | null)
@@ -1920,6 +1978,26 @@ export interface NewsSelect<T extends boolean = true> {
   sourceName?: T;
   relatedRace?: T;
   publishedOn?: T;
+  workflow?: T;
+  reviewRequest?: T;
+  reviewNote?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "readings_select".
+ */
+export interface ReadingsSelect<T extends boolean = true> {
+  title?: T;
+  summary?: T;
+  url?: T;
+  sourceName?: T;
+  sourceKind?: T;
+  topics?: T;
+  publishedOn?: T;
+  medical?: T;
   workflow?: T;
   reviewRequest?: T;
   reviewNote?: T;

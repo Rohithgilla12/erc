@@ -30,6 +30,7 @@ import { unstable_cache } from 'next/cache'
 import { getPayload, type Payload, type Where } from 'payload'
 import { cache } from 'react'
 
+import { VIDEOS_LIVE } from '@/app/(frontend)/site-nav'
 import { collectionTag } from '@/cms/revalidate'
 import type { ErcSlug } from '@/cms/slugs'
 import type { Coach as CoachDoc, Media, Post as PostDoc, Topic as TopicDoc, Video as VideoDoc } from '@/payload-types'
@@ -307,8 +308,11 @@ const linkTo = (kind: ContentLink['kind'], doc: { slug?: string | null; title?: 
   return slug.ok && doc.title ? [{ kind, slug: slug.value, title: doc.title } as ContentLink] : []
 }
 
+// While videos are hidden, a related video would link to a 404, so it is left out.
 const relatedOf = (related: PostDoc['related']): ContentLink[] =>
-  (related ?? []).flatMap((item) => (typeof item.value === 'object' ? linkTo(item.relationTo === 'posts' ? 'post' : 'video', item.value) : []))
+  (related ?? []).flatMap((item) =>
+    typeof item.value === 'object' && (item.relationTo === 'posts' || VIDEOS_LIVE) ? linkTo(item.relationTo === 'posts' ? 'post' : 'video', item.value) : [],
+  )
 
 const parsePostSummary = (doc: PostDoc): PostSummary => ({
   kind: 'post',
