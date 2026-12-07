@@ -50,7 +50,7 @@ const newestBy = () => {
 const isIndexed = (doc: { seo?: { noindex?: boolean | null } | null }) => !doc.seo?.noindex
 
 async function editorialEntries(payload: Payload) {
-  const [posts, videos, topics, coaches, pages, news, readings] = await Promise.all([
+  const [posts, videos, topics, coaches, pages, news, readings, gear] = await Promise.all([
     payload.find({ collection: 'posts', ...anonymous, select: { slug: true, topics: true, authors: true, updatedAt: true, workflow: true, seo: { noindex: true } } }),
     payload.find({ collection: 'videos', ...anonymous, select: { slug: true, updatedAt: true, workflow: true, seo: { noindex: true } } }),
     payload.find({ collection: 'topics', ...anonymous, select: { slug: true, updatedAt: true, workflow: true } }),
@@ -58,6 +58,7 @@ async function editorialEntries(payload: Payload) {
     payload.find({ collection: 'pages', ...anonymous, select: { slug: true, updatedAt: true, workflow: true, seo: { noindex: true } } }),
     payload.find({ collection: 'news', ...anonymous, select: { slug: true, updatedAt: true, workflow: true } }),
     payload.find({ collection: 'readings', ...anonymous, select: { updatedAt: true, workflow: true } }),
+    payload.find({ collection: 'gear', ...anonymous, select: { slug: true, updatedAt: true, workflow: true } }),
   ])
   const byTopic = newestBy()
   const byCoach = newestBy()
@@ -77,12 +78,14 @@ async function editorialEntries(payload: Payload) {
     learn: latest(indexedPosts.map(changedAt)),
     videos: latest(indexedVideos.map(changedAt)),
     news: latest(news.docs.map(changedAt)),
+    gear: latest(gear.docs.map(changedAt)),
     sitePage,
     entries: [
       ...(readings.docs.length > 0 ? [{ path: '/learn/reading', lastModified: latest(readings.docs.map(changedAt)) }] : []),
       ...indexedPosts.map((post) => ({ path: `/learn/${post.slug}`, lastModified: changedAt(post) })),
       ...indexedVideos.map((video) => ({ path: `/videos/${video.slug}`, lastModified: changedAt(video) })),
       ...news.docs.map((item) => ({ path: `/news/${item.slug}`, lastModified: changedAt(item) })),
+      ...gear.docs.map((item) => ({ path: `/gear/${item.slug}`, lastModified: changedAt(item) })),
       ...topics.docs.map((topic) => ({ path: `/learn/topic/${topic.slug}`, lastModified: latest([changedAt(topic), byTopic.of(String(topic.id))]) })),
       ...coaches.docs.map((coach) => ({ path: `/coaches/${coach.slug}`, lastModified: latest([changedAt(coach), byCoach.of(String(coach.id))]) })),
     ],
@@ -144,6 +147,7 @@ async function readSitemap(today: LocalDate): Promise<SitemapEntry[]> {
     '/plans': latest(indexedPlans.map((plan) => plan.updatedAt)),
     '/athletes': latest(athletes.map((entry) => entry.lastModified)),
     '/shoes': latest(shoeEntries.map((entry) => entry.lastModified)),
+    '/gear': editorial.gear,
   }
   const sitePages: Readonly<Record<string, string>> = { '/coaching': 'coaching', '/about': 'about', '/contact': 'contact' }
   return [
@@ -151,8 +155,9 @@ async function readSitemap(today: LocalDate): Promise<SitemapEntry[]> {
     ...SITE_SECTIONS.flatMap(({ href }) => {
       const slug = sitePages[href]
       if (slug) return editorial.sitePage(slug, href)
-      // News starts empty and stays staff-curated, so its listing waits for its first item rather than index an empty page.
+      // News and gear start empty and stay staff-curated, so each listing waits for its first item rather than index an empty page.
       if (href === '/news' && editorial.news === null) return []
+      if (href === '/gear' && editorial.gear === null) return []
       return [{ path: href, lastModified: sectionDates[href] ?? null }]
     }),
     { path: '/resources', lastModified: latest(resources.map((resource) => resource.updatedAt)) },

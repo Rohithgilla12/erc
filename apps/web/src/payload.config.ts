@@ -8,6 +8,7 @@ import { Athletes } from './cms/collections/athletes'
 import { Claims, memberRequestIndexes } from './cms/collections/claims'
 import { Coaches } from './cms/collections/coaches'
 import { Enquiries } from './cms/collections/enquiries'
+import { Gear } from './cms/collections/gear'
 import { Media } from './cms/collections/media'
 import { Members } from './cms/collections/members'
 import { News } from './cms/collections/news'
@@ -48,7 +49,7 @@ export default buildErcConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Staff, Media, Coaches, Races, Athletes, Results, Topics, Posts, Videos, News, Readings, Pages, Enquiries, Subscribers, Resources, TrainingPlans, Members, Claims, ProfileChanges, Shoes, Reviews, Questions],
+  collections: [Staff, Media, Coaches, Races, Athletes, Results, Topics, Posts, Videos, News, Readings, Gear, Pages, Enquiries, Subscribers, Resources, TrainingPlans, Members, Claims, ProfileChanges, Shoes, Reviews, Questions],
   endpoints: [revalidateEndpoint],
   editor: lexicalEditor(),
   // Pages read through the Local API and the admin through REST, so GraphQL would only be one more public surface.

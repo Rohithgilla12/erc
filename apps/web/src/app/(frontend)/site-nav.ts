@@ -13,6 +13,7 @@ export const SITE_SECTIONS = [
   ...(VIDEOS_LIVE ? [{ href: '/videos', label: 'Videos' } as const] : []),
   { href: '/plans', label: 'Training plans' },
   { href: '/shoes', label: 'Shoes' },
+  { href: '/gear', label: 'Gear' },
   { href: '/athletes', label: 'Athletes' },
   { href: '/coaching', label: 'Coaching' },
   { href: '/about', label: 'About' },
