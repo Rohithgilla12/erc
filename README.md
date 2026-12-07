@@ -44,6 +44,7 @@ pnpm --filter @erc/web payload run src/scripts/seed-articles.ts       # the six 
 pnpm --filter @erc/web payload run src/scripts/check-articles.ts      # after seeding; the articles are hidden from the public and in review for staff
 pnpm --filter @erc/web payload run src/scripts/seed-pages.ts          # placeholder Home, About, Coaching, Contact, published
 pnpm --filter @erc/web payload run src/scripts/seed-plans.ts          # placeholder 5K and 10K plans and one PDF, replaced on re-run
+pnpm --filter @erc/web payload run src/scripts/publish-plans.ts       # the real Couch to 5K, First 10K and First half marathon plans and their PDFs; production-safe, creates missing ones only and never touches an existing plan; needs R2_* when ERC_SITE_URL is a deployed site
 pnpm --filter @erc/web payload run src/scripts/check-plans.ts         # after seeding; ERC_CHECK_URL=<site> adds the page and /downloads cases
 pnpm --filter @erc/web payload run src/scripts/check-newsletter.ts    # needs ERC_CHECK_URL=<site> and MAILPIT_URL=<mailpit>; the site's SMTP must send to that Mailpit; also checks the hourly email caps
 ERC_CHECK_URL=<site> pnpm --filter @erc/web payload run src/scripts/check-athlete-claims.ts   # claims, profile edits, consent, photos; share MEDIA_DIR with the site
