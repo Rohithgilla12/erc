@@ -1,6 +1,6 @@
 .reading-list {
   display: grid;
-  gap: var(--space-3);
+  gap: var(--space-4);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -16,7 +16,11 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   background: var(--color-surface);
-  transition: transform var(--duration-press) var(--ease-out);
+  box-shadow: var(--shadow-card);
+  transition:
+    transform var(--duration-press) var(--ease-out),
+    border-color var(--duration-press) var(--ease-out),
+    box-shadow var(--duration-press) var(--ease-out);
 }
 
 .reading-card:active {
@@ -67,6 +71,7 @@
 
 .reading-summary {
   color: var(--color-text-muted);
+  font-size: var(--text-sm);
 }
 
 .reading-medical {
@@ -107,15 +112,16 @@
 }
 
 .reading-filters .pill[aria-current='true'] {
-  border-color: var(--color-text);
-  background: var(--color-text);
-  color: var(--color-bg);
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: var(--weight-medium);
 }
 
 .reading-filters .count {
   margin-left: var(--space-2);
   font-variant-numeric: tabular-nums;
-  opacity: 0.7;
+  opacity: 0.75;
 }
 
 @media (min-width: 40rem) {
@@ -132,11 +138,13 @@
 
 @media (hover: hover) and (pointer: fine) {
   .reading-card:hover {
+    transform: translateY(-1px);
     border-color: var(--color-border-strong);
+    box-shadow: var(--shadow-card-hover);
   }
 
   .reading-card:hover :is(h2, h3) a {
-    text-decoration: underline;
+    color: var(--color-accent-text);
   }
 }
 

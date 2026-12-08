@@ -8,6 +8,7 @@
 .shoe-detail-head {
   display: grid;
   gap: var(--space-2);
+  max-width: 46rem;
 }
 
 .shoes-head h1,
@@ -21,6 +22,16 @@
   min-width: 0;
 }
 
+@media (min-width: 40rem) {
+  .shoe-filter-groups {
+    padding: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card);
+  }
+}
+
 .shoe-filter-group {
   display: grid;
   gap: var(--space-1);
@@ -30,7 +41,7 @@
 .shoe-filter-label {
   margin: 0;
   font-size: var(--text-xs);
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-bold);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--color-text-muted);
@@ -46,21 +57,24 @@
 }
 
 .shoe-filters .pill {
+  min-height: 2.375rem;
   padding: 0 var(--space-3);
   font-size: var(--text-sm);
   white-space: nowrap;
 }
 
 .shoe-filters .pill[aria-current] {
-  border-color: var(--color-text);
-  background: var(--color-text);
-  color: var(--color-bg);
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: var(--weight-medium);
 }
 
 .shoe-filters .pill[aria-disabled='true'] {
   border-style: dashed;
   color: var(--color-text-muted);
   pointer-events: none;
+  opacity: 0.55;
 }
 
 /* Five rows of wrapped pills would push the shoes below the fold on a phone, so each group scrolls sideways instead. */
@@ -111,11 +125,12 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
-  margin: 0;
+  margin: auto 0 0;
+  padding-top: var(--space-2);
 }
 
 .shoe-price {
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-bold);
   font-variant-numeric: tabular-nums;
 }
 
@@ -143,39 +158,59 @@
 
 .shoe-list {
   display: grid;
+  gap: var(--space-4);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+@media (min-width: 52rem) {
+  .shoe-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .shoe-item {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-3);
-  padding: var(--space-4) 0;
-  border-bottom: 1px solid var(--color-border);
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  transition:
+    transform var(--duration-press) var(--ease-out),
+    border-color var(--duration-press) var(--ease-out),
+    box-shadow var(--duration-press) var(--ease-out);
 }
 
-.shoe-item:first-child {
-  border-top: 1px solid var(--color-border);
+.shoe-item:active {
+  transform: scale(var(--press-scale-card));
 }
 
-@media (min-width: 40rem) {
+@media (min-width: 34rem) {
   .shoe-item:has(.shoe-thumb) {
-    grid-template-columns: 8rem minmax(0, 1fr);
+    grid-template-columns: 8.5rem minmax(0, 1fr);
   }
 }
 
 .shoe-thumb {
   width: 100%;
-  max-width: 8rem;
+  max-width: 8.5rem;
   aspect-ratio: 4 / 3;
+  padding: var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-sunken);
   object-fit: contain;
 }
 
 .shoe-item-text {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: var(--space-1);
+  min-width: 0;
 }
 
 .shoe-item h2 {
@@ -183,28 +218,62 @@
   font-size: var(--text-xl);
 }
 
+.shoe-item h2 a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.shoe-item h2 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.shoe-item h2 a:focus-visible {
+  outline: none;
+}
+
+.shoe-item h2 a:focus-visible::after {
+  outline: 2px solid var(--color-accent-text);
+  outline-offset: 2px;
+}
+
 .shoe-brand {
   margin: 0;
-  font-size: var(--text-sm);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   color: var(--color-text-muted);
 }
 
 .shoe-brand a {
-  color: inherit;
+  position: relative;
+  z-index: 2;
+  color: var(--color-accent-text);
+  text-decoration: none;
+}
+
+.shoe-brand a:hover {
+  text-decoration: underline;
 }
 
 .shoe-description {
-  margin: 0;
+  margin: var(--space-1) 0 0;
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
 }
 
 .shoe-summary {
-  margin: 0;
+  margin: var(--space-1) 0 0;
   font-size: var(--text-sm);
-  color: var(--color-text-muted);
+  color: var(--color-text);
+  font-weight: var(--weight-medium);
   font-variant-numeric: tabular-nums;
 }
 
@@ -213,7 +282,7 @@
 .shoe-specs {
   display: grid;
   gap: var(--space-3);
-  max-width: 40rem;
+  max-width: 44rem;
 }
 
 .shoe-best-for h2,
@@ -251,28 +320,40 @@
   width: 100%;
   max-width: 32rem;
   height: auto;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
 }
 
 .shoe-facts {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
-  gap: var(--space-2) var(--space-4);
+  gap: var(--space-2) var(--space-5);
   margin: 0;
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
 }
 
 .shoe-facts dt {
+  font-size: var(--text-sm);
   color: var(--color-text-muted);
 }
 
 .shoe-facts dd {
   margin: 0;
   overflow-wrap: anywhere;
+  font-weight: var(--weight-medium);
   font-variant-numeric: tabular-nums;
 }
 
 .shoe-about {
   margin: 0;
-  max-width: 40rem;
+  max-width: 44rem;
+  font-size: var(--text-lg);
 }
 
 .shoes .lede {
@@ -301,7 +382,28 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .shoe-item:hover {
+    transform: translateY(-1px);
+    border-color: var(--color-border-strong);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .shoe-item:hover h2 a {
+    color: var(--color-accent-text);
+  }
+
   .shoe-detail .back-link:hover {
     color: var(--color-text);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shoe-item {
+    transition: opacity var(--duration-press) var(--ease-out);
+  }
+
+  .shoe-item:active {
+    transform: none;
+    opacity: 0.75;
   }
 }

@@ -28,7 +28,7 @@
 
 .stars {
   letter-spacing: 0.1em;
-  color: var(--color-text);
+  color: var(--color-accent-text);
 }
 
 .stars-empty {
@@ -37,6 +37,7 @@
 
 .feedback-list {
   display: grid;
+  gap: var(--space-3);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -45,12 +46,11 @@
 .feedback-list > li {
   display: grid;
   gap: var(--space-2);
-  padding: var(--space-4) 0;
-  border-bottom: 1px solid var(--color-border);
-}
-
-.feedback-list > li:first-child {
-  border-top: 1px solid var(--color-border);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
 }
 
 .review-rating {
@@ -95,8 +95,10 @@
 .answer {
   display: grid;
   gap: var(--space-1);
-  padding-left: var(--space-4);
-  border-left: 2px solid var(--color-border-strong);
+  padding: var(--space-2) var(--space-4);
+  border-left: 3px solid var(--color-accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--color-surface-sunken);
 }
 
 .feedback-status,
@@ -109,6 +111,11 @@
   display: grid;
   gap: var(--space-3);
   max-width: 40rem;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
 }
 
 .feedback-short {
@@ -133,6 +140,7 @@
 
 .rating-options label {
   position: relative;
+  cursor: pointer;
 }
 
 .rating-options input {
@@ -140,6 +148,7 @@
   opacity: 0;
   inset: 0;
   margin: 0;
+  cursor: pointer;
 }
 
 .rating-options span {
@@ -154,9 +163,10 @@
 }
 
 .rating-options input:checked + span {
-  border-color: var(--color-text);
-  background: var(--color-text);
-  color: var(--color-bg);
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: var(--weight-bold);
 }
 
 .rating-options input:focus-visible + span {

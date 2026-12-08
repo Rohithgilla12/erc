@@ -190,46 +190,44 @@ export default async function AthleteWeekReviewPage({ params, searchParams }: Pr
         </p>
       ) : null}
 
-      {/* Weekly Stats Card */}
+      {/* Weekly Stats */}
       <section aria-labelledby="weekly-stats-heading" className="coaching-section">
         <h2 id="weekly-stats-heading">Weekly Summary</h2>
-        <div className="coaching-card">
-          <div className="member-stats">
-            <div className="member-stat">
-              <span className="member-stat-title">Total Distance</span>
-              <p className="member-stat-value">{formatKm(summary.totalMetres as Metres)}</p>
-            </div>
-            <div className="member-stat">
-              <span className="member-stat-title">Moving Time</span>
-              <p className="member-stat-value">{formatDuration(summary.totalSeconds as Seconds)}</p>
-            </div>
-            <div className="member-stat">
-              <span className="member-stat-title">Total Runs</span>
-              <p className="member-stat-value">{summary.runCount}</p>
-            </div>
-            <div className="member-stat">
-              <span className="member-stat-title">Volume vs Last Week</span>
-              <p className="member-stat-value">
-                {summary.volumeChangePct !== null
-                  ? `${summary.volumeChangePct >= 0 ? '+' : ''}${summary.volumeChangePct}%`
-                  : 'N/A'}
-              </p>
-            </div>
+        <div className="member-stats member-stats--four">
+          <div className="member-stat">
+            <span className="member-stat-title">Total Distance</span>
+            <p className="member-stat-value">{formatKm(summary.totalMetres as Metres)}</p>
           </div>
-
-          {summary.flags.length > 0 ? (
-            <div className="coaching-flags-row">
-              <span className="coaching-review-label">Triggered flags:</span>
-              <ul className="coaching-pill-list">
-                {summary.flags.map((flag) => (
-                  <li key={flag} className="roster-pill roster-pill--flag">
-                    {FLAG_LABELS[flag] ?? flag}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
+          <div className="member-stat">
+            <span className="member-stat-title">Moving Time</span>
+            <p className="member-stat-value">{formatDuration(summary.totalSeconds as Seconds)}</p>
+          </div>
+          <div className="member-stat">
+            <span className="member-stat-title">Total Runs</span>
+            <p className="member-stat-value">{summary.runCount}</p>
+          </div>
+          <div className="member-stat">
+            <span className="member-stat-title">Volume vs Last Week</span>
+            <p className="member-stat-value">
+              {summary.volumeChangePct !== null
+                ? `${summary.volumeChangePct >= 0 ? '+' : ''}${summary.volumeChangePct}%`
+                : 'N/A'}
+            </p>
+          </div>
         </div>
+
+        {summary.flags.length > 0 ? (
+          <div className="coaching-flags-row">
+            <span className="coaching-review-label">Triggered flags:</span>
+            <ul className="coaching-pill-list">
+              {summary.flags.map((flag) => (
+                <li key={flag} className="roster-pill roster-pill--flag">
+                  {FLAG_LABELS[flag] ?? flag}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
       </section>
 
       {/* Athlete Check-in Card */}
@@ -289,7 +287,7 @@ export default async function AthleteWeekReviewPage({ params, searchParams }: Pr
       {load.ok && load.data.shared ? (
         <section aria-labelledby="training-load-heading" className="coaching-section">
           <h2 id="training-load-heading">Training load</h2>
-          <p className="member-note">From the heart rate on {athlete.name}’s runs. Shared by {athlete.name}; only you and they see it.</p>
+          <p className="member-note">From the heart rate on {athlete.name}&rsquo;s runs. Shared by {athlete.name}; only you and they see it.</p>
           {load.data.load.kind === 'ready' ? <LoadSummary load={load.data.load} who={athlete.name} /> : <LoadNeeds missing={load.data.load.missing} who={athlete.name} />}
           <HowItWorks />
           <PoweredByStrava />
@@ -297,7 +295,7 @@ export default async function AthleteWeekReviewPage({ params, searchParams }: Pr
       ) : null}
 
       {/* Weekly Runs Log */}
-      <section aria-labelledby="runs-log-heading" className="coaching-section">
+      <section aria-labelledby="runs-log-heading" className="coaching-section member-card">
         <h2 id="runs-log-heading">Runs Log ({runs.length})</h2>
         {runs.length === 0 ? (
           <p className="member-note">No runs logged for this week.</p>
@@ -333,7 +331,7 @@ export default async function AthleteWeekReviewPage({ params, searchParams }: Pr
       </section>
 
       {/* Week Review Editor */}
-      <section aria-labelledby="review-editor-heading" className="coaching-section">
+      <section aria-labelledby="review-editor-heading" className="coaching-section member-card">
         <div className="coaching-header-row">
           <h2 id="review-editor-heading">Weekly Coach Review</h2>
           {review?.sharedAt ? (

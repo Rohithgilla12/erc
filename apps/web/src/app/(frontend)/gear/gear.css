@@ -8,7 +8,7 @@
 .gear-detail-head {
   display: grid;
   gap: var(--space-2);
-  max-width: 44rem;
+  max-width: 46rem;
 }
 
 .gear .lede {
@@ -32,32 +32,44 @@
 .gear-group {
   display: grid;
   gap: var(--space-3);
-  scroll-margin-top: var(--space-4);
+  scroll-margin-top: 5rem;
 }
 
 .gear-group h2 {
   margin: 0;
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--color-border);
   font-size: var(--text-xl);
 }
 
 .gear-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
-  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: var(--space-4);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .gear-card {
-  display: grid;
-  align-content: start;
+  position: relative;
+  display: flex;
+  flex-direction: column;
   gap: var(--space-1);
   min-width: 0;
   padding: var(--space-4);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  transition:
+    transform var(--duration-press) var(--ease-out),
+    border-color var(--duration-press) var(--ease-out),
+    box-shadow var(--duration-press) var(--ease-out);
+}
+
+.gear-card:active {
+  transform: scale(var(--press-scale-card));
 }
 
 .gear-card h3 {
@@ -66,31 +78,64 @@
   overflow-wrap: anywhere;
 }
 
+.gear-card h3 a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.gear-card h3 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.gear-card h3 a:focus-visible {
+  outline: none;
+}
+
+.gear-card h3 a:focus-visible::after {
+  outline: 2px solid var(--color-accent-text);
+  outline-offset: 2px;
+}
+
 .gear-thumb {
   width: 100%;
   aspect-ratio: 4 / 3;
   margin-bottom: var(--space-2);
+  padding: var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-sunken);
   object-fit: contain;
 }
 
 .gear-brand {
-  font-size: var(--text-sm);
-  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-accent-text);
 }
 
 .gear-description {
+  margin-top: var(--space-1);
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
 }
 
 .gear-meta {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-1) var(--space-3);
+  margin-top: auto;
+  padding-top: var(--space-2);
   font-size: var(--text-sm);
-  color: var(--color-text-muted);
+  font-weight: var(--weight-medium);
+  color: var(--color-text);
 }
 
 .gear-flag {
@@ -98,7 +143,7 @@
   border: 1px solid var(--color-accent);
   border-radius: var(--radius-pill);
   background: var(--color-accent-soft);
-  color: var(--color-text);
+  color: var(--color-accent-text);
   font-size: var(--text-xs);
   font-weight: var(--weight-medium);
 }
@@ -126,18 +171,26 @@
 
 .gear-detail .gear-meta {
   align-items: center;
+  margin-top: 0;
+  padding-top: 0;
+  color: var(--color-text-muted);
+  font-weight: normal;
 }
 
 .gear-image {
   width: 100%;
   max-width: 32rem;
   height: auto;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
 }
 
 .gear-about,
 .gear-section,
 .gear-caution {
-  max-width: 42rem;
+  max-width: 44rem;
 }
 
 .gear-about {
@@ -200,7 +253,28 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .gear-card:hover {
+    transform: translateY(-1px);
+    border-color: var(--color-border-strong);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .gear-card:hover h3 a {
+    color: var(--color-accent-text);
+  }
+
   .gear-detail .back-link:hover {
     color: var(--color-text);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gear-card {
+    transition: opacity var(--duration-press) var(--ease-out);
+  }
+
+  .gear-card:active {
+    transform: none;
+    opacity: 0.75;
   }
 }

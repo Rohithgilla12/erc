@@ -60,30 +60,39 @@ export default async function SignInPage({ searchParams }: Props) {
   const email = emailSignInOpen()
   if (!google && !email) {
     return (
-      <div className="page member-page">
-        <h1>Sign-in is not open yet</h1>
-        <p className="member-lede">Member sign-in is not set up yet. Everything else on the site works without it.</p>
+      <div className="page member-page member-page--narrow">
+        <div className="member-card">
+          <h1>Sign-in is not open yet</h1>
+          <p className="member-lede">Member sign-in is not set up yet. Everything else on the site works without it.</p>
+        </div>
       </div>
     )
   }
   const reason = search.google
   const notice = typeof reason === 'string' ? GOOGLE_NOTICES[reason] : undefined
   return (
-    <div className="page member-page">
-      <h1>Sign in</h1>
+    <div className="page member-page member-page--narrow">
+      <header>
+        <h1>Sign in</h1>
+        {next?.startsWith('/athletes') && !notice ? <p className="member-lede">{NEXT_NOTICE}</p> : null}
+      </header>
       {notice ? (
         <p className="member-alert" role="alert">
           {notice}
         </p>
       ) : null}
-      {next?.startsWith('/athletes') && !notice ? <p className="member-lede">{NEXT_NOTICE}</p> : null}
-      {google ? <GoogleSignIn next={next} /> : null}
-      {google && email ? <p className="member-lede">Or, without Google:</p> : null}
+      {google ? (
+        <div className="member-card">
+          <GoogleSignIn next={next} />
+        </div>
+      ) : null}
       {email ? (
-        <>
-          <p className="member-lede">Enter your email address and we will send you a six-digit code. There is no password.</p>
+        <div className="member-card">
+          <p className="member-lede">
+            {google ? 'Or, without Google: enter' : 'Enter'} your email address and we will send you a six-digit code. There is no password.
+          </p>
           <SignInForm initial={{ step: 'email', token: issueFormToken('sign-in'), email: '', next }} />
-        </>
+        </div>
       ) : null}
     </div>
   )

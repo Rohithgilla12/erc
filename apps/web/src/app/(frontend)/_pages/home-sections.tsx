@@ -21,7 +21,12 @@ export async function RacesNearYou() {
   const today = todayIn('Asia/Kolkata')
   return (
     <section className="block" aria-labelledby="races-near-you">
-      <h2 id="races-near-you">Races near you</h2>
+      <div className="block-head">
+        <h2 id="races-near-you">Races near you</h2>
+        <a className="block-more" href={`/races?near=${city.slug}`}>
+          More races near {city.name} &rarr;
+        </a>
+      </div>
       {races.length > 0 ? (
         <ul className="race-list featured-race-list">
           {races.map(({ race, distance }) => (
@@ -31,11 +36,6 @@ export async function RacesNearYou() {
       ) : (
         <p className="block-empty">No upcoming races are listed yet.</p>
       )}
-      <p>
-        <a className="block-more" href={`/races?near=${city.slug}`}>
-          More races near {city.name}
-        </a>
-      </p>
     </section>
   )
 }
@@ -46,13 +46,13 @@ export async function LatestNews() {
   if (items.length === 0) return null
   return (
     <section className="block" aria-labelledby="latest-news">
-      <h2 id="latest-news">News</h2>
-      <NewsList items={items} headingLevel="h3" />
-      <p>
+      <div className="block-head">
+        <h2 id="latest-news">News</h2>
         <a className="block-more" href="/news">
-          See all news
+          See all news &rarr;
         </a>
-      </p>
+      </div>
+      <NewsList items={items} headingLevel="h3" />
     </section>
   )
 }

@@ -1,32 +1,35 @@
 .intake-form {
   display: grid;
   gap: var(--space-6);
+  max-width: 44rem;
 }
 .intake-purpose {
-  max-width: 40rem;
+  max-width: 44rem;
   margin: var(--space-2) 0 0;
   padding: var(--space-3) var(--space-4);
   border-left: 3px solid var(--color-accent);
-  background: var(--color-surface-sunken);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--color-surface);
   font-size: var(--text-sm);
 }
 .intake-group {
   min-width: 0;
   margin: 0;
-  padding: 0;
-  border: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
 }
 .intake-group > legend {
-  width: 100%;
-  padding: 0 0 var(--space-2);
-  border-bottom: 1px solid var(--color-border);
+  padding: 0 var(--space-2);
   font-size: var(--text-lg);
   font-weight: var(--weight-bold);
 }
 .intake-questions {
   display: grid;
   gap: var(--space-5);
-  padding-top: var(--space-4);
+  padding-top: var(--space-2);
 }
 .intake-choice {
   display: grid;

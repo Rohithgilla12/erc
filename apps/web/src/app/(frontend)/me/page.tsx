@@ -97,7 +97,7 @@ function AthleteSummary({ athlete }: { athlete: MyAthlete }) {
               : `Your profile, ${athlete.profile.values.name}, is hidden.`
   const pending = athlete.kind === 'profile' ? athlete.profile.changes.filter((change) => change.state === 'submitted').length : 0
   return (
-    <section aria-labelledby="athlete">
+    <section className="member-card" aria-labelledby="athlete">
       <h2 id="athlete">Athlete profile</h2>
       <p>
         {line}
@@ -118,7 +118,7 @@ function HomeCitySection({ homeCity, notice }: { homeCity: CitySlug | null; noti
   const city = homeCity ? cityBySlug(homeCity) : null
   const outcome = CITY_NOTICES[notice]
   return (
-    <section aria-labelledby="home-city">
+    <section className="member-card" aria-labelledby="home-city">
       <h2 id="home-city">Home city</h2>
       <p className="member-note">
         {city ? (
@@ -159,7 +159,7 @@ function IntakeSection({ intake }: { intake: IntakeView | null }) {
   const missing = intake ? missingIntakeAnswers(intake.answers).length : 0
   if (intake && missing === 0) {
     return (
-      <section aria-labelledby="intake">
+      <section className="member-card" aria-labelledby="intake">
         <h2 id="intake">Intake</h2>
         <p>
           Done{intake.shareWithCoach ? ' and shared with your coach' : ''}. <a href="/me/intake">View or update your answers</a>
@@ -480,14 +480,16 @@ function TrainingLoadSection({ view, sharedWith }: { view: TrainingLoadView; sha
       </p>
       {load.kind === 'ready' ? <LoadSummary load={load} who="you" /> : <LoadNeeds missing={load.missing} who="you" />}
       <HowItWorks />
-      <h3 className="strava-title">Your heart rate</h3>
-      <HeartRateForm
-        initial={{ values: { resting: asText(settings.resting), max: asText(settings.max), threshold: asText(settings.threshold) } }}
-        known={{
-          ...(recordedMax ? { max: `Your runs recorded ${recordedMax}.` } : {}),
-          ...(load.kind === 'ready' && load.profile.thresholdFrom === 'estimated' ? { threshold: `The estimate is ${load.profile.threshold}.` } : {}),
-        }}
-      />
+      <div className="member-card">
+        <h3 className="strava-title">Your heart rate</h3>
+        <HeartRateForm
+          initial={{ values: { resting: asText(settings.resting), max: asText(settings.max), threshold: asText(settings.threshold) } }}
+          known={{
+            ...(recordedMax ? { max: `Your runs recorded ${recordedMax}.` } : {}),
+            ...(load.kind === 'ready' && load.profile.thresholdFrom === 'estimated' ? { threshold: `The estimate is ${load.profile.threshold}.` } : {}),
+          }}
+        />
+      </div>
       <PoweredByStrava />
     </section>
   )
@@ -571,10 +573,12 @@ export default async function MePage({ searchParams }: Props) {
         <Stat title="This month" period={month} />
       </div>
 
-      <AthleteSummary athlete={dashboard.data.athlete} />
+      <div className="member-grid">
+        <AthleteSummary athlete={dashboard.data.athlete} />
+        <HomeCitySection homeCity={member.homeCity} notice={cityNotice} />
+      </div>
 
       {intakeDone ? intakeSection : null}
-      <HomeCitySection homeCity={member.homeCity} notice={cityNotice} />
 
       <CoachingSection coaching={coaching.data} />
 
@@ -584,12 +588,12 @@ export default async function MePage({ searchParams }: Props) {
         <TrainingLoadSection view={loadView} sharedWith={stravaView?.coachViewEnabled && stravaView.shareWithCoach && activeCoach ? activeCoach : null} />
       ) : null}
 
-      <section aria-labelledby="log-run">
+      <section className="member-card" aria-labelledby="log-run">
         <h2 id="log-run">Log a run</h2>
         <RunForm initial={{ ref: randomUUID(), values: { date: today, distanceKm: '', duration: '', note: '' } }} today={today} />
       </section>
 
-      <section aria-labelledby="recent-runs">
+      <section className="member-card" aria-labelledby="recent-runs">
         <h2 id="recent-runs">{after ? 'Older runs' : 'Recent runs'}</h2>
         {runs.data.items.length === 0 ? (
           <p className="member-note">{after ? 'No older runs.' : 'Nothing logged yet. Your first run goes above.'}</p>
@@ -621,7 +625,7 @@ export default async function MePage({ searchParams }: Props) {
         </p>
       </section>
 
-      <section aria-labelledby="devices">
+      <section className="member-card" aria-labelledby="devices">
         <h2 id="devices">Signed-in devices</h2>
         <p className="member-note">Signing out a device you no longer have ends its session straight away. Nothing else here changes.</p>
         <ul className="member-devices">

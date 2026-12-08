@@ -9,7 +9,7 @@ import { NewsletterSignup } from './newsletter/_components/newsletter-signup'
 import { FEED_PATH, FEED_TITLE } from './learn/_components/feed'
 import { MemberNav } from './member-nav'
 import { CLUB, PRIVACY_NOTICE, SITE_SECTIONS } from './site-nav'
-import { SiteNavLinks } from './site-nav-links'
+import { ClubNavMenu, SiteNavLinks } from './site-nav-links'
 import './styles.css'
 
 export const metadata: Metadata = {
@@ -24,8 +24,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: 'cover',
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#1b1b19' },
+    { media: '(prefers-color-scheme: light)', color: '#f7f6f2' },
+    { media: '(prefers-color-scheme: dark)', color: '#10100f' },
   ],
 }
 
@@ -49,7 +49,10 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
               <span className="brand-name-full">{CLUB.name}</span>
               <span className="brand-name-short">{CLUB.shortName}</span>
             </a>
-            <MemberNav />
+            <div className="site-header-actions">
+              <ClubNavMenu />
+              <MemberNav />
+            </div>
             <nav className="site-nav" aria-label="Site">
               <SiteNavLinks />
             </nav>
@@ -59,19 +62,31 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
         <footer className="site-footer">
           <div className="site-footer-inner">
             <NewsletterSignup />
-            <p className="tagline">{CLUB.motto}</p>
-            <nav aria-label="Footer">
-              {SITE_SECTIONS.map(({ href, label }) => (
-                <a key={href} href={href}>
-                  {label}
+            <div className="site-footer-grid">
+              <div className="site-footer-brand">
+                <p className="site-footer-name">{CLUB.name}</p>
+                <p className="tagline">{CLUB.motto}</p>
+                <p className="site-footer-tagline">{CLUB.tagline}</p>
+              </div>
+              <nav className="site-footer-nav" aria-label="Footer">
+                {SITE_SECTIONS.map(({ href, label }) => (
+                  <a key={href} href={href}>
+                    {label}
+                  </a>
+                ))}
+                <a href={CLUB.instagramUrl} rel="me noopener">
+                  Instagram
                 </a>
-              ))}
-              <a href={CLUB.instagramUrl} rel="me noopener">
-                Instagram
-              </a>
-              <a href={PRIVACY_NOTICE.href}>Privacy</a>
-            </nav>
-            <p>{CLUB.name}</p>
+                <a href={PRIVACY_NOTICE.href}>Privacy</a>
+              </nav>
+            </div>
+            <div className="site-footer-bottom">
+              <p>{CLUB.name}</p>
+              <div className="site-footer-feeds">
+                <a href="/learn/rss.xml">Articles RSS</a>
+                <a href="/news/rss.xml">News RSS</a>
+              </div>
+            </div>
           </div>
         </footer>
         <Analytics />

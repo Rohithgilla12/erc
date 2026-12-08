@@ -9,7 +9,7 @@ export async function MemberNav() {
   const caller = await currentCaller()
   if (caller.kind === 'member') {
     return (
-      <a className="member-link" href="/me">
+      <a className="member-link member-link--signed-in" href="/me">
         My running
       </a>
     )

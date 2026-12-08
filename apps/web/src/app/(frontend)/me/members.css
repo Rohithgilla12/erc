@@ -1,7 +1,11 @@
 .member-page {
   display: grid;
   gap: var(--space-5);
-  max-width: 36rem;
+  max-width: 56rem;
+}
+
+.member-page--narrow {
+  max-width: 34rem;
 }
 
 .member-page h1,
@@ -18,9 +22,32 @@
   color: var(--color-text-muted);
 }
 
+.member-grid {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (min-width: 44rem) {
+  .member-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+.member-card {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
 .member-form {
   display: grid;
   gap: var(--space-4);
+  max-width: 38rem;
 }
 
 .member-field {
@@ -97,6 +124,7 @@
   border: 1px solid var(--color-danger);
   border-radius: var(--radius-md);
   background: var(--color-danger-soft);
+  color: var(--color-danger-text);
 }
 
 /* Off-screen rather than display: none, which some bots read as "skip this field". */
@@ -133,7 +161,7 @@
 
 .member-stats {
   display: grid;
-  gap: var(--space-3);
+  gap: var(--space-4);
 }
 
 @media (min-width: 30rem) {
@@ -142,25 +170,37 @@
   }
 }
 
+@media (min-width: 48rem) {
+  .member-stats--four {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
 .member-stat {
   display: grid;
   gap: var(--space-1);
-  padding: var(--space-4);
+  padding: var(--space-4) var(--space-5);
   border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-accent);
   border-radius: var(--radius-md);
   background: var(--color-surface);
+  box-shadow: var(--shadow-card);
 }
 
-.member-stat h2 {
-  font-size: var(--text-sm);
-  font-weight: var(--weight-medium);
+.member-stat h2,
+.member-stat-title {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--color-text-muted);
 }
 
 .member-stat-value {
-  font-size: var(--text-2xl);
+  font-size: clamp(1.75rem, 1.35rem + 1.5vw, 2.35rem);
   font-weight: var(--weight-bold);
-  letter-spacing: -0.01em;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
 }
 
@@ -171,8 +211,10 @@
 
 .member-saved {
   padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-accent);
   border-radius: var(--radius-md);
   background: var(--color-accent-soft);
+  color: var(--color-text);
   transition:
     opacity var(--duration-enter) var(--ease-out),
     transform var(--duration-enter) var(--ease-out);
@@ -193,16 +235,24 @@
 .member-run {
   display: flex;
   flex-wrap: wrap;
+  align-items: baseline;
   justify-content: space-between;
   gap: var(--space-1) var(--space-4);
-  padding: var(--space-3) 0;
+  padding: var(--space-3) var(--space-2);
   border-bottom: 1px solid var(--color-border);
   font-variant-numeric: tabular-nums;
+  transition: background var(--duration-press) var(--ease-out);
 }
 
 .member-run-detail {
   color: var(--color-text-muted);
   font-size: var(--text-sm);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .member-run:hover {
+    background: var(--color-surface-sunken);
+  }
 }
 
 .member-devices {
@@ -287,12 +337,14 @@
   padding: var(--space-4);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
+  background: var(--color-surface);
 }
 
 .member-photo {
   width: 96px;
   height: 96px;
   object-fit: cover;
+  border: 2px solid var(--color-border);
   border-radius: 50%;
 }
 
@@ -308,11 +360,13 @@
   justify-content: space-between;
   gap: var(--space-2) var(--space-4);
   padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--color-accent);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 45%, var(--color-border));
+  border-left: 4px solid var(--color-accent);
   border-radius: var(--radius-md);
-  background: var(--color-accent-soft);
+  background: var(--color-surface);
   color: var(--color-text);
   font-weight: var(--weight-medium);
+  box-shadow: var(--shadow-card);
 }
 
 .coach-banner a {
@@ -338,6 +392,7 @@
 .coaching-manage-link {
   color: var(--color-accent-text);
   font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
   text-decoration: underline;
   text-underline-offset: 0.15em;
 }
@@ -345,10 +400,11 @@
 .coaching-card {
   display: grid;
   gap: var(--space-4);
-  padding: var(--space-4);
+  padding: var(--space-5);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   background: var(--color-surface);
+  box-shadow: var(--shadow-card);
 }
 
 .coaching-card--empty {
@@ -357,7 +413,7 @@
   gap: var(--space-3);
 }
 
-@media (min-width: 30rem) {
+@media (min-width: 34rem) {
   .coaching-card--empty {
     flex-direction: row;
     align-items: center;
@@ -368,7 +424,7 @@
 .coaching-card-title {
   margin: 0;
   font-size: var(--text-base);
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-bold);
 }
 
 .coaching-card-desc {
@@ -401,6 +457,7 @@
   flex-shrink: 0;
   width: 64px;
   height: 64px;
+  border: 2px solid var(--color-border);
   border-radius: 50%;
   object-fit: cover;
 }
@@ -421,7 +478,7 @@
 .coaching-coach-name {
   margin: 0;
   font-size: var(--text-base);
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-bold);
 }
 
 .coaching-status-badge {
@@ -434,8 +491,8 @@
 }
 
 .coaching-status-badge--active {
-  background: var(--color-accent-soft);
-  color: var(--color-accent-text);
+  background: var(--color-success-soft);
+  color: var(--color-success-text);
 }
 
 .coaching-status-badge--pending {
@@ -456,7 +513,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  padding: var(--space-3);
+  padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-sm);
   background: var(--color-surface-sunken);
 }
@@ -471,7 +528,7 @@
   font-size: var(--text-xs);
   font-weight: var(--weight-bold);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
 }
 
 .coaching-checkin-submitted,
@@ -485,14 +542,12 @@
   color: var(--color-text-muted);
 }
 
-/* Coach Weekly Review */
+/* Coach Weekly Review — ruled sub-section inside .coaching-card (avoids card-inside-card) */
 .coaching-review-card {
   display: grid;
   gap: var(--space-3);
-  padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  background: var(--color-surface);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
 }
 
 .coaching-review-header {
@@ -505,10 +560,11 @@
 
 .coaching-review-title {
   margin: 0;
-  font-size: var(--text-sm);
+  font-size: var(--text-xs);
   font-weight: var(--weight-bold);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
 }
 
 .coaching-review-date {
@@ -546,20 +602,20 @@
 }
 
 .coaching-pill--watch {
-  border: 1px solid #f59e0b;
-  background: rgba(245, 158, 11, 0.15);
-  color: var(--color-text);
+  border: 1px solid var(--color-warning);
+  background: var(--color-warning-soft);
+  color: var(--color-warning-text);
 }
 
 .coaching-pill--reco {
-  border: 1px solid #10b981;
-  background: rgba(16, 185, 129, 0.15);
-  color: var(--color-text);
+  border: 1px solid var(--color-success);
+  background: var(--color-success-soft);
+  color: var(--color-success-text);
 }
 
 .coaching-review-note {
   margin: 0;
-  padding: var(--space-2) var(--space-3);
+  padding: var(--space-3) var(--space-4);
   border-left: 3px solid var(--color-accent);
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   background: var(--color-surface-sunken);
@@ -577,7 +633,7 @@
 
 .check-in-feelings-fieldset legend {
   padding: 0;
-  margin-bottom: var(--space-1);
+  margin-bottom: var(--space-2);
   font-size: var(--text-sm);
   font-weight: var(--weight-medium);
 }
@@ -588,7 +644,7 @@
   gap: var(--space-2);
 }
 
-@media (min-width: 30rem) {
+@media (min-width: 34rem) {
   .check-in-feelings-grid {
     grid-template-columns: repeat(5, 1fr);
   }
@@ -601,7 +657,7 @@
   justify-content: center;
   gap: var(--space-1);
   min-height: var(--tap-target);
-  padding: var(--space-2);
+  padding: var(--space-3) var(--space-2);
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-sm);
   background: var(--color-surface);
@@ -609,7 +665,9 @@
   font-size: var(--text-sm);
   text-align: center;
   touch-action: manipulation;
-  transition: border-color var(--duration-fast, 150ms) ease, background var(--duration-fast, 150ms) ease;
+  transition:
+    border-color var(--duration-press) var(--ease-out),
+    background var(--duration-press) var(--ease-out);
 }
 
 .check-in-feeling-label:hover {
@@ -620,7 +678,7 @@
   border-color: var(--color-accent);
   background: var(--color-accent-soft);
   color: var(--color-accent-text);
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-bold);
 }
 
 .check-in-feeling-label input {
@@ -644,9 +702,10 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   background: var(--color-surface);
+  box-shadow: var(--shadow-card);
 }
 
-@media (min-width: 30rem) {
+@media (min-width: 34rem) {
   .coaches-list-item {
     flex-direction: row;
     align-items: center;
@@ -702,15 +761,15 @@
 }
 
 .roster-group-title--flagged {
-  color: #dc2626;
+  color: var(--color-danger-text);
 }
 
 .roster-group-title--pending {
-  color: #d97706;
+  color: var(--color-warning-text);
 }
 
 .roster-group-title--ontrack {
-  color: #059669;
+  color: var(--color-success-text);
 }
 
 .roster-group-desc {
@@ -735,13 +794,24 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  transition:
+    border-color var(--duration-press) var(--ease-out),
+    box-shadow var(--duration-press) var(--ease-out);
 }
 
-@media (min-width: 34rem) {
+@media (min-width: 38rem) {
   .roster-athlete-card {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .roster-athlete-card:hover {
+    border-color: var(--color-border-strong);
+    box-shadow: var(--shadow-card-hover);
   }
 }
 
@@ -767,7 +837,7 @@
 .roster-athlete-name {
   margin: 0;
   font-size: var(--text-base);
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-bold);
 }
 
 .roster-athlete-name a {
@@ -776,15 +846,18 @@
 }
 
 .roster-athlete-name a:hover {
+  color: var(--color-accent-text);
   text-decoration: underline;
 }
 
 .roster-athlete-stats {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
   color: var(--color-text-muted);
   font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
 }
 
 .roster-stat-sep {
@@ -819,40 +892,40 @@
 }
 
 .roster-pill--feeling-great {
-  background: rgba(16, 185, 129, 0.15);
-  border-color: #10b981;
-  color: #065f46;
+  background: var(--color-success-soft);
+  border-color: var(--color-success);
+  color: var(--color-success-text);
 }
 
 .roster-pill--feeling-good {
-  background: rgba(59, 130, 246, 0.15);
-  border-color: #3b82f6;
-  color: #1e40af;
+  background: var(--color-info-soft);
+  border-color: var(--color-info);
+  color: var(--color-info-text);
 }
 
 .roster-pill--feeling-tired {
-  background: rgba(245, 158, 11, 0.15);
-  border-color: #f59e0b;
-  color: #92400e;
+  background: var(--color-warning-soft);
+  border-color: var(--color-warning);
+  color: var(--color-warning-text);
 }
 
 .roster-pill--feeling-struggling,
 .roster-pill--feeling-injured {
-  background: rgba(239, 68, 68, 0.15);
-  border-color: #ef4444;
-  color: #991b1b;
+  background: var(--color-danger-soft);
+  border-color: var(--color-danger);
+  color: var(--color-danger-text);
 }
 
 .roster-pill--niggle {
-  border-color: #f59e0b;
-  background: rgba(245, 158, 11, 0.15);
-  color: #92400e;
+  border-color: var(--color-warning);
+  background: var(--color-warning-soft);
+  color: var(--color-warning-text);
 }
 
 .roster-pill--flag {
-  border-color: #ef4444;
-  background: rgba(239, 68, 68, 0.15);
-  color: #991b1b;
+  border-color: var(--color-danger);
+  background: var(--color-danger-soft);
+  color: var(--color-danger-text);
 }
 
 .roster-pill--reviewed {
@@ -862,9 +935,9 @@
 }
 
 .roster-pill--needs-review {
-  border-color: #3b82f6;
-  background: rgba(59, 130, 246, 0.15);
-  color: #1e40af;
+  border-color: var(--color-info);
+  background: var(--color-info-soft);
+  color: var(--color-info-text);
 }
 
 .coach-week-nav {
@@ -873,10 +946,12 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
+  margin-top: var(--space-3);
   padding: var(--space-2) var(--space-3);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  background: var(--color-surface-sunken);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
 }
 
 .coach-current-week {
@@ -889,8 +964,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
-  padding-top: var(--space-3);
-  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-2);
 }
 
 .athlete-checkin-details {
@@ -911,14 +985,14 @@
 
 .athlete-checkin-text {
   margin: 0;
-  padding: var(--space-2) var(--space-3);
+  padding: var(--space-3);
   border-radius: var(--radius-sm);
   background: var(--color-surface-sunken);
   font-size: var(--text-sm);
 }
 
 .athlete-checkin-text--niggle {
-  border-left: 3px solid #f59e0b;
+  border-left: 3px solid var(--color-warning);
 }
 
 .member-run--detailed {
@@ -938,7 +1012,7 @@
   margin: 0;
   padding: var(--space-1) var(--space-2);
   background: var(--color-surface-sunken);
-  border-radius: var(--radius-xs, 2px);
+  border-radius: var(--radius-sm);
   font-size: var(--text-xs);
   color: var(--color-text-muted);
 }
@@ -963,10 +1037,11 @@
 .strava-card {
   display: grid;
   gap: var(--space-4);
-  padding: var(--space-4);
+  padding: var(--space-5);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   background: var(--color-surface);
+  box-shadow: var(--shadow-card);
 }
 
 .strava-header {
@@ -986,7 +1061,7 @@
 .strava-title {
   margin: 0;
   font-size: var(--text-base);
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-bold);
 }
 
 .strava-desc {
@@ -1008,27 +1083,13 @@
 }
 
 .strava-badge--connected {
-  background: #e6f4ea;
-  color: #137333;
-}
-
-@media (prefers-color-scheme: dark) {
-  .strava-badge--connected {
-    background: #133820;
-    color: #81c995;
-  }
+  background: var(--color-success-soft);
+  color: var(--color-success-text);
 }
 
 .strava-badge--waitlisted {
-  background: #fef7e0;
-  color: #b06000;
-}
-
-@media (prefers-color-scheme: dark) {
-  .strava-badge--waitlisted {
-    background: #3c2a05;
-    color: #fdd663;
-  }
+  background: var(--color-warning-soft);
+  color: var(--color-warning-text);
 }
 
 .strava-meta {
@@ -1067,23 +1128,15 @@
 }
 
 .strava-banner--success {
-  border: 1px solid #137333;
-  background: #e6f4ea;
-  color: #137333;
-}
-
-@media (prefers-color-scheme: dark) {
-  .strava-banner--success {
-    border-color: #81c995;
-    background: #133820;
-    color: #81c995;
-  }
+  border: 1px solid var(--color-success);
+  background: var(--color-success-soft);
+  color: var(--color-success-text);
 }
 
 .strava-banner--error {
   border: 1px solid var(--color-danger);
   background: var(--color-danger-soft);
-  color: var(--color-text);
+  color: var(--color-danger-text);
 }
 
 .strava-banner--info {
@@ -1158,6 +1211,12 @@
   column-gap: clamp(var(--space-5), 6vw, var(--space-7));
   row-gap: var(--space-4);
   margin: 0;
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
 }
 
 .run-headline div {
@@ -1185,6 +1244,7 @@
   .run-headline {
     justify-content: space-between;
     column-gap: var(--space-2);
+    padding: var(--space-4);
   }
 
   .run-headline dd {
@@ -1589,12 +1649,15 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   background: var(--color-surface);
+  box-shadow: var(--shadow-card);
 }
 
 .load-tile dt {
   color: var(--color-text-muted);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-medium);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 
 .load-tile dd {
@@ -1617,6 +1680,10 @@
   display: grid;
   gap: var(--space-2);
   margin: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
 }
 
 .load-weeks figcaption {
@@ -1656,6 +1723,7 @@
 .load-week-bar span {
   display: block;
   block-size: 100%;
+  border-radius: var(--radius-pill);
   background: var(--color-accent);
 }
 
@@ -1719,11 +1787,12 @@
 .intake-prompt {
   display: grid;
   gap: var(--space-2);
-  padding: var(--space-4);
-  border: 1px solid var(--color-accent);
-  border-inline-start-width: 4px;
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 45%, var(--color-border));
+  border-inline-start: 4px solid var(--color-accent);
   border-radius: var(--radius-md);
   background: var(--color-surface);
+  box-shadow: var(--shadow-card);
 }
 
 .intake-prompt p {

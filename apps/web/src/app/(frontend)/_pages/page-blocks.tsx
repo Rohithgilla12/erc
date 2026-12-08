@@ -89,7 +89,12 @@ async function FeaturedRaces({ block }: { block: Extract<PageBlock, { kind: 'fea
   const today = todayIn('Asia/Kolkata')
   return (
     <section className="block">
-      <h2>{block.heading}</h2>
+      <div className="block-head">
+        <h2>{block.heading}</h2>
+        <a className="block-more" href="/races">
+          See all upcoming races &rarr;
+        </a>
+      </div>
       {races.length > 0 ? (
         <ul className="race-list featured-race-list">
           {races.map((race) => (
@@ -99,11 +104,6 @@ async function FeaturedRaces({ block }: { block: Extract<PageBlock, { kind: 'fea
       ) : (
         <p className="block-empty">No upcoming races are listed yet.</p>
       )}
-      <p>
-        <a className="block-more" href="/races">
-          See all upcoming races
-        </a>
-      </p>
     </section>
   )
 }
@@ -112,13 +112,13 @@ async function LatestPosts({ block }: { block: Extract<PageBlock, { kind: 'lates
   const posts = (await findPosts(null, 1)).items.slice(0, block.count)
   return (
     <section className="block">
-      <h2>{block.heading}</h2>
-      {posts.length > 0 ? <PostList posts={posts} headingLevel="h3" /> : <p className="block-empty">No articles are published yet.</p>}
-      <p>
+      <div className="block-head">
+        <h2>{block.heading}</h2>
         <a className="block-more" href="/learn">
-          See all articles
+          See all articles &rarr;
         </a>
-      </p>
+      </div>
+      {posts.length > 0 ? <PostList posts={posts} headingLevel="h3" /> : <p className="block-empty">No articles are published yet.</p>}
     </section>
   )
 }
@@ -127,7 +127,12 @@ async function FeaturedPlans({ block }: { block: Extract<PageBlock, { kind: 'fea
   const plans = (await getPlans()).slice(0, block.count)
   return (
     <section className="block">
-      <h2>{block.heading}</h2>
+      <div className="block-head">
+        <h2>{block.heading}</h2>
+        <a className="block-more" href="/plans">
+          See all training plans &rarr;
+        </a>
+      </div>
       {plans.length > 0 ? (
         <ol className="plan-list">
           {plans.map((plan) => (
@@ -137,11 +142,6 @@ async function FeaturedPlans({ block }: { block: Extract<PageBlock, { kind: 'fea
       ) : (
         <p className="block-empty">No training plans are published yet.</p>
       )}
-      <p>
-        <a className="block-more" href="/plans">
-          See all training plans
-        </a>
-      </p>
     </section>
   )
 }
@@ -150,7 +150,9 @@ function CoachGrid({ block }: { block: Extract<PageBlock, { kind: 'coachGrid' }>
   if (block.coaches.length === 0) return null
   return (
     <section className="block">
-      <h2>{block.heading ?? 'Coaches'}</h2>
+      <div className="block-head">
+        <h2>{block.heading ?? 'Coaches'}</h2>
+      </div>
       <ul className="coach-grid">
         {block.coaches.map((coach) => (
           <li key={coach.id} className="coach-card">
@@ -169,7 +171,9 @@ function CoachGrid({ block }: { block: Extract<PageBlock, { kind: 'coachGrid' }>
 function Faq({ block }: { block: Extract<PageBlock, { kind: 'faq' }> }) {
   return (
     <section className="block">
-      <h2>{block.heading ?? 'Questions and answers'}</h2>
+      <div className="block-head">
+        <h2>{block.heading ?? 'Questions and answers'}</h2>
+      </div>
       <div className="faq">
         {block.items.map((item, index) => (
           <details key={index} className="faq-item">

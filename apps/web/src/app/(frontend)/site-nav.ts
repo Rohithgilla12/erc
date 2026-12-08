@@ -20,12 +20,17 @@ export const SITE_SECTIONS = [
   { href: '/contact', label: 'Contact' },
 ] as const
 
+const CLUB_HREFS = new Set<string>(['/about', '/contact'])
+
+export const PRIMARY_NAV_SECTIONS = SITE_SECTIONS.filter(({ href }) => !CLUB_HREFS.has(href))
+export const CLUB_NAV_SECTIONS = SITE_SECTIONS.filter(({ href }) => CLUB_HREFS.has(href))
+
 export const CLUB = {
   name: 'Endurance Run Club',
   shortName: 'ERC',
   tagline: 'Run far. Run strong. Run smart.',
   description:
-    'A focused community of runners committed to discipline, consistency, and structured training. We train smart, support each other, and work towards endurance goals — together.',
+    'A focused community of runners committed to discipline, consistency, and structured training. We train smart, support each other, and work towards endurance goals \u2014 together.',
   motto: 'Show up. Do the work. Become stronger.',
   instagramUrl: 'https://www.instagram.com/endurancerunclubindia/',
   email: 'endurancerunclubindia@gmail.com',
