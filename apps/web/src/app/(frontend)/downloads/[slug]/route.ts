@@ -27,7 +27,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   if (!hasAcceptedDisclaimer(request.cookies.get(DISCLAIMER_COOKIE)?.value)) {
     const gate = await planPageFor(resource)
     // Relative, so the redirect stays on the host the reader used.
-    if (gate) return new Response(null, { status: 303, headers: { location: `${gate}#disclaimer`, 'cache-control': 'private, no-cache' } })
+    if (gate) return new Response(null, { status: 303, headers: { location: `${gate}#read-first`, 'cache-control': 'private, no-cache' } })
   }
   const file = await download.open()
   return new Response(file.body, {

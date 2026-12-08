@@ -35,7 +35,7 @@ export async function POST(request: NextRequest) {
   const parsed = parseConsentForm(form ? Object.fromEntries(form) : {})
   if (!parsed.ok) {
     if (parsed.error.kind === 'invalid') return text('Bad request', 400)
-    return json ? Response.json({ error: 'not_ticked' }, { status: 422 }) : seeOther(`${consentSubjectPath(parsed.error.subject)}?disclaimer=unticked#disclaimer`)
+    return json ? Response.json({ error: 'not_ticked' }, { status: 422 }) : seeOther(`${consentSubjectPath(parsed.error.subject)}?disclaimer=unticked#read-first`)
   }
   const subject = parsed.value
   if (!(await consentSubjectExists(subject))) return text('Not found', 404)

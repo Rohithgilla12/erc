@@ -22,11 +22,11 @@ export default async function DeclinedPage({ searchParams }: Props) {
 
   return (
     <div className="page">
-      <section className="consent-page" aria-labelledby="declined-heading">
+      <section className="preface-page" aria-labelledby="declined-heading">
         <DeclinedMessage headingId="declined-heading" as="h1" />
         {back ? (
           <p>
-            Changed your mind? <a href={`${back}#disclaimer`}>Go back and read the disclaimer again</a>.
+            Changed your mind? <a href={`${back}#read-first`}>Go back and read the disclaimer again</a>.
           </p>
         ) : null}
       </section>

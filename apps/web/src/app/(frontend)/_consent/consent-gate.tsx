@@ -84,12 +84,12 @@ export function ConsentGate({
   const declineHref = `/disclaimer/declined?kind=${kind}&slug=${encodeURIComponent(slug)}`
 
   return (
-    <div className="consent-scope" data-step={step}>
+    <div className="preface-scope" data-step={step}>
       {step === 'accepted' ? null : (
-        <div className="consent-layer" id="disclaimer">
+        <div className="preface-layer" id="read-first">
           {step === 'declined' ? (
-            <section className="consent-card" aria-labelledby="consent-declined-heading">
-              <DeclinedMessage headingId="consent-declined-heading" headingRef={declinedRef} />
+            <section className="preface-card" aria-labelledby="preface-declined-heading">
+              <DeclinedMessage headingId="preface-declined-heading" headingRef={declinedRef} />
               <p>
                 <button type="button" className="button button-secondary" onClick={() => setStep('asking')}>
                   Read the disclaimer again
@@ -97,22 +97,22 @@ export function ConsentGate({
               </p>
             </section>
           ) : (
-            <section className="consent-card" role="dialog" aria-labelledby="consent-heading" aria-describedby="consent-text">
-              <p className="consent-subject">
+            <section className="preface-card" role="dialog" aria-labelledby="preface-heading" aria-describedby="preface-text">
+              <p className="preface-subject">
                 {SUBJECT_LABELS[kind]}: {title}
               </p>
-              <h2 id="consent-heading" ref={headingRef} tabIndex={-1}>
+              <h2 id="preface-heading" ref={headingRef} tabIndex={-1}>
                 {DISCLAIMER.title}
               </h2>
-              <div id="consent-text" className="consent-text">
+              <div id="preface-text" className="preface-text">
                 {DISCLAIMER.paragraphs.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
               </div>
-              <form className="consent-form" method="post" action="/disclaimer" onSubmit={accept}>
+              <form className="preface-form" method="post" action="/disclaimer" onSubmit={accept}>
                 <input type="hidden" name="kind" value={kind} />
                 <input type="hidden" name="slug" value={slug} />
-                <label className="consent-tick">
+                <label className="preface-tick">
                   <input
                     ref={tickRef}
                     type="checkbox"
@@ -120,17 +120,17 @@ export function ConsentGate({
                     value="yes"
                     required
                     aria-invalid={problem === 'unticked' ? true : undefined}
-                    aria-describedby={problem ? 'consent-problem' : undefined}
+                    aria-describedby={problem ? 'preface-problem' : undefined}
                     onChange={() => setProblem(null)}
                   />
                   <span>{DISCLAIMER.tick}</span>
                 </label>
                 {problem ? (
-                  <p id="consent-problem" className="consent-problem" role="alert">
+                  <p id="preface-problem" className="preface-problem" role="alert">
                     {PROBLEMS[problem]}
                   </p>
                 ) : null}
-                <div className="consent-actions">
+                <div className="preface-actions">
                   <button
                     type="submit"
                     className="button"
@@ -141,7 +141,7 @@ export function ConsentGate({
                   >
                     {saving ? 'Saving' : 'Accept and continue'}
                   </button>
-                  <a className="consent-decline" href={declineHref} onClick={decline}>
+                  <a className="preface-decline" href={declineHref} onClick={decline}>
                     No thanks
                   </a>
                 </div>
@@ -150,7 +150,7 @@ export function ConsentGate({
           )}
         </div>
       )}
-      <div ref={contentRef} className="consent-content" inert={step !== 'accepted'}>
+      <div ref={contentRef} className="preface-content" inert={step !== 'accepted'}>
         {children}
       </div>
     </div>

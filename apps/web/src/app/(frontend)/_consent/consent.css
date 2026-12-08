@@ -1,14 +1,15 @@
-/* The gate and the page share one grid cell, so the card sits over the top of the page whatever their heights. */
-.consent-scope {
+/* The gate and the page share one grid cell, so the card sits over the top of the page whatever their heights.
+   Class names avoid `consent-*` and `disclaimer`, which EasyList Cookie and Fanboy's Annoyance List hide globally. */
+.preface-scope {
   display: grid;
 }
 
-.consent-scope > * {
+.preface-scope > * {
   grid-area: 1 / 1;
   min-width: 0;
 }
 
-.consent-layer {
+.preface-layer {
   z-index: 1;
   display: flex;
   justify-content: center;
@@ -16,7 +17,7 @@
   padding: var(--space-5) var(--gutter) var(--space-7);
 }
 
-.consent-card {
+.preface-card {
   display: grid;
   gap: var(--space-4);
   width: 100%;
@@ -28,36 +29,36 @@
   box-shadow: var(--shadow-raised);
 }
 
-.consent-card h2,
-.consent-page h1 {
+.preface-card h2,
+.preface-page h1 {
   margin: 0;
   font-size: var(--text-xl);
 }
 
 /* Script moves focus to these headings so screen readers start there; they are not controls, so they get no ring. */
-:is(.consent-scope, .consent-page) :is(h1, h2)[tabindex='-1']:focus-visible {
+:is(.preface-scope, .preface-page) :is(h1, h2)[tabindex='-1']:focus-visible {
   outline: none;
 }
 
-.consent-subject {
+.preface-subject {
   font-size: var(--text-sm);
   color: var(--color-text-muted);
 }
 
-.consent-text {
+.preface-text {
   display: grid;
   gap: var(--space-3);
   line-height: 1.6;
 }
 
-.consent-form {
+.preface-form {
   display: grid;
   gap: var(--space-4);
   padding-top: var(--space-4);
   border-top: 1px solid var(--color-border);
 }
 
-.consent-tick {
+.preface-tick {
   display: flex;
   align-items: flex-start;
   gap: var(--space-3);
@@ -66,7 +67,7 @@
   cursor: pointer;
 }
 
-.consent-tick input {
+.preface-tick input {
   flex-shrink: 0;
   width: 1.375rem;
   height: 1.375rem;
@@ -74,27 +75,27 @@
   accent-color: var(--color-accent-text);
 }
 
-.consent-problem {
+.preface-problem {
   padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-sm);
   background: var(--color-danger-soft);
   color: var(--color-danger);
 }
 
-.consent-actions {
+.preface-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2) var(--space-5);
 }
 
-.consent-decline {
+.preface-decline {
   display: inline-flex;
   align-items: center;
   min-height: var(--tap-target);
 }
 
-.consent-elsewhere {
+.preface-elsewhere {
   display: flex;
   flex-wrap: wrap;
   gap: 0 var(--space-5);
@@ -103,14 +104,14 @@
   list-style: none;
 }
 
-.consent-elsewhere a {
+.preface-elsewhere a {
   display: inline-flex;
   align-items: center;
   min-height: var(--tap-target);
 }
 
 /* Present for search engines and kept out of reach: inert removes it from focus and the accessibility tree. */
-.consent-scope:not([data-step='accepted']) .consent-content {
+.preface-scope:not([data-step='accepted']) .preface-content {
   max-height: 44rem;
   overflow: hidden;
   filter: blur(6px);
@@ -120,18 +121,18 @@
   mask-image: linear-gradient(to bottom, #000 30%, transparent);
 }
 
-.consent-scope[data-step='declined'] .consent-content {
+.preface-scope[data-step='declined'] .preface-content {
   display: none;
 }
 
-.consent-page {
+.preface-page {
   display: grid;
   gap: var(--space-4);
   max-width: 36rem;
 }
 
 @media print {
-  .consent-layer {
+  .preface-layer {
     display: none;
   }
 }

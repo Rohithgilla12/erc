@@ -27,7 +27,7 @@ export function DeclinedMessage({
         You chose not to accept the disclaimer, so we have not shown this page. Our articles and training plans all carry it,
         because they touch on health. You are welcome to look around the rest of the site.
       </p>
-      <ul className="consent-elsewhere">
+      <ul className="preface-elsewhere">
         {ELSEWHERE.map(({ href, label }) => (
           <li key={href}>
             <a href={href}>{label}</a>
