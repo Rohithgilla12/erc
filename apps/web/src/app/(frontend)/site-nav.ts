@@ -28,9 +28,13 @@ export const CLUB = {
     'A focused community of runners committed to discipline, consistency, and structured training. We train smart, support each other, and work towards endurance goals — together.',
   motto: 'Show up. Do the work. Become stronger.',
   instagramUrl: 'https://www.instagram.com/endurancerunclubindia/',
+  email: 'endurancerunclubindia@gmail.com',
+  /** Shown as `phoneDisplay`; `phone` is the E.164 form for `tel:` links and structured data. */
+  phone: '+919989012939',
+  phoneDisplay: '+91 99890 12939',
 } as const
 
 /** Linked from the footer, both forms, and the confirmation email. Change `updated` whenever the notice's text changes. */
-export const PRIVACY_NOTICE = { href: '/privacy', updated: '2026-12-07T18:00:00+05:30' } as const
+export const PRIVACY_NOTICE = { href: '/privacy', updated: '2026-12-08T12:00:00+05:30' } as const
 
 export const isCurrentSection = (pathname: string, href: string) => pathname === href || pathname.startsWith(`${href}/`)

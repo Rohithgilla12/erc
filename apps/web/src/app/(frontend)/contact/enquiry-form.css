@@ -128,3 +128,14 @@
   margin: 0;
   font-size: var(--text-lg);
 }
+
+.contact-direct ul {
+  display: grid;
+  gap: var(--space-2);
+  padding: 0;
+  list-style: none;
+}
+
+.contact-direct a {
+  overflow-wrap: anywhere;
+}

@@ -32,6 +32,9 @@ export const organisation = () => ({
   sport: 'Running',
   url: absoluteUrl('/'),
   logo: { '@type': 'ImageObject', url: absoluteUrl('/brand/erc-logo-512.png'), width: 512, height: 512 },
+  email: CLUB.email,
+  telephone: CLUB.phone,
+  contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: CLUB.email, telephone: CLUB.phone, areaServed: 'IN' },
   sameAs: [CLUB.instagramUrl],
 })
 

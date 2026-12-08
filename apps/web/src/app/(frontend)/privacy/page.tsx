@@ -38,8 +38,8 @@ export default function PrivacyPage() {
 
         <h2>Who we are</h2>
         <p>
-          {CLUB.name} runs this website and decides how the data below is used. To reach us about your data, use our{' '}
-          <a href="/contact">contact page</a>.
+          {CLUB.name} runs this website and decides how the data below is used. To reach us about your data, email{' '}
+          <a href={`mailto:${CLUB.email}`}>{CLUB.email}</a> or use our <a href="/contact">contact page</a>.
         </p>
 
         <h2>What we collect and why</h2>
@@ -66,7 +66,26 @@ export default function PrivacyPage() {
           If you sign in, we store your email address, when you confirmed you are {MIN_MEMBER_AGE} or over, and when you last
           signed in. Each sign-in emails you a code; we store only a keyed hash of it for {SIGN_IN_CODE_TTL_MS / 60_000} minutes. We
           store a hash of each signed-in device&apos;s session, which lasts {SESSION_IDLE_DAYS} days from its last use, and the
-          runs you log: date, distance, and time. Your runs are shown only to you.
+          runs you log: date, distance, and time. Your runs are shown to you and, while a coach is coaching you, to that coach.
+        </p>
+        <h3>Strava</h3>
+        <p>
+          If you connect your Strava account, Strava gives us permission to read your activities, and we store your Strava
+          athlete number, that permission, and the keys Strava issues for it, encrypted. For each run we store the date,
+          distance, moving and elapsed time, its name, heart rate, pace, cadence, elevation and calories, the splits, laps and
+          best efforts Strava records, the device name, and the second-by-second heart rate, pace, cadence and altitude. We do
+          not store your route or where you ran. If you enter your resting, maximum or threshold heart rate, we store those to
+          work out your training load.
+        </p>
+        <p>
+          Your Strava data is shown only to you. If you turn on sharing with your coach, the coach who is coaching you can also
+          see your Strava runs and training load. Sharing is off until you turn it on, and it turns off when coaching ends. We
+          never show your Strava data to other members, use it for advertising, sell it, or combine it into statistics about
+          club members. Strava&apos;s own{' '}
+          <a href="https://www.strava.com/legal/privacy" rel="noopener">
+            privacy policy
+          </a>{' '}
+          covers the data you keep on Strava.
         </p>
         <h3>Home city</h3>
         <p>
@@ -155,6 +174,12 @@ export default function PrivacyPage() {
           </li>
           <li>Your home city stays until you change it or your account is erased.</li>
           <li>
+            Your Strava runs and the keys Strava issued stay while your account is connected. Disconnecting Strava on your
+            account page, removing {CLUB.shortName} in your Strava settings, or erasing your account deletes them from the site at
+            once, and from our backups as they are replaced. When you disconnect on the site we also ask Strava to withdraw our
+            access.
+          </li>
+          <li>
             A record of accepting the disclaimer has no set deletion date, because it shows what you agreed to. If your
             account is erased, the record stays without the link to your account. The cookies expire a year after you
             accept, and you can delete them in your browser at any time.
@@ -178,6 +203,10 @@ export default function PrivacyPage() {
             <strong>Google (Gmail).</strong> Once the club sends email from the site, newsletter confirmation emails, sign-in
             codes, and our notices of new contact form messages go out through the club&apos;s Gmail account, so Google handles
             the address and the content of each email.
+          </li>
+          <li>
+            <strong>Strava.</strong> If you connect Strava, we fetch your activities from Strava and Strava tells us when you add,
+            change or delete one, or remove {CLUB.shortName} from your Strava settings.
           </li>
           <li>
             <strong>Cloudflare R2.</strong> Photos and files uploaded to the site, including athlete photos, are stored in
